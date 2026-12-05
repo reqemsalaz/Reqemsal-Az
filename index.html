@@ -872,6 +872,12 @@
         </div>
         <div id="authErrorBox" class="hidden rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-700 font-semibold"></div>
         <button type="button" id="authSubmitBtn" class="w-full rounded-xl accent-btn font-semibold py-2.5 text-sm transition" data-i18n="auth_tab_login">Daxil ol</button>
+        <div class="relative flex items-center py-1">
+          <div class="flex-grow border-t border-slate-200"></div>
+          <span class="mx-3 text-[11px] font-semibold text-slate-400 uppercase" data-i18n="auth_or">və ya</span>
+          <div class="flex-grow border-t border-slate-200"></div>
+        </div>
+        <div id="googleBtnContainer" class="flex justify-center min-h-[42px]"></div>
       </div>
       <div id="authCurrentCard" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-900 space-y-2">
         <div class="flex items-center justify-between">
@@ -1140,7 +1146,7 @@
         thm_light: '☀️ Açıq', thm_dark: '🌙 Tünd', thm_ocean: '🌊 Okean', set_accent: 'Vurğu Rəngi',
         acc_blue: 'Göy', acc_green: 'Yaşıl', acc_violet: 'Bənövşə', acc_amber: 'Narıncı',
         set_font: 'Şrift Ölçüsü', fnt_sm: 'Kiçik', fnt_md: 'Normal', fnt_lg: 'Böyük', set_curr: 'Valyuta Göstərimi',
-        auth_title: 'Hesab (Giriş / Qeydiyyat)', auth_tab_login: 'Daxil ol', auth_tab_reg: 'Qeydiyyatdan keç', auth_name_lbl: 'Ad və Soyad', auth_email_lbl: 'E-poçt ünvanı', auth_pass_lbl: 'Şifrə', auth_switch_btn: 'Hesab / Giriş', guest_mode: 'Qonaq rejimi', guest_sub: 'Ayarları yadda saxlamaq üçün daxil olun', vip_locked_msg: 'VIP Rejim (ekstra temalar, şriftlər və öncəlikli xidmət) yalnız Admin tərəfindən verilən hesablar üçün aktiv olur.', vip_title: '👑 VIP Rejim Ayarları & Öncəlik', vip_badge: 'VIP AKTİV', vip_themes_lbl: 'VIP Ekstra Temalar', vip_accents_lbl: 'VIP Vurğu Rəngləri', vip_font_lbl: 'VIP Şrift Üslubu', vip_card_lbl: 'Lüks Yumşaq Kartlar', vip_priority_note: '✨ Sifarişləriniz avtomatik olaraq "👑 VIP Öncəlikli Müştəri" nişanı ilə göndərilir və növbəsiz icra olunur.', adm_panel_title: '🛡️ Admin İdarəetmə Paneli', adm_vip_grant_lbl: 'İstədiyiniz hesaba VIP ver / ləğv et (E-poçt):', adm_vip_btn: '👑 VIP Ver / Al', adm_logout: 'Çıxış', adm_ok: 'Admin rejimi aktivləşdirildi!', auth_err_login: 'E-poçt və ya şifrə yanlışdır!', auth_err_email: 'Yalnız həqiqi @gmail.com ünvanı daxil edin!', auth_err_name: 'Ad və soyad ən azı 2 hərfdən ibarət olmalıdır!', auth_err_pass: 'Şifrə ən azı 6 simvoldan ibarət olmalıdır (təkcə nöqtə olmaz)!', auth_err_exists: 'Bu e-poçt artıq qeydiyyatdan keçib!', auth_ok_reg: 'Hesab yaradıldı və daxil olundu!', auth_ok_login: 'Hesaba daxil olundu!', set_w3_lbl: 'Avtomatik E-poçt Açarı (Web3Forms)', set_w3_get: 'Pulsuz açar al →', set_anim: 'Animasiyalar', set_anim_sub: 'Hərəkətli effektləri aç / bağla', anim_on: 'Açıq', anim_off: 'Bağlı',
+        auth_title: 'Hesab (Giriş / Qeydiyyat)', auth_tab_login: 'Daxil ol', auth_tab_reg: 'Qeydiyyatdan keç', auth_name_lbl: 'Ad və Soyad', auth_email_lbl: 'E-poçt ünvanı', auth_pass_lbl: 'Şifrə', auth_switch_btn: 'Hesab / Giriş', guest_mode: 'Qonaq rejimi', guest_sub: 'Ayarları yadda saxlamaq üçün daxil olun', vip_locked_msg: 'VIP Rejim (ekstra temalar, şriftlər və öncəlikli xidmət) yalnız Admin tərəfindən verilən hesablar üçün aktiv olur.', vip_title: '👑 VIP Rejim Ayarları & Öncəlik', vip_badge: 'VIP AKTİV', vip_themes_lbl: 'VIP Ekstra Temalar', vip_accents_lbl: 'VIP Vurğu Rəngləri', vip_font_lbl: 'VIP Şrift Üslubu', vip_card_lbl: 'Lüks Yumşaq Kartlar', vip_priority_note: '✨ Sifarişləriniz avtomatik olaraq "👑 VIP Öncəlikli Müştəri" nişanı ilə göndərilir və növbəsiz icra olunur.', adm_panel_title: '🛡️ Admin İdarəetmə Paneli', adm_vip_grant_lbl: 'İstədiyiniz hesaba VIP ver / ləğv et (E-poçt):', adm_vip_btn: '👑 VIP Ver / Al', adm_logout: 'Çıxış', adm_ok: 'Admin rejimi aktivləşdirildi!', auth_err_login: 'E-poçt və ya şifrə yanlışdır!', auth_err_email: 'Yalnız həqiqi @gmail.com ünvanı daxil edin!', auth_err_name: 'Ad və soyad ən azı 2 hərfdən ibarət olmalıdır!', auth_err_pass: 'Şifrə ən azı 6 simvoldan ibarət olmalıdır (təkcə nöqtə olmaz)!', auth_err_exists: 'Bu e-poçt artıq qeydiyyatdan keçib!', auth_ok_reg: 'Hesab yaradıldı və daxil olundu!', auth_ok_login: 'Hesaba daxil olundu!', auth_or: 'və ya', set_w3_lbl: 'Avtomatik E-poçt Açarı (Web3Forms)', set_w3_get: 'Pulsuz açar al →', set_anim: 'Animasiyalar', set_anim_sub: 'Hərəkətli effektləri aç / bağla', anim_on: 'Açıq', anim_off: 'Bağlı',
         btn_reset: 'Ayarları Sıfırla', btn_close: 'Bağla', ftr_place: 'Rəqəmsal Az • Bakı, Azərbaycan',
         toast_rev_empty: 'Zəhmət olmasa rəy mətni yazın.', toast_rev_ok: 'Rəy əlavə olundu! E-poçt göndərmə pəncərəsi açılır.',
         toast_reset: 'Ayarlar sıfırlandı.', toast_ord_saved: 'Sifariş Sifarişlərim bölməsinə əlavə olundu!',
@@ -1225,7 +1231,7 @@
         thm_light: '☀️ Светлая', thm_dark: '🌙 Тёмная', thm_ocean: '🌊 Океан', set_accent: 'Акцентный цвет',
         acc_blue: 'Синий', acc_green: 'Зелёный', acc_violet: 'Фиолет.', acc_amber: 'Оранж.',
         set_font: 'Размер шрифта', fnt_sm: 'Мелкий', fnt_md: 'Обычный', fnt_lg: 'Крупный', set_curr: 'Валюта',
-        auth_title: 'Аккаунт (Вход / Регистрация)', auth_tab_login: 'Войти', auth_tab_reg: 'Регистрация', auth_name_lbl: 'Имя и Фамилия', auth_email_lbl: 'E-mail адрес', auth_pass_lbl: 'Пароль', auth_switch_btn: 'Аккаунт / Вход', guest_mode: 'Режим гостя', guest_sub: 'Войдите, чтобы сохранить настройки', vip_locked_msg: 'VIP-режим (доп. темы, шрифты и приоритет) активируется только администратором.', vip_title: '👑 Настройки VIP и Приоритет', vip_badge: 'VIP АКТИВЕН', vip_themes_lbl: 'VIP Доп. Темы', vip_accents_lbl: 'VIP Акцентные цвета', vip_font_lbl: 'VIP Стиль шрифта', vip_card_lbl: 'Мягкие Люкс-карты', vip_priority_note: '✨ Ваши заказы автоматически отправляются с меткой "👑 VIP Приоритет" и выполняются без очереди.', adm_panel_title: '🛡️ Панель администратора', adm_vip_grant_lbl: 'Выдать / снять VIP (E-mail):', adm_vip_btn: '👑 VIP Вкл / Выкл', adm_logout: 'Выйти', adm_ok: 'Режим админа включён!', auth_err_login: 'Неверный e-mail или пароль!', auth_err_email: 'Введите настоящий адрес @gmail.com!', auth_err_name: 'Имя должно содержать минимум 2 буквы!', auth_err_pass: 'Пароль должен содержать минимум 6 символов!', auth_err_exists: 'Этот e-mail уже зарегистрирован!', auth_ok_reg: 'Аккаунт создан!', auth_ok_login: 'Вход выполнен!', set_w3_lbl: 'Ключ авто-почты (Web3Forms)', set_w3_get: 'Получить ключ →', set_anim: 'Анимации', set_anim_sub: 'Включить / отключить эффекты', anim_on: 'Вкл', anim_off: 'Выкл',
+        auth_title: 'Аккаунт (Вход / Регистрация)', auth_tab_login: 'Войти', auth_tab_reg: 'Регистрация', auth_name_lbl: 'Имя и Фамилия', auth_email_lbl: 'E-mail адрес', auth_pass_lbl: 'Пароль', auth_switch_btn: 'Аккаунт / Вход', guest_mode: 'Режим гостя', guest_sub: 'Войдите, чтобы сохранить настройки', vip_locked_msg: 'VIP-режим (доп. темы, шрифты и приоритет) активируется только администратором.', vip_title: '👑 Настройки VIP и Приоритет', vip_badge: 'VIP АКТИВЕН', vip_themes_lbl: 'VIP Доп. Темы', vip_accents_lbl: 'VIP Акцентные цвета', vip_font_lbl: 'VIP Стиль шрифта', vip_card_lbl: 'Мягкие Люкс-карты', vip_priority_note: '✨ Ваши заказы автоматически отправляются с меткой "👑 VIP Приоритет" и выполняются без очереди.', adm_panel_title: '🛡️ Панель администратора', adm_vip_grant_lbl: 'Выдать / снять VIP (E-mail):', adm_vip_btn: '👑 VIP Вкл / Выкл', adm_logout: 'Выйти', adm_ok: 'Режим админа включён!', auth_err_login: 'Неверный e-mail или пароль!', auth_err_email: 'Введите настоящий адрес @gmail.com!', auth_err_name: 'Имя должно содержать минимум 2 буквы!', auth_err_pass: 'Пароль должен содержать минимум 6 символов!', auth_err_exists: 'Этот e-mail уже зарегистрирован!', auth_ok_reg: 'Аккаунт создан!', auth_ok_login: 'Вход выполнен!', auth_or: 'или', set_w3_lbl: 'Ключ авто-почты (Web3Forms)', set_w3_get: 'Получить ключ →', set_anim: 'Анимации', set_anim_sub: 'Включить / отключить эффекты', anim_on: 'Вкл', anim_off: 'Выкл',
         btn_reset: 'Сбросить', btn_close: 'Закрыть', ftr_place: 'Rəqəmsal Az • Баку, Азербайджан',
         toast_rev_empty: 'Пожалуйста, напишите текст отзыва.', toast_rev_ok: 'Отзыв добавлен! Открывается окно отправки письма.',
         toast_reset: 'Настройки сброшены.', toast_ord_saved: 'Заказ добавлен в раздел «Мои заказы»!',
@@ -1310,7 +1316,7 @@
         thm_light: '☀️ Light', thm_dark: '🌙 Dark', thm_ocean: '🌊 Ocean', set_accent: 'Accent Color',
         acc_blue: 'Blue', acc_green: 'Green', acc_violet: 'Violet', acc_amber: 'Amber',
         set_font: 'Font Size', fnt_sm: 'Small', fnt_md: 'Normal', fnt_lg: 'Large', set_curr: 'Currency Display',
-        auth_title: 'Account (Sign In / Sign Up)', auth_tab_login: 'Sign In', auth_tab_reg: 'Sign Up', auth_name_lbl: 'Full Name', auth_email_lbl: 'Email Address', auth_pass_lbl: 'Password', auth_switch_btn: 'Account / Sign In', guest_mode: 'Guest Mode', guest_sub: 'Sign in to save your preferences', vip_locked_msg: 'VIP Mode (extra themes, fonts & priority service) is unlocked only by the Admin.', vip_title: '👑 VIP Settings & Priority', vip_badge: 'VIP ACTIVE', vip_themes_lbl: 'VIP Extra Themes', vip_accents_lbl: 'VIP Accent Colors', vip_font_lbl: 'VIP Font Style', vip_card_lbl: 'Luxury Soft Cards', vip_priority_note: '✨ Your orders are automatically tagged "👑 VIP Priority" and handled first.', adm_panel_title: '🛡️ Admin Control Panel', adm_vip_grant_lbl: 'Grant / revoke VIP for any account (Email):', adm_vip_btn: '👑 Toggle VIP', adm_logout: 'Log out', adm_ok: 'Admin mode enabled!', auth_err_login: 'Incorrect email or password!', auth_err_email: 'Please enter a valid @gmail.com address!', auth_err_name: 'Full name must be at least 2 letters!', auth_err_pass: 'Password must be at least 6 characters!', auth_err_exists: 'Email already registered!', auth_ok_reg: 'Account created!', auth_ok_login: 'Signed in!', set_w3_lbl: 'Auto-Email Key (Web3Forms)', set_w3_get: 'Get free key →', set_anim: 'Animations', set_anim_sub: 'Turn motion effects on / off', anim_on: 'On', anim_off: 'Off',
+        auth_title: 'Account (Sign In / Sign Up)', auth_tab_login: 'Sign In', auth_tab_reg: 'Sign Up', auth_name_lbl: 'Full Name', auth_email_lbl: 'Email Address', auth_pass_lbl: 'Password', auth_switch_btn: 'Account / Sign In', guest_mode: 'Guest Mode', guest_sub: 'Sign in to save your preferences', vip_locked_msg: 'VIP Mode (extra themes, fonts & priority service) is unlocked only by the Admin.', vip_title: '👑 VIP Settings & Priority', vip_badge: 'VIP ACTIVE', vip_themes_lbl: 'VIP Extra Themes', vip_accents_lbl: 'VIP Accent Colors', vip_font_lbl: 'VIP Font Style', vip_card_lbl: 'Luxury Soft Cards', vip_priority_note: '✨ Your orders are automatically tagged "👑 VIP Priority" and handled first.', adm_panel_title: '🛡️ Admin Control Panel', adm_vip_grant_lbl: 'Grant / revoke VIP for any account (Email):', adm_vip_btn: '👑 Toggle VIP', adm_logout: 'Log out', adm_ok: 'Admin mode enabled!', auth_err_login: 'Incorrect email or password!', auth_err_email: 'Please enter a valid @gmail.com address!', auth_err_name: 'Full name must be at least 2 letters!', auth_err_pass: 'Password must be at least 6 characters!', auth_err_exists: 'Email already registered!', auth_ok_reg: 'Account created!', auth_ok_login: 'Signed in!', auth_or: 'or', set_w3_lbl: 'Auto-Email Key (Web3Forms)', set_w3_get: 'Get free key →', set_anim: 'Animations', set_anim_sub: 'Turn motion effects on / off', anim_on: 'On', anim_off: 'Off',
         btn_reset: 'Reset Settings', btn_close: 'Close', ftr_place: 'Rəqəmsal Az • Baku, Azerbaijan',
         toast_rev_empty: 'Please enter your review text.', toast_rev_ok: 'Review added! Opening email window.',
         toast_reset: 'Settings reset.', toast_ord_saved: 'Order saved to My Orders!',
@@ -1361,6 +1367,8 @@
       updateCalc();
       updatePreview();
     initServerSync();
+    window.addEventListener('load', initGoogleSignIn);
+    setTimeout(initGoogleSignIn, 1200);
       renderOrders();
       renderReviews();
     }
@@ -1446,6 +1454,8 @@
       detailsInput.value = `${t('calc_choice_prefix')}: ${calcTier.options[calcTier.selectedIndex].text} (${calcResult.textContent})`;
       updatePreview();
     initServerSync();
+    window.addEventListener('load', initGoogleSignIn);
+    setTimeout(initGoogleSignIn, 1200);
       showView('order');
     });
 
@@ -1804,8 +1814,8 @@
 
     if (tabLoginBtn) tabLoginBtn.addEventListener('click', () => setAuthMode('login'));
     if (tabRegBtn) tabRegBtn.addEventListener('click', () => setAuthMode('register'));
-    document.getElementById('openAuthBtn').addEventListener('click', () => { syncAdminUI(); authModal.classList.remove('hidden'); });
-    document.getElementById('openAuthFromSetBtn').addEventListener('click', () => { settingsModal.classList.add('hidden'); syncAdminUI(); authModal.classList.remove('hidden'); });
+    document.getElementById('openAuthBtn').addEventListener('click', () => { syncAdminUI(); initGoogleSignIn(); authModal.classList.remove('hidden'); });
+    document.getElementById('openAuthFromSetBtn').addEventListener('click', () => { settingsModal.classList.add('hidden'); syncAdminUI(); initGoogleSignIn(); authModal.classList.remove('hidden'); });
     document.getElementById('closeAuthBtn').addEventListener('click', () => authModal.classList.add('hidden'));
     authModal.addEventListener('click', (e) => { if (e.target === authModal) authModal.classList.add('hidden'); });
     authSubmitBtn.addEventListener('click', handleAuthSubmit);
@@ -1814,6 +1824,65 @@
     });
     document.getElementById('setLogoutBtn').addEventListener('click', doLogout);
     document.getElementById('authModalLogoutBtn').addEventListener('click', () => { doLogout(); authModal.classList.add('hidden'); });
+
+
+    // Google Sign-In
+    const GOOGLE_CLIENT_ID = '465282568396-l18efbovg8m99umv5lmj2ua58m5lgb2m.apps.googleusercontent.com';
+    function decodeJwtPayload(token) {
+      try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+        return JSON.parse(jsonPayload);
+      } catch { return null; }
+    }
+
+    async function handleGoogleCredential(response) {
+      const cred = response && response.credential;
+      if (!cred) return;
+      if (serverOnline) {
+        try {
+          const data = await apiReq('/api/auth/google', 'POST', { credential: cred, settings });
+          authToken = data.token;
+          safeSave(STORAGE_TOKEN, authToken);
+          currentUser = data.user;
+          isAdmin = !!data.user.isAdmin;
+          isVip = !!data.user.isVip;
+          if (data.user.settings) settings = { ...DEFAULT_SETTINGS, ...data.user.settings };
+          const ord = await apiReq('/api/orders');
+          orders = ord.orders || [];
+          applySettings(); syncAdminUI();
+          authModal.classList.add('hidden');
+          showToast(isAdmin ? t('adm_ok') : t('auth_ok_login'));
+          return;
+        } catch (err) {
+          showAuthErr(err.message);
+          return;
+        }
+      }
+      const info = decodeJwtPayload(cred);
+      if (!info || !info.email) { showAuthErr(t('auth_err_email')); return; }
+      const email = info.email.toLowerCase();
+      const name = info.name || email.split('@')[0];
+      if (!usersDb[email] && email !== ADMIN_EMAIL) {
+        usersDb[email] = { name, email, password: '', googleVerified: true, settings: { ...DEFAULT_SETTINGS } };
+        safeSave(STORAGE_USERS, usersDb);
+      }
+      currentUser = { name, email };
+      safeSave(STORAGE_CURRENT_USER, currentUser);
+      loadAccountState(); applySettings(); syncAdminUI();
+      authModal.classList.add('hidden');
+      showToast(t('auth_ok_login'));
+    }
+
+    function initGoogleSignIn() {
+      const container = document.getElementById('googleBtnContainer');
+      if (!container || !window.google || !window.google.accounts || !window.google.accounts.id) return;
+      if (container.dataset.inited === '1') return;
+      container.dataset.inited = '1';
+      window.google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleGoogleCredential });
+      window.google.accounts.id.renderButton(container, { theme: 'outline', size: 'large', width: 320, text: 'signin_with', shape: 'pill' });
+    }
 
     // Orders & History
     const ordersList = document.getElementById('ordersList');
@@ -2123,6 +2192,8 @@
     renderOrders();
     updatePreview();
     initServerSync();
+    window.addEventListener('load', initGoogleSignIn);
+    setTimeout(initGoogleSignIn, 1200);
   </script>
 </body>
 </html>

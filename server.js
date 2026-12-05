@@ -9,6 +9,7 @@ const nodemailer = require('nodemailer');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'reqemsalazoffical@yahoo.com').toLowerCase();
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '465282568396-l18efbovg8m99umv5lmj2ua58m5lgb2m.apps.googleusercontent.com';
 const ADMIN_PASSWORDS = [process.env.ADMIN_PASS || 'reqemsalazoficce2026.', 'reqemsalazoficce2026'];
 
 const DATA_DIR = path.join(__dirname, 'data');
@@ -148,6 +149,49 @@ app.post('/api/auth/login', (req, res) => {
   db.sessions[token] = { email, createdAt: Date.now() };
   writeDb(db);
   res.json({ token, user: { name: u.name, email: u.email, isAdmin: false, isVip: !!u.isVip, settings: u.settings || {} } });
+});
+
+
+app.post('/api/auth/google', async (req, res) => {
+  try {
+    const credential = String(req.body.credential || '').trim();
+    if (!credential) return res.status(400).json({ error: 'Google token boşdur!' });
+    const gRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`);
+    if (!gRes.ok) return res.status(401).json({ error: 'Google təsdiqi uğursuz oldu!' });
+    const info = await gRes.json();
+    if (info.aud !== GOOGLE_CLIENT_ID || (info.email_verified !== 'true' && info.email_verified !== true)) {
+      return res.status(401).json({ error: 'Google hesabı təsdiqlənmədi!' });
+    }
+    const email = String(info.email || '').trim().toLowerCase();
+    const name = String(info.name || email.split('@')[0]).trim();
+    const db = readDb();
+
+    if (email === ADMIN_EMAIL) {
+      const token = crypto.randomBytes(24).toString('hex');
+      db.sessions[token] = { email: ADMIN_EMAIL, createdAt: Date.now() };
+      writeDb(db);
+      const adminSettings = (db.users[ADMIN_EMAIL] && db.users[ADMIN_EMAIL].settings) || {};
+      return res.json({ token, user: { name: 'Admin', email: ADMIN_EMAIL, isAdmin: true, isVip: true, settings: adminSettings } });
+    }
+
+    if (!db.users[email]) {
+      db.users[email] = {
+        name,
+        email,
+        googleVerified: true,
+        isVip: false,
+        settings: req.body.settings || {},
+        createdAt: new Date().toISOString(),
+      };
+    }
+    const token = crypto.randomBytes(24).toString('hex');
+    db.sessions[token] = { email, createdAt: Date.now() };
+    writeDb(db);
+    const u = db.users[email];
+    res.json({ token, user: { name: u.name, email: u.email, isAdmin: false, isVip: !!u.isVip, settings: u.settings || {} } });
+  } catch (err) {
+    res.status(500).json({ error: 'Google giriş xətası' });
+  }
 });
 
 app.get('/api/auth/me', (req, res) => {
