@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rəqəmsal Az — Onlayn Biznes və Sənəd Xidmətləri</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    :root {
+      --accent-bg: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-text: #1d4ed8;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    body.theme-dark { background-color: #0f172a; color: #f1f5f9; }
+    body.theme-dark .surface { background-color: #1e293b; border-color: #334155; color: #f1f5f9; }
+    body.theme-dark .surface-muted { background-color: #0f172a; border-color: #334155; color: #cbd5e1; }
+    body.theme-dark .text-muted { color: #94a3b8; }
+    body.theme-dark .nav-bar { background-color: rgba(15, 23, 42, 0.95); border-color: #334155; }
+    body.theme-dark input, body.theme-dark select, body.theme-dark textarea {
+      background-color: #0f172a; border-color: #475569; color: #f8fafc;
+    }
+    body.theme-ocean { background-color: #ecfeff; color: #0f172a; }
+    body.theme-ocean .surface { background-color: #ffffff; border-color: #a5f3fc; }
+    body.theme-ocean .nav-bar { background-color: rgba(255, 255, 255, 0.95); border-color: #a5f3fc; }
+
+    body.accent-blue { --accent-bg: #1d4ed8; --accent-hover: #1e40af; --accent-text: #1d4ed8; }
+    body.accent-emerald { --accent-bg: #059669; --accent-hover: #047857; --accent-text: #059669; }
+    body.accent-violet { --accent-bg: #7c3aed; --accent-hover: #6d28d9; --accent-text: #7c3aed; }
+    body.accent-amber { --accent-bg: #d97706; --accent-hover: #b45309; --accent-text: #d97706; }
+    body.accent-rose { --accent-bg: #e11d48; --accent-hover: #be123c; --accent-text: #e11d48; }
+    body.accent-cyan { --accent-bg: #0891b2; --accent-hover: #0e7490; --accent-text: #0891b2; }
+
+    body.theme-gold { background-color: #fffbeb; color: #1c1917; }
+    body.theme-gold .surface { background-color: #ffffff; border-color: #fde68a; }
+    body.theme-gold .nav-bar { background-color: rgba(255, 251, 235, 0.95); border-color: #fde68a; }
+
+    body.theme-midnight { background-color: #130f26; color: #f5f3ff; }
+    body.theme-midnight .surface { background-color: #1f193d; border-color: #3b2f6e; color: #f5f3ff; }
+    body.theme-midnight .surface-muted { background-color: #130f26; border-color: #3b2f6e; color: #ddd6fe; }
+    body.theme-midnight .text-muted { color: #c4b5fd; }
+    body.theme-midnight .nav-bar { background-color: rgba(19, 15, 38, 0.95); border-color: #3b2f6e; }
+    body.theme-midnight input, body.theme-midnight select, body.theme-midnight textarea {
+      background-color: #130f26; border-color: #4c1d95; color: #f5f3ff;
+    }
+
+    body.theme-emeraldpro { background-color: #052e16; color: #ecfdf5; }
+    body.theme-emeraldpro .surface { background-color: #064e3b; border-color: #047857; color: #ecfdf5; }
+    body.theme-emeraldpro .surface-muted { background-color: #052e16; border-color: #047857; color: #a7f3d0; }
+    body.theme-emeraldpro .text-muted { color: #6ee7b7; }
+    body.theme-emeraldpro .nav-bar { background-color: rgba(5, 46, 22, 0.95); border-color: #047857; }
+    body.theme-emeraldpro input, body.theme-emeraldpro select, body.theme-emeraldpro textarea {
+      background-color: #052e16; border-color: #059669; color: #ecfdf5;
+    }
+
+    body.theme-sunset { background-color: #fff1f2; color: #1f1215; }
+    body.theme-sunset .surface { background-color: #ffffff; border-color: #fecdd3; }
+    body.theme-sunset .nav-bar { background-color: rgba(255, 241, 242, 0.95); border-color: #fecdd3; }
+
+    body.ff-serif { font-family: Georgia, 'Times New Roman', serif; }
+    body.ff-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    body.vip-rounded .surface { border-radius: 1.75rem; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.12); }
+
+    .accent-btn { background-color: var(--accent-bg); color: #ffffff; }
+    .accent-btn:hover { background-color: var(--accent-hover); }
+    .accent-txt { color: var(--accent-text); }
+
+    html.font-sm { font-size: 13px; }
+    html.font-md { font-size: 16px; }
+    html.font-lg { font-size: 19px; }
+
+    .tech-grid-bg {
+      background-color: #060b19;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(29, 78, 216, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(16, 185, 129, 0.2), transparent 45%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: auto, auto, 38px 38px, 38px 38px;
+    }
+
+    @keyframes barGrow { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+    @keyframes floatCard { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    @keyframes lineType { 0% { width: 20%; opacity: 0.5; } 50% { width: 92%; opacity: 1; } 100% { width: 20%; opacity: 0.5; } }
+    @keyframes pulseRing { 0%, 100% { transform: scale(1); opacity: 0.92; } 50% { transform: scale(1.06); opacity: 1; } }
+    .anim-bar { transform-origin: bottom; animation: barGrow 2.4s ease-in-out infinite; }
+    .anim-bar-2 { animation-delay: 0.3s; }
+    .anim-bar-3 { animation-delay: 0.6s; }
+    .anim-bar-4 { animation-delay: 0.9s; }
+    .anim-float { animation: floatCard 3.2s ease-in-out infinite; }
+    .anim-line { animation: lineType 3s ease-in-out infinite; }
+    .anim-line-2 { animation-delay: 0.5s; }
+    .anim-pulse { animation: pulseRing 2.2s ease-in-out infinite; }
+    @keyframes scanVertical { 0%, 100% { transform: translateY(2px); opacity: 0.7; } 50% { transform: translateY(46px); opacity: 1; } }
+    @keyframes scanHorizontal { 0% { transform: translateX(-100%); } 100% { transform: translateX(220%); } }
+    @keyframes slideHighlight { 0%, 100% { border-color: rgba(255,255,255,0.15); transform: scale(1); } 50% { border-color: rgba(167,139,250,0.85); transform: scale(1.06); } }
+    @keyframes badgeCycle { 0%, 100% { opacity: 0.65; transform: scale(0.97); } 50% { opacity: 1; transform: scale(1.04); } }
+    .anim-line-3 { animation-delay: 1s; }
+    .anim-scan-v { animation: scanVertical 2.2s ease-in-out infinite; }
+    .anim-shimmer { position: relative; overflow: hidden; }
+    .anim-shimmer::after { content: ''; position: absolute; inset: 0; width: 45%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent); animation: scanHorizontal 2.8s ease-in-out infinite; pointer-events: none; }
+    .anim-slide-1 { animation: slideHighlight 3.6s ease-in-out infinite; }
+    .anim-slide-2 { animation: slideHighlight 3.6s ease-in-out 1.2s infinite; }
+    .anim-slide-3 { animation: slideHighlight 3.6s ease-in-out 2.4s infinite; }
+    .anim-badge { animation: badgeCycle 2.4s ease-in-out infinite; }
+    .home-service-card, .service-card { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease; }
+    .home-service-card:hover, .service-card:hover { transform: translateY(-5px); }
+
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes modalPopIn { from { opacity: 0; transform: scale(0.92) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes fadeInBackdrop { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideDownFade { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .page-view:not(.hidden) { animation: fadeSlideIn 0.36s cubic-bezier(0.16, 1, 0.3, 1); }
+    #settingsModal:not(.hidden), #shareModal:not(.hidden) { animation: fadeInBackdrop 0.22s ease-out; }
+    #settingsModal:not(.hidden) > div, #shareModal:not(.hidden) > div { animation: modalPopIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .faq-body:not(.hidden), #reviewForm:not(.hidden), #mobileMenu:not(.hidden), #orderEmailFallback:not(.hidden), #reviewEmailFallback:not(.hidden), #contactEmailFallback:not(.hidden), #globalToast:not(.hidden) { animation: slideDownFade 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+    button, a { transition: transform 0.16s ease, background-color 0.2s ease, opacity 0.2s ease; }
+    button:active, a:active { transform: scale(0.97); }
+
+    body.no-anim * { animation: none !important; transition: none !important; }
+    body.no-anim button:active, body.no-anim a:active { transform: none !important; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col font-md theme-light accent-blue">
+
+  <!-- Top Navigation -->
+  <header class="nav-bar sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <button type="button" data-nav="home" class="nav-link flex items-center gap-2 text-left shrink-0">
+        <img src="data:image/jpeg;base64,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" alt="Rəqəmsal Az Loqo" class="w-9 h-9 rounded-full object-cover border border-slate-200" />
+        <span class="font-bold text-sm sm:text-lg tracking-tight">Rəqəmsal Az</span>
+      </button>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center gap-1">
+        <button type="button" data-nav="home" class="nav-link nav-tab px-3 py-2 rounded-lg text-sm font-semibold transition bg-blue-50 text-blue-700" data-i18n="nav_home">Ana Səhifə</button>
+        <button type="button" data-nav="services" class="nav-link nav-tab px-3 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:bg-slate-100" data-i18n="nav_services">Xidmətlər</button>
+        <button type="button" data-nav="order" class="nav-link nav-tab px-3 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:bg-slate-100" data-i18n="nav_order">Sifariş</button>
+        <button type="button" data-nav="orders" class="nav-link nav-tab px-3 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
+          <span data-i18n="nav_orders">Sifarişlərim</span> <span id="ordersBadge" class="ml-1 inline-flex items-center justify-center rounded-full accent-btn text-xs px-1.5 py-0.5">0</span>
+        </button>
+        <button type="button" data-nav="contact" class="nav-link nav-tab px-3 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:bg-slate-100" data-i18n="nav_contact">Bizimlə Əlaqə</button>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <div class="inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5 surface" role="group" aria-label="Dil">
+          <button type="button" data-lang="az" class="lang-btn px-1.5 sm:px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-bold transition">AZ</button>
+          <button type="button" data-lang="ru" class="lang-btn px-1.5 sm:px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-bold transition">RU</button>
+          <button type="button" data-lang="en" class="lang-btn px-1.5 sm:px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-bold transition">EN</button>
+        </div>
+        <button type="button" id="openAuthBtn" class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-2 sm:px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition surface shrink-0" aria-label="Hesab">
+          <span id="headerAccountIcon">👤</span><span id="headerAccountBadge" class="hidden sm:inline ml-1">Hesab</span>
+        </button>
+        <button type="button" id="openSettingsBtn" class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-2 sm:px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition surface shrink-0" aria-label="Ayarlar">
+          ⚙️ <span data-i18n="btn_settings" class="hidden sm:inline ml-1">Ayarlar</span>
+        </button>
+        <button type="button" id="headerShareBtn" data-i18n="btn_share_friends" class="hidden sm:inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 transition shrink-0">Dostlarınla paylaş</button>
+        <button type="button" id="mobileMenuBtn" class="lg:hidden inline-flex items-center justify-center rounded-lg border border-slate-200 px-2.5 py-1.5 text-base font-bold text-slate-700 hover:bg-slate-100 surface shrink-0" aria-label="Menyu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 surface">
+      <button type="button" data-nav="home" class="nav-link nav-tab block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold bg-blue-50 text-blue-700" data-i18n="nav_home">Ana Səhifə</button>
+      <button type="button" data-nav="services" class="nav-link nav-tab block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100" data-i18n="nav_services">Xidmətlər</button>
+      <button type="button" data-nav="order" class="nav-link nav-tab block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100" data-i18n="nav_order">Sifariş</button>
+      <button type="button" data-nav="orders" class="nav-link nav-tab block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100" data-i18n="nav_orders">Sifarişlərim</button>
+      <button type="button" data-nav="contact" class="nav-link nav-tab block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100" data-i18n="nav_contact">Bizimlə Əlaqə</button>
+      <button type="button" id="mobileShareBtn" data-i18n="btn_share_friends" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-emerald-600 hover:bg-emerald-50">Dostlarınla paylaş</button>
+    </div>
+  </header>
+
+  <div id="globalToast" class="hidden fixed bottom-5 right-5 z-50 rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-lg">
+    Bildiriş
+  </div>
+
+  <main class="flex-1">
+    <!-- PAGE 1: ANA SƏHİFƏ -->
+    <section id="view-home" class="page-view">
+      <!-- Big Full-Width Tech Hero (Bakusec-inspired dark grid + centered photo with Rəqəmsal Az below) -->
+      <div class="tech-grid-bg text-white py-16 sm:py-24 px-4 sm:px-6 border-b border-slate-800">
+        <div class="max-w-5xl mx-auto text-center">
+          <div class="inline-flex flex-col items-center mb-6">
+            <div class="p-2 rounded-full bg-white/10 border border-blue-400/40 shadow-2xl shadow-blue-500/20 anim-pulse">
+              <img src="data:image/jpeg;base64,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" alt="Rəqəmsal Az" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover bg-white" />
+            </div>
+            <div class="mt-3 text-xl sm:text-2xl font-extrabold tracking-wide text-white">Rəqəmsal Az</div>
+            <div class="mt-1.5 inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3.5 py-1 text-xs font-semibold text-emerald-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span data-i18n="hero_sub">Bakı • 100% Onlayn Biznes və Sənəd Həlləri</span>
+            </div>
+          </div>
+
+          <h1 data-i18n="hero_h1" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto mb-5">Müasir Biznesiniz üçün Rəqəmsal Sistemlər, Saytlar və Peşəkar Sənədlər</h1>
+          <p data-i18n="hero_desc" class="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">Rəqəmsal Az — kiçik və orta sahibkarlar, mağazalar, tədris mərkəzləri və iş axtaranlar üçün vaxtınıza qənaət edən peşəkar onlayn xidmət mərkəzidir. Satış və xərc uçotunuzu avtomatlaşdırır, biznesinizi internetə çıxaran sürətli saytlar qurur və karyeranızı gücləndirən CV və tərcümə işlərini görürük.</p>
+
+          <!-- Rich Info Pillars inside Hero -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto text-left">
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm">
+              <div data-i18n="pillar1_title" class="text-emerald-400 font-bold text-sm uppercase tracking-wider mb-1">Dəqiq Uçot</div>
+              <p data-i18n="pillar1_desc" class="text-xs sm:text-sm text-slate-300">Gündəlik gəlir, xərc, anbar qalığı və xalis mənfəəti avtomatik hesablayan Excel / Google Sheets cədvəlləri.</p>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm">
+              <div data-i18n="pillar2_title" class="text-blue-400 font-bold text-sm uppercase tracking-wider mb-1">Sürətli Veb</div>
+              <p data-i18n="pillar2_desc" class="text-xs sm:text-sm text-slate-300">Telefon və kompüterdə qüsursuz açılan, məhsullarınızı tanıdan və WhatsApp-a yönləndirən 1 səhifəlik saytlar.</p>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm">
+              <div data-i18n="pillar3_title" class="text-amber-400 font-bold text-sm uppercase tracking-wider mb-1">Karyera və Mətn</div>
+              <p data-i18n="pillar3_desc" class="text-xs sm:text-sm text-slate-300">İşəgötürənlərin diqqətini çəkən müasir CV-lər, rəsmi məktublar və 3 dildə (AZ/RU/EN) tərcümə xidməti.</p>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm">
+              <div data-i18n="pillar4_title" class="text-violet-400 font-bold text-sm uppercase tracking-wider mb-1">Təqdimat və Slayd</div>
+              <p data-i18n="pillar4_desc" class="text-xs sm:text-sm text-slate-300">Biznes, dərs və layihə müdafiəsi üçün qrafik və infoqrafikalı PowerPoint / PDF təqdimatlar.</p>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm">
+              <div data-i18n="pillar5_title" class="text-cyan-400 font-bold text-sm uppercase tracking-wider mb-1">QR Menyu və Form</div>
+              <p data-i18n="pillar5_desc" class="text-xs sm:text-sm text-slate-300">Kafe, restoran və mağazalar üçün telefonla dərhal açılan QR menyular və onlayn sifariş formları.</p>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm">
+              <div data-i18n="pillar6_title" class="text-rose-400 font-bold text-sm uppercase tracking-wider mb-1">Sənəd və PDF</div>
+              <p data-i18n="pillar6_desc" class="text-xs sm:text-sm text-slate-300">Müqavilə, ərizə və cədvəllərin səliqəli Word/PDF yığımı, birləşdirilməsi və çapa hazırlanması.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Xidmətlərimiz (Live Animations + Direct Details on Home) -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-14">
+        <div class="text-center mb-10">
+          <h2 data-i18n="home_srv_title" class="text-2xl sm:text-3xl font-bold mb-2">Xidmətlərimiz</h2>
+          <p data-i18n="home_srv_sub" class="text-muted text-slate-600 text-sm sm:text-base">Hər xidmət biznesinizin ehtiyacına uyğun sıfırdan qurulur və tam işlək şəkildə təhvil verilir.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          <!-- Animation 1 -->
+          <div class="home-service-card surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-blue-950 to-slate-900 p-5 flex flex-col justify-between anim-shimmer">
+                <div class="flex items-center justify-between text-xs text-blue-200 font-semibold">
+                  <span data-i18n="card1_badge">SATIŞ VƏ XƏRC CƏDVƏLİ</span>
+                  <span data-i18n="card1_tag" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 anim-badge">+Avto Cəm</span>
+                </div>
+                <div class="grid grid-cols-5 gap-2 items-end h-20 pt-2">
+                  <div class="bg-blue-500 rounded-t-md h-3/4 anim-bar"></div>
+                  <div class="bg-emerald-400 rounded-t-md h-full anim-bar anim-bar-2"></div>
+                  <div class="bg-cyan-400 rounded-t-md h-2/3 anim-bar anim-bar-3"></div>
+                  <div class="bg-indigo-400 rounded-t-md h-5/6 anim-bar anim-bar-4"></div>
+                  <div class="bg-teal-400 rounded-t-md h-full anim-bar anim-bar-2"></div>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 text-[10px] text-slate-300 font-mono">
+                  <div data-i18n="card1_inc" class="bg-white/10 rounded px-2 py-1">Gəlir: ₼</div>
+                  <div data-i18n="card1_exp" class="bg-white/10 rounded px-2 py-1">Xərc: ₼</div>
+                  <div data-i18n="card1_prof" class="bg-emerald-500/25 text-emerald-200 rounded px-2 py-1 anim-pulse">Qazanc ✓</div>
+                </div>
+              </div>
+              <div class="p-5">
+                <h3 data-i18n="srv1_title" class="font-bold text-lg mb-1.5">Excel / Google Sheets Uçotu</h3>
+                <p data-i18n="card1_desc" class="text-sm text-muted text-slate-600 mb-3">Mağaza, anbar, kurs və ya şəxsi bizneslər üçün avtomatik hesablayan cədvəl sistemləri.</p>
+              </div>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between surface-muted">
+              <span class="price-tag font-bold accent-txt" data-azn="15–45 AZN" data-usd="$9–$26" data-eur="€8–€25">15–45 AZN</span>
+              <button type="button" data-service="Excel / Google Sheets Uçot Cədvəli" class="select-service-btn text-xs font-semibold accent-btn px-3.5 py-2 rounded-lg" data-i18n="btn_order_now">Sifariş et</button>
+            </div>
+          </div>
+
+          <!-- Animation 2 -->
+          <div class="home-service-card surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-emerald-950 to-slate-900 p-5 flex flex-col justify-between anim-shimmer">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-2 text-[10px] text-slate-400 font-mono">reqemsalaz.site</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 anim-float">
+                  <div class="bg-white/10 border border-white/15 rounded-lg p-2.5 space-y-1.5">
+                    <div class="h-2 w-3/4 bg-emerald-400 rounded anim-line"></div>
+                    <div class="h-1.5 w-full bg-white/30 rounded"></div>
+                    <div class="h-4 w-full bg-emerald-500/40 rounded mt-1"></div>
+                  </div>
+                  <div class="bg-white/10 border border-white/15 rounded-lg p-2.5 space-y-1.5">
+                    <div class="h-2 w-2/3 bg-sky-400 rounded anim-line anim-line-2"></div>
+                    <div class="h-1.5 w-full bg-white/30 rounded"></div>
+                    <div class="h-4 w-full bg-sky-500/40 rounded mt-1"></div>
+                  </div>
+                </div>
+                <div class="text-center">
+                  <span data-i18n="card2_wa" class="inline-block px-3 py-1 rounded-full bg-emerald-500 text-white text-[11px] font-semibold anim-pulse shadow-lg shadow-emerald-500/30">WhatsApp Sifariş Düyməsi</span>
+                </div>
+              </div>
+              <div class="p-5">
+                <h3 data-i18n="srv2_title" class="font-bold text-lg mb-1.5">1 Səhifəlik Biznes Saytı</h3>
+                <p data-i18n="card2_desc" class="text-sm text-muted text-slate-600 mb-3">Məhsullarınızı göstərən, mobil uyğun və müştərini birbaşa WhatsApp-a yönləndirən saytlar.</p>
+              </div>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between surface-muted">
+              <span class="price-tag font-bold accent-txt" data-azn="25–55 AZN" data-usd="$15–$32" data-eur="€14–€30">25–55 AZN</span>
+              <button type="button" data-service="1 Səhifəlik Biznes / Kataloq Saytı" class="select-service-btn text-xs font-semibold accent-btn px-3.5 py-2 rounded-lg" data-i18n="btn_order_now">Sifariş et</button>
+            </div>
+          </div>
+
+          <!-- Animation 3 -->
+          <div class="home-service-card surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-amber-950 to-slate-900 p-5 flex flex-col justify-between anim-shimmer">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-amber-200">
+                  <span data-i18n="card3_badge">PEŞƏKAR CV &amp; TƏRCÜMƏ</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-500/20 anim-badge">AZ / RU / EN</span>
+                </div>
+                <div class="bg-white/10 border border-white/15 rounded-xl p-3 space-y-2 anim-float">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-full bg-amber-400/80 anim-pulse"></div>
+                    <div class="h-2.5 w-24 bg-white/70 rounded"></div>
+                  </div>
+                  <div class="h-2 bg-amber-300/80 rounded anim-line"></div>
+                  <div class="h-2 bg-white/40 rounded anim-line anim-line-2"></div>
+                  <div class="h-1.5 bg-amber-200/40 rounded anim-line anim-line-3"></div>
+                </div>
+                <div class="flex justify-between text-[10px] text-amber-200/90 font-mono">
+                  <span>Word (.docx) ✓</span>
+                  <span>PDF Hazır ✓</span>
+                </div>
+              </div>
+              <div class="p-5">
+                <h3 data-i18n="srv3_title" class="font-bold text-lg mb-1.5">Peşəkar CV və Tərcümə</h3>
+                <p data-i18n="card3_desc" class="text-sm text-muted text-slate-600 mb-3">Azərbaycan, rus və ingilis dillərində səliqəli CV-lər və dəqiq mətn tərcümələri.</p>
+              </div>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between surface-muted">
+              <span class="price-tag font-bold accent-txt" data-azn="8–20 AZN" data-usd="$5–$12" data-eur="€4–€11">8–20 AZN</span>
+              <button type="button" data-service="Peşəkar CV / Mətn Tərcüməsi" class="select-service-btn text-xs font-semibold accent-btn px-3.5 py-2 rounded-lg" data-i18n="btn_order_now">Sifariş et</button>
+            </div>
+          </div>
+
+          <!-- Animation 4 -->
+          <div class="home-service-card surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-violet-950 to-slate-900 p-5 flex flex-col justify-between anim-shimmer">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-violet-200">
+                  <span data-i18n="card4_badge">TƏQDİMAT &amp; SLAYD</span>
+                  <span data-i18n="card4_tag" class="px-2 py-0.5 rounded bg-violet-500/20 anim-badge">PPTX / PDF</span>
+                </div>
+                <div class="bg-white/10 border border-white/15 rounded-xl p-3 space-y-2 anim-float">
+                  <div class="h-2.5 w-2/3 bg-violet-400 rounded anim-line"></div>
+                  <div class="grid grid-cols-3 gap-1.5 pt-1">
+                    <div class="h-9 bg-white/15 rounded border border-white/15 anim-slide-1 p-1 flex items-end"><div class="w-full h-3 bg-violet-400/50 rounded-sm"></div></div>
+                    <div class="h-9 bg-violet-400/25 rounded border border-violet-400/40 anim-slide-2 p-1 flex items-end"><div class="w-full h-5 bg-violet-300/70 rounded-sm"></div></div>
+                    <div class="h-9 bg-white/15 rounded border border-white/15 anim-slide-3 p-1 flex items-end"><div class="w-full h-4 bg-fuchsia-400/60 rounded-sm"></div></div>
+                  </div>
+                </div>
+                <div class="flex justify-between text-[10px] text-violet-200/90 font-mono">
+                  <span data-i18n="card4_f1">İnfoqrafika ✓</span>
+                  <span data-i18n="card4_f2">Hazır Dizayn ✓</span>
+                </div>
+              </div>
+              <div class="p-5">
+                <h3 data-i18n="srv4_title" class="font-bold text-lg mb-1.5">Təqdimat (Slayd) Hazırlanması</h3>
+                <p data-i18n="card4_desc" class="text-sm text-muted text-slate-600 mb-3">Biznes plan, şirkət və ya dərs üçün müasir PowerPoint və PDF təqdimatları.</p>
+              </div>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between surface-muted">
+              <span class="price-tag font-bold accent-txt" data-azn="15–35 AZN" data-usd="$9–$21" data-eur="€8–€19">15–35 AZN</span>
+              <button type="button" data-service="PowerPoint / PDF Təqdimat" data-i18n="btn_order_now" class="select-service-btn text-xs font-semibold accent-btn px-3.5 py-2 rounded-lg">Sifariş et</button>
+            </div>
+          </div>
+
+          <!-- Animation 5 -->
+          <div class="home-service-card surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-cyan-950 to-slate-900 p-5 flex flex-col justify-between anim-shimmer">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-cyan-200">
+                  <span data-i18n="card5_badge">QR MENYU &amp; ANKET</span>
+                  <span data-i18n="card5_tag" class="px-2 py-0.5 rounded bg-cyan-500/20 anim-badge">Onlayn</span>
+                </div>
+                <div class="flex items-center justify-center gap-3 anim-float">
+                  <div class="relative w-14 h-14 rounded-lg bg-white/95 p-1.5 grid grid-cols-3 gap-0.5 overflow-hidden shadow-lg">
+                    <span class="bg-slate-900 rounded-xs"></span><span class="bg-slate-300"></span><span class="bg-slate-900"></span>
+                    <span class="bg-slate-300"></span><span class="bg-slate-900"></span><span class="bg-slate-300"></span>
+                    <span class="bg-slate-900"></span><span class="bg-slate-300"></span><span class="bg-slate-900"></span>
+                    <div class="absolute left-0 right-0 top-0 h-0.5 bg-cyan-400 shadow-[0_0_8px_#22d3ee] anim-scan-v"></div>
+                  </div>
+                  <div class="space-y-1.5 text-[10px] text-cyan-100 font-mono">
+                    <div class="bg-white/10 rounded px-2 py-1 anim-pulse">QR Scan ✓</div>
+                    <div class="bg-cyan-500/25 rounded px-2 py-1">Google Form ✓</div>
+                  </div>
+                </div>
+                <div class="text-center text-[10px] text-cyan-200 font-mono" data-i18n="card5_f1">Avtomatik cədvələ yazılır</div>
+              </div>
+              <div class="p-5">
+                <h3 data-i18n="srv5_title" class="font-bold text-lg mb-1.5">QR Menyu və Onlayn Form</h3>
+                <p data-i18n="card5_desc" class="text-sm text-muted text-slate-600 mb-3">Kafe və mağazalar üçün QR menyu, müştəri anketi və avtomatik sifariş formu.</p>
+              </div>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between surface-muted">
+              <span class="price-tag font-bold accent-txt" data-azn="12–30 AZN" data-usd="$7–$18" data-eur="€7–€17">12–30 AZN</span>
+              <button type="button" data-service="QR Menyu və Onlayn Sifariş Formu" data-i18n="btn_order_now" class="select-service-btn text-xs font-semibold accent-btn px-3.5 py-2 rounded-lg">Sifariş et</button>
+            </div>
+          </div>
+
+          <!-- Animation 6 -->
+          <div class="home-service-card surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+            <div>
+              <div class="h-44 bg-gradient-to-br from-rose-950 to-slate-900 p-5 flex flex-col justify-between anim-shimmer">
+                <div class="flex items-center justify-between text-[11px] font-semibold text-rose-200">
+                  <span data-i18n="card6_badge">WORD / PDF SƏNƏD</span>
+                  <span data-i18n="card6_tag" class="px-2 py-0.5 rounded bg-rose-500/20 anim-badge">Sürətli</span>
+                </div>
+                <div class="bg-white/10 border border-white/15 rounded-xl p-3 space-y-2 anim-float">
+                  <div class="h-2 bg-rose-300/85 rounded anim-line"></div>
+                  <div class="h-2 bg-white/50 rounded w-5/6 anim-line anim-line-2"></div>
+                  <div class="h-2 bg-rose-200/40 rounded w-2/3 anim-line anim-line-3"></div>
+                </div>
+                <div class="flex justify-between text-[10px] text-rose-200/90 font-mono">
+                  <span class="anim-pulse">PDF &harr; Word ✓</span>
+                  <span data-i18n="card6_f1">Səliqəli Yığım ✓</span>
+                </div>
+              </div>
+              <div class="p-5">
+                <h3 data-i18n="srv6_title" class="font-bold text-lg mb-1.5">Sənəd Yığımı və PDF Redaktə</h3>
+                <p data-i18n="card6_desc" class="text-sm text-muted text-slate-600 mb-3">Şəkil və skanlardan mətn yığımı, PDF birləşdirmə və rəsmi sənəd tərtibatı.</p>
+              </div>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between surface-muted">
+              <span class="price-tag font-bold accent-txt" data-azn="5–15 AZN" data-usd="$3–$9" data-eur="€3–€8">5–15 AZN</span>
+              <button type="button" data-service="Sənəd Yığımı və PDF Redaktə" data-i18n="btn_order_now" class="select-service-btn text-xs font-semibold accent-btn px-3.5 py-2 rounded-lg">Sifariş et</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Price Calculator -->
+        <div class="surface bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-5">
+              <h3 data-i18n="calc_title" class="text-xl font-bold mb-2">Sürətli Qiymət Hesablayıcı</h3>
+              <p data-i18n="calc_sub" class="text-sm text-muted text-slate-600">Xidmət növünü və mürəkkəblik səviyyəsini seçərək təxmini qiyməti dərhal hesablayın.</p>
+            </div>
+            <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+              <div>
+                <label for="calcService" data-i18n="lbl_service" class="block text-xs font-semibold mb-1">Xidmət</label>
+                <select id="calcService" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                  <option value="excel" data-i18n="opt_calc_excel">Excel Uçotu</option>
+                  <option value="web" data-i18n="opt_calc_web">Biznes Saytı</option>
+                  <option value="cv" data-i18n="opt_calc_cv">CV / Tərcümə</option>
+                  <option value="pptx" data-i18n="opt_calc_pptx">Təqdimat (Slayd)</option>
+                  <option value="qr" data-i18n="opt_calc_qr">QR Menyu / Form</option>
+                  <option value="pdf" data-i18n="opt_calc_pdf">Sənəd / PDF</option>
+                </select>
+              </div>
+              <div>
+                <label for="calcTier" data-i18n="lbl_tier" class="block text-xs font-semibold mb-1">Səviyyə</label>
+                <select id="calcTier" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                  <option value="basic" data-i18n="opt_tier_basic">Sadə</option>
+                  <option value="standard" data-i18n="opt_tier_std">Standart</option>
+                  <option value="pro" data-i18n="opt_tier_pro">Pro</option>
+                </select>
+              </div>
+              <div class="flex flex-col justify-between gap-2">
+                <label class="flex items-center gap-2 text-xs cursor-pointer">
+                  <input id="calcUrgent" type="checkbox" class="rounded accent-blue-600" />
+                  <span data-i18n="lbl_urgent_chk">Təcili (+24s)</span>
+                </label>
+                <button type="button" id="calcOrderBtn" class="rounded-xl accent-btn font-semibold px-4 py-2 text-xs">
+                  <span id="calcResult">45 AZN</span> &bull; <span data-i18n="btn_choose">Seç</span> &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client Reviews Section (Zero Fake Reviews; Submissions go to Yahoo Mail + Local) -->
+      <div class="surface bg-white border-y border-slate-200 py-14 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+              <h2 data-i18n="rev_title" class="text-2xl font-bold">Müştəri Rəyləri</h2>
+            </div>
+            <button type="button" id="toggleReviewFormBtn" data-i18n="btn_write_rev" class="rounded-xl accent-btn px-4 py-2 text-xs sm:text-sm font-semibold transition">+ Rəy Yaz</button>
+          </div>
+
+          <form id="reviewForm" class="hidden surface-muted bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="revName" type="text" data-i18n-ph="ph_name" placeholder="Adınız" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              <select id="revStars" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                <option value="5">★★★★★ (5/5)</option>
+                <option value="4">★★★★☆ (4/5)</option>
+                <option value="3">★★★☆☆ (3/5)</option>
+              </select>
+            </div>
+            <textarea id="revText" rows="2" data-i18n-ph="ph_rev" placeholder="Xidmət haqqında fikrinizi yazın..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+            <button type="button" id="submitReviewBtn" data-i18n="btn_send_rev" class="rounded-xl accent-btn px-4 py-2 text-xs font-semibold">Rəyi Göndər</button>
+          </form>
+          <div id="reviewEmailFallback" class="hidden surface-muted bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-6 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-3">
+            <span data-i18n="fallback_rev_msg" class="font-medium">E-poçt proqramı açılmadısa, buradan göndərin:</span>
+            <div class="flex flex-wrap gap-2">
+              <a id="revYahooLink" data-i18n="btn_open_yahoo" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-violet-600 hover:bg-violet-700 text-white px-3 py-1.5 font-semibold">Yahoo Mail ilə aç</a>
+              <button type="button" id="copyEmailRevBtn" data-i18n="btn_copy_email" class="rounded-lg bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 font-semibold">reqemsalazoffical@yahoo.com kopyala</button>
+            </div>
+          </div>
+
+          <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="max-w-3xl mx-auto py-14 px-4 sm:px-6">
+        <h2 data-i18n="faq_title" class="text-2xl font-bold text-center mb-8">Tez-tez Verilən Suallar</h2>
+        <div class="space-y-3">
+          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
+              <span data-i18n="faq1_q">Sadə, Standart və Pro səviyyələrinin fərqi və üstünlükləri nədir?</span>
+              <span class="faq-icon accent-txt font-bold">+</span>
+            </button>
+            <div data-i18n-html="faq1_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600 space-y-2"><p><strong>Sadə səviyyə:</strong> Əsas ehtiyaclar üçün sürətli və ən sərfəli başlanğıc seçimidir — tək cədvəlli satış uçotu, sadə 1 səhifəlik tanıtım saytı və ya 1 dildə standart CV üçün uyğundur.</p><p><strong>Standart səviyyə:</strong> Kiçik və orta bizneslər üçün ən balanslı paketdir — avtomatik hesablamalar, xərc-gəlir qrafikləri, saytda qiymət kalkulyatoru/filtr və əlavə düzəliş imkanı üstünlüyü verir.</p><p><strong>Pro səviyyə:</strong> Tam fərdiləşdirilmiş peşəkar həlldir — çoxsəhifəli və anbarlı uçot sistemləri, animasiyalı və çoxfunksiyalı biznes saytları, 2+ dildə CV və prioritet dəstək üstünlüyü ilə təhvil verilir.</p></div>
+          </div>
+          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
+              <span data-i18n="faq2_q">Ödəniş necə edilir?</span>
+              <span class="faq-icon accent-txt font-bold">+</span>
+            </button>
+            <div data-i18n="faq2_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600">Böyük sifarişlərdə işə başlamazdan əvvəl 50% beh, iş təhvil verildikdən sonra qalan 50% bank kartına (card-to-card) ödənilir.</div>
+          </div>
+          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
+              <span data-i18n="faq3_q">Excel cədvəllərini telefonla işlətmək olurmu?</span>
+              <span class="faq-icon accent-txt font-bold">+</span>
+            </button>
+            <div data-i18n="faq3_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600">Bəli, cədvəlləri həm kompüterdə Microsoft Excel ilə, həm də telefonda Google Sheets vasitəsilə rahatlıqla istifadə edə bilərsiniz.</div>
+          </div>
+          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
+              <span data-i18n="faq4_q">Əvvəlki sifarişlərimi harada görə bilərəm?</span>
+              <span class="faq-icon accent-txt font-bold">+</span>
+            </button>
+            <div data-i18n-html="faq4_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600">Yuxarıdakı <strong>Sifarişlərim</strong> bölməsində göndərdiyiniz bütün sifarişlərin tarixçəsini, statusunu və qeydlərini görə bilərsiniz.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: XİDMƏTLƏR -->
+    <section id="view-services" class="page-view hidden max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 data-i18n="srv_page_title" class="text-2xl sm:text-3xl font-bold mb-2">Xidmətlər və Qiymətlər</h2>
+          <p data-i18n="srv_page_sub" class="text-muted text-slate-600 text-sm sm:text-base">Axtarış edin və ya kateqoriyaya görə süzün.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="serviceSearch" type="text" data-i18n-ph="ph_search_srv" placeholder="Xidmət axtar..." class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs sm:text-sm" />
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white transition" data-i18n="flt_all">Hamısı</button>
+          <button type="button" data-filter="biznes" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition" data-i18n="flt_biz">Biznes</button>
+          <button type="button" data-filter="ferdi" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition" data-i18n="flt_ind">Fərdi</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div data-category="biznes" data-title="excel google sheets ucot cedvel satis xerc" class="service-card surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md mb-3" data-i18n="flt_biz">Biznes</span>
+            <h3 data-i18n="srv1_title" class="text-lg font-bold mb-2">Excel / Google Sheets Uçotu</h3>
+            <p data-i18n="card1_desc" class="text-sm text-muted text-slate-600 mb-4">Mağaza, anbar, kurs və ya şəxsi bizneslər üçün avtomatik hesablayan cədvəl sistemləri.</p>
+            <ul class="text-sm space-y-2 mb-6">
+              <li data-i18n="srv1_li1">• Gəlir, xərc və xalis qazanc paneli</li>
+              <li data-i18n="srv1_li2">• Səhvsiz formullar və açılan siyahılar</li>
+              <li data-i18n="srv1_li3">• 1–2 iş gününə təhvil</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="price-tag text-lg font-bold accent-txt" data-azn="15–45 AZN" data-usd="$9–$26" data-eur="€8–€25">15–45 AZN</span>
+            <button type="button" data-service="Excel / Google Sheets Uçot Cədvəli" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
+          </div>
+        </div>
+
+        <div data-category="biznes" data-title="sayt veb biznes kataloq landing page" class="service-card surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md mb-3" data-i18n="flt_biz">Biznes</span>
+            <h3 data-i18n="srv2_title" class="text-lg font-bold mb-2">1 Səhifəlik Biznes Saytı</h3>
+            <p data-i18n="srv2_full_desc" class="text-sm text-muted text-slate-600 mb-4">Məhsul kataloqu, xidmət siyahısı və birbaşa WhatsApp sifariş düyməsi olan müasir sayt.</p>
+            <ul class="text-sm space-y-2 mb-6">
+              <li data-i18n="srv2_li1">• Telefon və kompüterə tam uyğun</li>
+              <li data-i18n="srv2_li2">• Məhsul kartları və qiymət siyahısı</li>
+              <li data-i18n="srv2_li3">• 2–3 iş gününə təhvil</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="price-tag text-lg font-bold accent-txt" data-azn="25–55 AZN" data-usd="$15–$32" data-eur="€14–€30">25–55 AZN</span>
+            <button type="button" data-service="1 Səhifəlik Biznes / Kataloq Saytı" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
+          </div>
+        </div>
+
+        <div data-category="ferdi" data-title="cv tercume sened word pdf ingilis rus" class="service-card surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md mb-3" data-i18n="flt_ind">Fərdi</span>
+            <h3 data-i18n="srv3_title" class="text-lg font-bold mb-2">Peşəkar CV və Tərcümə</h3>
+            <p data-i18n="srv3_full_desc" class="text-sm text-muted text-slate-600 mb-4">İş müraciətləri üçün peşəkar CV hazırlanması, mətn redaktəsi və dillər arası tərcümə.</p>
+            <ul class="text-sm space-y-2 mb-6">
+              <li data-i18n="srv3_li1">• AZ / RU / EN dillərində</li>
+              <li data-i18n="srv3_li2">• Word (.docx) və PDF formatda</li>
+              <li data-i18n="srv3_li3">• 24 saat ərzində təhvil</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="price-tag text-lg font-bold accent-txt" data-azn="8–20 AZN" data-usd="$5–$12" data-eur="€4–€11">8–20 AZN</span>
+            <button type="button" data-service="Peşəkar CV / Mətn Tərcüməsi" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
+          </div>
+        </div>
+        <div data-category="biznes" data-title="powerpoint pptx pdf teqdimat slayd prezentasiya presentation" class="service-card surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-violet-700 bg-violet-50 px-2.5 py-1 rounded-md mb-3" data-i18n="flt_biz">Biznes</span>
+            <h3 data-i18n="srv4_title" class="text-lg font-bold mb-2">Təqdimat (Slayd) Hazırlanması</h3>
+            <p data-i18n="srv4_full_desc" class="text-sm text-muted text-slate-600 mb-4">Biznes plan, şirkət tanıtımı və dərs üçün infoqrafikalı müasir PowerPoint və PDF slaydları.</p>
+            <ul class="text-sm space-y-2 mb-6">
+              <li data-i18n="srv4_li1">• Müasir korporativ və ya təhsil dizaynı</li>
+              <li data-i18n="srv4_li2">• Qrafiklər, cədvəllər və ikonalar</li>
+              <li data-i18n="srv4_li3">• PowerPoint (.pptx) və PDF formatda</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="price-tag text-lg font-bold accent-txt" data-azn="15–35 AZN" data-usd="$9–$21" data-eur="€8–€19">15–35 AZN</span>
+            <button type="button" data-service="PowerPoint / PDF Təqdimat" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
+          </div>
+        </div>
+
+        <div data-category="biznes" data-title="qr menyu menu form anket google forms sifaris" class="service-card surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-md mb-3" data-i18n="flt_biz">Biznes</span>
+            <h3 data-i18n="srv5_title" class="text-lg font-bold mb-2">QR Menyu və Onlayn Form</h3>
+            <p data-i18n="srv5_full_desc" class="text-sm text-muted text-slate-600 mb-4">Restoran, kafe və mağazalar üçün QR kodlu menyu və Google Forms / cədvəl inteqrasiyası.</p>
+            <ul class="text-sm space-y-2 mb-6">
+              <li data-i18n="srv5_li1">• Çap üçün hazır yüksək keyfiyyətli QR kod</li>
+              <li data-i18n="srv5_li2">• Cavablar avtomatik Excel/Sheets-ə düşür</li>
+              <li data-i18n="srv5_li3">• 1–2 iş gününə təhvil</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="price-tag text-lg font-bold accent-txt" data-azn="12–30 AZN" data-usd="$7–$18" data-eur="€7–€17">12–30 AZN</span>
+            <button type="button" data-service="QR Menyu və Onlayn Sifariş Formu" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
+          </div>
+        </div>
+
+        <div data-category="ferdi" data-title="pdf word sened yigim redakte skan document" class="service-card surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md mb-3" data-i18n="flt_ind">Fərdi</span>
+            <h3 data-i18n="srv6_title" class="text-lg font-bold mb-2">Sənəd Yığımı və PDF Redaktə</h3>
+            <p data-i18n="srv6_full_desc" class="text-sm text-muted text-slate-600 mb-4">Şəkil və skan olunmuş mətnlərin Word-ə köçürülməsi, PDF birləşdirmə və rəsmi sənəd tərtibatı.</p>
+            <ul class="text-sm space-y-2 mb-6">
+              <li data-i18n="srv6_li1">• Səhvsiz yığım və səliqəli cədvəllər</li>
+              <li data-i18n="srv6_li2">• PDF birləşdirmə, bölmə və düzəliş</li>
+              <li data-i18n="srv6_li3">• 24 saat ərzində təhvil</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="price-tag text-lg font-bold accent-txt" data-azn="5–15 AZN" data-usd="$3–$9" data-eur="€3–€8">5–15 AZN</span>
+            <button type="button" data-service="Sənəd Yığımı və PDF Redaktə" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SİFARİŞ -->
+    <section id="view-order" class="page-view hidden max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="surface bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h2 data-i18n="ord_title" class="text-2xl font-bold mb-2">Yeni Sifariş Ver</h2>
+        <p data-i18n-html="ord_sub" class="text-sm text-muted text-slate-600 mb-6"><strong>Sifarişi Göndər</strong> düyməsinə basdıqda sifariş həm <strong>reqemsalazoffical@yahoo.com</strong> ünvanına yönləndirilir, həm də <strong>Sifarişlərim</strong> bölməsində saxlanılır.</p>
+
+        <form id="orderForm" class="space-y-4">
+          <div>
+            <label for="serviceSelect" data-i18n="lbl_srv_type" class="block text-sm font-medium mb-1">Xidmət növü</label>
+            <select id="serviceSelect" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+              <option value="Excel / Google Sheets Uçot Cədvəli" data-i18n="srv1_full_title">Excel / Google Sheets Uçot Cədvəli</option>
+              <option value="1 Səhifəlik Biznes / Kataloq Saytı" data-i18n="srv2_full_title">1 Səhifəlik Biznes / Kataloq Saytı</option>
+              <option value="Peşəkar CV / Mətn Tərcüməsi" data-i18n="srv3_full_title">Peşəkar CV / Mətn Tərcüməsi</option>
+              <option value="PowerPoint / PDF Təqdimat" data-i18n="srv4_full_title">PowerPoint / PDF Təqdimat</option>
+              <option value="QR Menyu və Onlayn Sifariş Formu" data-i18n="srv5_full_title">QR Menyu və Onlayn Sifariş Formu</option>
+              <option value="Sənəd Yığımı və PDF Redaktə" data-i18n="srv6_full_title">Sənəd Yığımı və PDF Redaktə</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="clientName" data-i18n="lbl_name" class="block text-sm font-medium mb-1">Adınız</label>
+              <input id="clientName" type="text" data-i18n-ph="ph_client_name" placeholder="Məs: Murad" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label for="urgencySelect" data-i18n="lbl_urgency" class="block text-sm font-medium mb-1">Təhvil müddəti</label>
+              <select id="urgencySelect" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                <option value="Standart (2–3 gün)" data-i18n="opt_urg_std">Standart (2–3 gün)</option>
+                <option value="Təcili (24 saat)" data-i18n="opt_urg_fast">Təcili (24 saat)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="detailsInput" data-i18n="lbl_note" class="block text-sm font-medium mb-1">Qısa qeyd</label>
+            <textarea id="detailsInput" rows="3" data-i18n-ph="ph_details" placeholder="Məsələn: Mağaza üçün gündəlik satış və xərc cədvəli lazımdır." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"></textarea>
+          </div>
+
+          <div class="surface-muted bg-slate-50 rounded-xl border border-slate-200 p-4">
+            <div data-i18n="lbl_msg_prev" class="text-xs font-semibold uppercase tracking-wider text-muted text-slate-500 mb-1.5">Hazır Mesaj Önizləməsi</div>
+            <p id="messagePreview" class="text-sm whitespace-pre-line"></p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a id="sendOrderEmailBtn" data-i18n="btn_send_order" href="mailto:reqemsalazoffical@yahoo.com" target="_blank" rel="noopener noreferrer" class="flex-1 text-center rounded-xl accent-btn font-semibold py-3 px-4 text-sm transition">Sifarişi Göndər</a>
+            <button type="button" id="copyBtn" data-i18n="btn_copy_msg" class="flex-1 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-4 text-sm transition">Mesajı Kopyala</button>
+            <a id="waLink" data-i18n="btn_wa_contact" href="https://wa.me/994555501899" target="_blank" rel="noopener noreferrer" class="flex-1 text-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 text-sm transition">Whatsappla bizimlə əlaqə saxla</a>
+          </div>
+          <p id="copyToast" data-i18n="toast_copied" class="hidden text-sm font-medium text-emerald-600 text-center">Mesaj kopyalandı!</p>
+          <div id="orderEmailFallback" class="hidden surface-muted bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
+            <span data-i18n="fallback_ord_msg" class="font-medium">E-poçt proqramı açılmadısa, veb üzərindən göndərin:</span>
+            <div class="flex flex-wrap gap-2">
+              <a id="orderYahooLink" data-i18n="btn_open_yahoo" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-violet-600 hover:bg-violet-700 text-white px-3 py-1.5 font-semibold">Yahoo Mail ilə aç</a>
+              <button type="button" id="copyEmailOrderBtn" data-i18n="btn_copy_email" class="rounded-lg bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 font-semibold">reqemsalazoffical@yahoo.com kopyala</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAGE 4: SİFARİŞLƏRİM -->
+    <section id="view-orders" class="page-view hidden max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 data-i18n="ords_title" class="text-2xl sm:text-3xl font-bold mb-1">Sifarişlərim</h2>
+          <p data-i18n="ords_sub" class="text-sm text-muted text-slate-600">Daha öncə etdiyiniz sifarişlər burada göstərilir.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="orderStatusFilter" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white">
+            <option value="all" data-i18n="flt_all">Hamısı</option>
+            <option value="Gözləmədə" data-i18n="stat_pending">Gözləmədə</option>
+            <option value="Tamamlandı" data-i18n="stat_done">Tamamlandı</option>
+          </select>
+          <button type="button" data-nav="order" data-i18n="btn_new_ord" class="nav-link rounded-xl accent-btn text-xs sm:text-sm font-semibold px-4 py-2 transition">+ Yeni Sifariş</button>
+          <button type="button" id="clearOrdersBtn" data-i18n="btn_clear_ords" class="rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs sm:text-sm font-semibold px-3 py-2 transition">Hamısını Sil</button>
+        </div>
+      </div>
+
+      <div id="ordersList" class="space-y-4"></div>
+    </section>
+
+    <!-- PAGE 5: BİZİMLƏ ƏLAQƏ -->
+    <section id="view-contact" class="page-view hidden max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="text-center mb-10">
+        <h2 data-i18n="cnt_title" class="text-2xl sm:text-3xl font-bold mb-2">Bizimlə Əlaqə</h2>
+        <p data-i18n="cnt_sub" class="text-muted text-slate-600 text-sm sm:text-base">Suallarınız və ya fərdi təklif almaq üçün istədiyiniz kanalla yazın.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="data:image/jpeg;base64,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" alt="Rəqəmsal Az" class="w-12 h-12 rounded-full border border-slate-200 object-cover" />
+            <div>
+              <h3 class="font-bold text-lg">Rəqəmsal Az</h3>
+              <p data-i18n="cnt_brand_sub" class="text-xs text-muted text-slate-500">Onlayn Biznes və Sənəd Xidmətləri</p>
+            </div>
+          </div>
+          <div class="space-y-3 pt-2 text-sm">
+            <div>
+              <div data-i18n="cnt_lbl_phone" class="text-muted text-slate-500 text-xs uppercase font-semibold">Telefon / WhatsApp</div>
+              <a href="tel:+994555501899" class="font-semibold hover:text-blue-600">+994 55 550 18 99</a>
+            </div>
+            <div>
+              <div data-i18n="cnt_lbl_email" class="text-muted text-slate-500 text-xs uppercase font-semibold">E-poçt</div>
+              <a href="mailto:reqemsalazoffical@yahoo.com" target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-blue-600">reqemsalazoffical@yahoo.com</a>
+            </div>
+            <div>
+              <div data-i18n="cnt_lbl_hours" class="text-muted text-slate-500 text-xs uppercase font-semibold">İş Saatları</div>
+              <div data-i18n="cnt_hours_val" class="font-medium">Bazar ertəsi – Şənbə: 09:00 – 20:00</div>
+            </div>
+            <div>
+              <div data-i18n="cnt_lbl_area" class="text-muted text-slate-500 text-xs uppercase font-semibold">Xidmət Ərazisi</div>
+              <div data-i18n="cnt_area_val" class="font-medium">Bakı və bütün Azərbaycan (100% Onlayn)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <h3 data-i18n="cnt_quick_title" class="font-bold text-lg mb-2">Sürətli Əlaqə və Paylaşım</h3>
+            <p data-i18n="cnt_quick_sub" class="text-sm text-muted text-slate-600 mb-5">Xidmətlərimizi paylaşa və ya birbaşa WhatsApp-da yaza bilərsiniz.</p>
+            <div class="space-y-3">
+              <a href="https://wa.me/994555501899?text=Salam!%20R%C9%99q%C9%99msal%20Az%20xidm%C9%99tl%C9%99ri%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer" class="block w-full text-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 text-sm transition">
+                <span data-i18n="btn_wa_contact">Whatsappla bizimlə əlaqə saxla</span> (+994 55 550 18 99)
+              </a>
+              <a id="contactEmailBtn" data-i18n="btn_send_email" href="mailto:reqemsalazoffical@yahoo.com?subject=R%C9%99q%C9%99msal%20Az%20-%20Sifari%C5%9F" target="_blank" rel="noopener noreferrer" class="block w-full text-center rounded-xl accent-btn font-semibold py-3 px-4 text-sm transition">E-poçt Göndər</a>
+              <div id="contactEmailFallback" class="hidden surface-muted bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs flex flex-wrap items-center justify-between gap-2">
+                <span data-i18n="fallback_cnt_msg" class="font-medium">E-poçt proqramı açılmadısa:</span>
+                <div class="flex flex-wrap gap-2">
+                  <a href="https://compose.mail.yahoo.com/?to=reqemsalazoffical%40yahoo.com&subject=R%C9%99q%C9%99msal%20Az%20-%20Sifari%C5%9F" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-violet-600 hover:bg-violet-700 text-white px-2.5 py-1 font-semibold">Yahoo Mail</a>
+                  <button type="button" id="copyEmailContactBtn" data-i18n="btn_copy_email" class="rounded-md bg-slate-800 hover:bg-slate-900 text-white px-2.5 py-1 font-semibold">reqemsalazoffical@yahoo.com kopyala</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200">
+            <div data-i18n="btn_share_friends" class="text-xs font-semibold uppercase tracking-wider text-muted text-slate-500 mb-2">Dostlarınla paylaş</div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button type="button" id="contactShareBtn" data-i18n="btn_share_friends" class="flex-1 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 px-3 text-sm transition">Dostlarınla paylaş</button>
+              <a id="waShareBtn" data-i18n="btn_share_wa" href="https://wa.me/?text=R%C9%99q%C9%99msal%20Az%20-%20Excel%20c%C9%99dv%C9%99ll%C9%99ri%2C%20biznes%20sayt%C4%B1%20v%C9%99%20CV%20xidm%C9%99ti.%20WhatsApp%3A%20%2B994555501899%20%7C%20E-po%C3%A7t%3A%20reqemsalazoffical%40yahoo.com" target="_blank" rel="noopener noreferrer" class="flex-1 text-center rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 font-semibold py-2.5 px-3 text-sm transition">WhatsApp-da Paylaş</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHARE MODAL -->
+  <div id="shareModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 data-i18n="btn_share_friends" class="text-lg font-bold">Dostlarınla paylaş</h3>
+        <button type="button" id="closeShareBtn" class="text-slate-500 hover:text-slate-900 text-lg font-bold px-2">&times;</button>
+      </div>
+      <p data-i18n="shr_sub" class="text-xs sm:text-sm text-muted text-slate-600">Saytın mesajını və varsa linkini dostlarına göndər və ya kopyala:</p>
+      <div id="shareHostNotice" class="hidden rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 leading-relaxed">
+        <span data-i18n="shr_host_notice">Sayt hələ lokal fayl / önizləmə rejimində olduğu üçün müvəqqəti ünvan başqalarında açılmır. Saytı pulsuz yayımlayıb (Netlify Drop) real linkini aşağıdakı xanaya yapışdıra və ya link olmadan hazır mesajı göndərə bilərsən:</span>
+        <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer" class="underline font-semibold ml-1">Netlify Drop &rarr;</a>
+      </div>
+      <div>
+        <label for="shareUrlInput" data-i18n="shr_url_lbl" class="block text-xs font-semibold text-muted text-slate-600 mb-1">Saytın linki (ixtiyari)</label>
+        <div class="flex gap-2">
+          <input id="shareUrlInput" type="url" readonly placeholder="https://reqamsalaz.edgeone.dev/" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs bg-slate-100 text-slate-700 cursor-default focus:outline-none" />
+          <button type="button" id="copyShareUrlBtn" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 text-xs font-semibold" data-i18n="btn_copy">Kopyala</button>
+        </div>
+      </div>
+      <div>
+        <label for="shareMsgInput" data-i18n="shr_msg_lbl" class="block text-xs font-semibold text-muted text-slate-600 mb-1">Paylaşım mesajı</label>
+        <textarea id="shareMsgInput" rows="4" readonly class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs bg-slate-100 text-slate-700 leading-relaxed cursor-default focus:outline-none"></textarea>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        <a id="shareWaLink" href="#" target="_blank" rel="noopener noreferrer" class="text-center rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-3 text-xs sm:text-sm transition" data-i18n="btn_send_wa">WhatsApp ilə göndər</a>
+        <a id="shareTgLink" href="#" target="_blank" rel="noopener noreferrer" class="text-center rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold py-2.5 px-3 text-xs sm:text-sm transition" data-i18n="btn_send_tg">Telegram ilə göndər</a>
+      </div>
+      <button type="button" id="nativeShareBtn" class="hidden w-full rounded-xl accent-btn font-semibold py-2.5 px-3 text-xs sm:text-sm transition" data-i18n="btn_native_share">Telefonun paylaşım menyusunu aç</button>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL (Qeydiyyat və Giriş) -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 data-i18n="auth_title" class="text-lg font-bold">Hesab (Giriş / Qeydiyyat)</h3>
+        <button type="button" id="closeAuthBtn" class="text-slate-500 hover:text-slate-900 text-lg font-bold px-2">&times;</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 surface-muted">
+        <button type="button" id="tabLoginBtn" class="rounded-lg py-2 text-xs font-bold accent-btn transition" data-i18n="auth_tab_login">Daxil ol</button>
+        <button type="button" id="tabRegBtn" class="rounded-lg py-2 text-xs font-bold text-slate-600 transition" data-i18n="auth_tab_reg">Qeydiyyatdan keç</button>
+      </div>
+      <div id="authForm" class="space-y-3">
+        <div id="authNameWrap" class="hidden">
+          <label for="authNameInput" data-i18n="auth_name_lbl" class="block text-xs font-semibold mb-1">Ad və Soyad</label>
+          <input id="authNameInput" type="text" placeholder="Məs: Aysel Məmmədova" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
+        </div>
+        <div>
+          <label for="authEmailInput" data-i18n="auth_email_lbl" class="block text-xs font-semibold mb-1">E-poçt ünvanı</label>
+          <input id="authEmailInput" type="email" placeholder="... @gmail.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
+        </div>
+        <div>
+          <label for="authPassInput" data-i18n="auth_pass_lbl" class="block text-xs font-semibold mb-1">Şifrə</label>
+          <input id="authPassInput" type="password" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
+        </div>
+        <div id="authErrorBox" class="hidden rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-700 font-semibold"></div>
+        <button type="button" id="authSubmitBtn" class="w-full rounded-xl accent-btn font-semibold py-2.5 text-sm transition" data-i18n="auth_tab_login">Daxil ol</button>
+      </div>
+      <div id="authCurrentCard" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-900 space-y-2">
+        <div class="flex items-center justify-between">
+          <span id="authCurrentInfo" class="font-bold"></span>
+          <button type="button" id="authModalLogoutBtn" class="font-semibold text-rose-600 hover:underline" data-i18n="adm_logout">Çıxış</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface bg-white rounded-2xl border border-slate-200 max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 data-i18n="set_title" class="text-lg font-bold">Sayt Ayarları</h3>
+        <button type="button" id="closeSettingsBtn" class="text-slate-500 hover:text-slate-900 text-lg font-bold px-2">&times;</button>
+      </div>
+
+      <!-- Hesab Statusu -->
+      <div class="rounded-xl border border-slate-200 p-3 surface-muted flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div id="setAccountName" class="text-xs font-bold">Qonaq rejimi</div>
+          <div id="setAccountRole" class="text-[11px] text-muted text-slate-500">Hesaba daxil olun</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="openAuthFromSetBtn" class="rounded-lg accent-btn px-3 py-1.5 text-xs font-semibold" data-i18n="auth_switch_btn">Hesab / Giriş</button>
+          <button type="button" id="setLogoutBtn" class="hidden rounded-lg border border-rose-200 text-rose-600 px-3 py-1.5 text-xs font-semibold" data-i18n="adm_logout">Çıxış</button>
+        </div>
+      </div>
+
+      <div>
+        <div data-i18n="set_lang" class="text-xs font-semibold uppercase tracking-wider text-muted text-slate-500 mb-2">Dil (Language)</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-lang="az" class="lang-btn rounded-xl border border-slate-300 py-2 text-xs font-semibold">🇦🇿 AZ</button>
+          <button type="button" data-lang="ru" class="lang-btn rounded-xl border border-slate-300 py-2 text-xs font-semibold">🇷🇺 RU</button>
+          <button type="button" data-lang="en" class="lang-btn rounded-xl border border-slate-300 py-2 text-xs font-semibold">🇬🇧 EN</button>
+        </div>
+      </div>
+
+      <div>
+        <div data-i18n="set_theme" class="text-xs font-semibold uppercase tracking-wider text-muted text-slate-500 mb-2">Tema (Rəng Rejimi)</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-theme="light" class="theme-opt rounded-xl border border-slate-300 py-2 text-xs font-semibold" data-i18n="thm_light">☀️ Açıq</button>
+          <button type="button" data-theme="dark" class="theme-opt rounded-xl border border-slate-300 py-2 text-xs font-semibold" data-i18n="thm_dark">🌙 Tünd</button>
+          <button type="button" data-theme="ocean" class="theme-opt rounded-xl border border-slate-300 py-2 text-xs font-semibold" data-i18n="thm_ocean">🌊 Okean</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-muted text-slate-500 mb-2" data-i18n="set_accent">Vurğu Rəngi</div>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" data-accent="blue" class="accent-opt rounded-xl border border-slate-300 py-2 text-xs font-semibold text-blue-700" data-i18n="acc_blue">Göy</button>
+          <button type="button" data-accent="emerald" class="accent-opt rounded-xl border border-slate-300 py-2 text-xs font-semibold text-emerald-700" data-i18n="acc_green">Yaşıl</button>
+          <button type="button" data-accent="violet" class="accent-opt rounded-xl border border-slate-300 py-2 text-xs font-semibold text-violet-700" data-i18n="acc_violet">Bənövşə</button>
+          <button type="button" data-accent="amber" class="accent-opt rounded-xl border border-slate-300 py-2 text-xs font-semibold text-amber-700" data-i18n="acc_amber">Narıncı</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-muted text-slate-500 mb-2" data-i18n="set_font">Şrift Ölçüsü</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-fontsize="sm" class="font-opt rounded-xl border border-slate-300 py-2 text-xs font-semibold" data-i18n="fnt_sm">Kiçik</button>
+          <button type="button" data-fontsize="md" class="font-opt rounded-xl border border-slate-300 py-2 text-xs font-semibold" data-i18n="fnt_md">Normal</button>
+          <button type="button" data-fontsize="lg" class="font-opt rounded-xl border border-slate-300 py-2 text-xs font-semibold" data-i18n="fnt_lg">Böyük</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-muted text-slate-500 mb-2" data-i18n="set_curr">Valyuta Göstərimi</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-currency="azn" class="curr-opt rounded-xl border border-slate-300 py-2 text-xs font-semibold">AZN (₼)</button>
+          <button type="button" data-currency="usd" class="curr-opt rounded-xl border border-slate-300 py-2 text-xs font-semibold">USD ($)</button>
+          <button type="button" data-currency="eur" class="curr-opt rounded-xl border border-slate-300 py-2 text-xs font-semibold">EUR (€)</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-1">
+        <div>
+          <div data-i18n="set_anim" class="text-sm font-semibold">Animasiyalar</div>
+          <div data-i18n="set_anim_sub" class="text-xs text-muted text-slate-500">Hərəkətli effektləri aç / bağla</div>
+        </div>
+        <button type="button" id="toggleAnimBtn" class="rounded-xl accent-btn px-4 py-1.5 text-xs font-semibold">Açıq</button>
+      </div>
+
+      <!-- VIP REJİM AYARLARI -->
+      <div id="vipLockedNotice" class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+        👑 <span data-i18n="vip_locked_msg">VIP Rejim (ekstra temalar, şriftlər və öncəlikli xidmət) yalnız Admin tərəfindən verilən hesablar üçün aktiv olur.</span>
+      </div>
+      <div id="vipSettingsBox" class="hidden rounded-xl border-2 border-amber-300 bg-amber-50/40 p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700" data-i18n="vip_title">👑 VIP Rejim Ayarları &amp; Öncəlik</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-bold" data-i18n="vip_badge">VIP AKTİV</span>
+        </div>
+        <div>
+          <div class="text-[11px] font-semibold text-slate-600 mb-1.5" data-i18n="vip_themes_lbl">VIP Ekstra Temalar</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <button type="button" data-theme="gold" class="theme-opt rounded-lg border border-amber-300 bg-amber-50 text-amber-900 py-1.5 text-[11px] font-semibold">👑 Qızılı</button>
+            <button type="button" data-theme="midnight" class="theme-opt rounded-lg border border-violet-400 bg-violet-950 text-violet-100 py-1.5 text-[11px] font-semibold">🌌 Kosmos</button>
+            <button type="button" data-theme="emeraldpro" class="theme-opt rounded-lg border border-emerald-500 bg-emerald-950 text-emerald-100 py-1.5 text-[11px] font-semibold">🌿 Zümrüd</button>
+            <button type="button" data-theme="sunset" class="theme-opt rounded-lg border border-rose-300 bg-rose-50 text-rose-900 py-1.5 text-[11px] font-semibold">🔥 Qürub</button>
+          </div>
+        </div>
+        <div>
+          <div class="text-[11px] font-semibold text-slate-600 mb-1.5" data-i18n="vip_accents_lbl">VIP Vurğu Rəngləri</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-accent="rose" class="accent-opt rounded-lg border border-rose-300 py-1.5 text-[11px] font-semibold text-rose-600">🌹 Qızılgül</button>
+            <button type="button" data-accent="cyan" class="accent-opt rounded-lg border border-cyan-300 py-1.5 text-[11px] font-semibold text-cyan-700">💎 Firuzəyi</button>
+          </div>
+        </div>
+        <div>
+          <div class="text-[11px] font-semibold text-slate-600 mb-1.5" data-i18n="vip_font_lbl">VIP Şrift Üslubu</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-fontfamily="sans" class="ff-opt rounded-lg border border-slate-300 py-1.5 text-[11px] font-semibold">Modern</button>
+            <button type="button" data-fontfamily="serif" class="ff-opt rounded-lg border border-slate-300 py-1.5 text-[11px] font-semibold font-serif">Klassik</button>
+            <button type="button" data-fontfamily="mono" class="ff-opt rounded-lg border border-slate-300 py-1.5 text-[11px] font-semibold font-mono">Texniki</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-xs font-semibold" data-i18n="vip_card_lbl">Lüks Yumşaq Kartlar</span>
+          <button type="button" id="toggleVipCardBtn" class="rounded-lg accent-btn px-3 py-1 text-[11px] font-semibold">Bağlı</button>
+        </div>
+        <p class="text-[11px] text-amber-800 font-medium" data-i18n="vip_priority_note">✨ Sifarişləriniz avtomatik olaraq "👑 VIP Öncəlikli Müştəri" nişanı ilə göndərilir və növbəsiz icra olunur.</p>
+      </div>
+
+      <!-- ADMIN PANEL (Yalnız reqemsalazoffical@yahoo.com) -->
+      <div id="adminOnlySettings" class="hidden rounded-xl border-2 border-blue-400 bg-blue-50/40 p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700" data-i18n="adm_panel_title">🛡️ Admin İdarəetmə Paneli</span>
+          <span class="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold">ADMIN</span>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1" data-i18n="adm_vip_grant_lbl">İstədiyiniz hesaba VIP ver / ləğv et (E-poçt):</label>
+          <div class="flex gap-2">
+            <input id="adminVipEmailInput" type="email" placeholder="... @gmail.com" class="flex-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+            <button type="button" id="adminToggleVipBtn" class="rounded-lg bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 text-xs font-semibold" data-i18n="adm_vip_btn">👑 VIP Ver / Al</button>
+          </div>
+          <div id="adminUsersList" class="mt-2 space-y-1 max-h-28 overflow-y-auto text-xs"></div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="web3KeyInput" data-i18n="set_w3_lbl" class="text-[11px] font-semibold text-slate-600">Avtomatik E-poçt Açarı (Web3Forms)</label>
+          </div>
+          <input id="web3KeyInput" type="text" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white" />
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-200 flex justify-between items-center">
+        <button type="button" id="resetSettingsBtn" class="hidden text-xs font-semibold text-rose-600 hover:underline" data-i18n="btn_reset">Ayarları Sıfırla</button>
+        <button type="button" id="doneSettingsBtn" class="rounded-xl bg-slate-900 text-white px-4 py-2 text-xs font-semibold ml-auto" data-i18n="btn_close">Bağla</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="surface border-t border-slate-200 bg-white py-7 px-4 text-center text-sm text-muted text-slate-500">
+    <p data-i18n="ftr_place" class="font-semibold mb-1">Rəqəmsal Az • Bakı, Azərbaycan</p>
+    <p>WhatsApp: +994 55 550 18 99 &bull; E-poçt: reqemsalazoffical@yahoo.com</p>
+  </footer>
+
+  <script>
+    const STORAGE_SETTINGS = 'reqemsalaz_settings_v3';
+    const STORAGE_ORDERS = 'reqemsalaz_orders_v3';
+    const STORAGE_REVIEWS = 'reqemsalaz_reviews_v2';
+    const OWNER_EMAIL = 'reqemsalazoffical@yahoo.com';
+    const DEFAULT_WEB3_KEY = '4495f33e-571c-4cb0-bdf4-e12b6d64cfa7';
+
+    const DEFAULT_SETTINGS = { lang: 'az', theme: 'light', accent: 'blue', fontSize: 'md', currency: 'azn', animations: true, fontFamily: 'sans', vipRounded: false, web3Key: '4495f33e-571c-4cb0-bdf4-e12b6d64cfa7' };
+    let settings = { ...DEFAULT_SETTINGS };
+
+    // Server API Bridge (auto-activates when hosted on Node.js server)
+    const STORAGE_TOKEN = 'reqemsal_az_token_v1';
+    let authToken = safeLoad(STORAGE_TOKEN, '');
+    let serverOnline = false;
+
+    async function apiReq(path, method = 'GET', body = null) {
+      const headers = { 'Content-Type': 'application/json' };
+      if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+      const res = await fetch(path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Server xətası');
+      return data;
+    }
+
+    async function initServerSync() {
+      if (!window.location.protocol.startsWith('http')) return;
+      try {
+        const h = await apiReq('/api/health');
+        if (!h.ok) return;
+        serverOnline = true;
+        if (authToken) {
+          try {
+            const me = await apiReq('/api/auth/me');
+            currentUser = me.user;
+            isAdmin = !!me.user.isAdmin;
+            isVip = !!me.user.isVip;
+            if (me.user.settings) settings = { ...DEFAULT_SETTINGS, ...me.user.settings };
+            const ord = await apiReq('/api/orders');
+            orders = ord.orders || [];
+            applySettings();
+            syncAdminUI();
+          } catch {
+            authToken = '';
+            localStorage.removeItem(STORAGE_TOKEN);
+          }
+        }
+      } catch {
+        serverOnline = false;
+      }
+    }
+
+    const I18N = {
+      az: {
+        nav_home: 'Ana Səhifə', nav_services: 'Xidmətlər', nav_order: 'Sifariş', nav_orders: 'Sifarişlərim', nav_contact: 'Bizimlə Əlaqə',
+        btn_settings: 'Ayarlar', btn_share_friends: 'Dostlarınla paylaş',
+        hero_sub: 'Bakı • 100% Onlayn Biznes və Sənəd Həlləri',
+        hero_h1: 'Müasir Biznesiniz üçün Rəqəmsal Sistemlər, Saytlar və Peşəkar Sənədlər',
+        hero_desc: 'Rəqəmsal Az — kiçik və orta sahibkarlar, mağazalar, tədris mərkəzləri və iş axtaranlar üçün vaxtınıza qənaət edən peşəkar onlayn xidmət mərkəzidir. Satış və xərc uçotu cədvəlləri, sürətli biznes saytları, CV və tərcümə, təqdimat slaydları, QR menyular və PDF sənəd işlərini tam hazır təhvil veririk.',
+        pillar1_title: 'Dəqiq Uçot', pillar1_desc: 'Gündəlik gəlir, xərc, anbar qalığı və xalis mənfəəti avtomatik hesablayan Excel / Google Sheets cədvəlləri.',
+        pillar2_title: 'Sürətli Veb', pillar2_desc: 'Telefon və kompüterdə qüsursuz açılan, məhsullarınızı tanıdan və WhatsApp-a yönləndirən 1 səhifəlik saytlar.',
+        pillar3_title: 'Karyera və Mətn', pillar3_desc: 'İşəgötürənlərin diqqətini çəkən müasir CV-lər, rəsmi məktublar və 3 dildə (AZ/RU/EN) tərcümə xidməti.',
+        pillar4_title: 'Təqdimat və Slayd', pillar4_desc: 'Biznes, dərs və layihə müdafiəsi üçün qrafik və infoqrafikalı PowerPoint / PDF təqdimatlar.',
+        pillar5_title: 'QR Menyu və Form', pillar5_desc: 'Kafe, restoran və mağazalar üçün telefonla dərhal açılan QR menyular və onlayn sifariş formları.',
+        pillar6_title: 'Sənəd və PDF', pillar6_desc: 'Müqavilə, ərizə və cədvəllərin səliqəli Word/PDF yığımı, birləşdirilməsi və çapa hazırlanması.',
+        home_srv_title: 'Xidmətlərimiz', home_srv_sub: 'Hər xidmət biznesinizin ehtiyacına uyğun sıfırdan qurulur və tam işlək şəkildə təhvil verilir.',
+        card1_badge: 'SATIŞ VƏ XƏRC CƏDVƏLİ', card1_tag: '+Avto Cəm', card1_inc: 'Gəlir: ₼', card1_exp: 'Xərc: ₼', card1_prof: 'Qazanc ✓',
+        srv1_title: 'Excel / Google Sheets Uçotu', card1_desc: 'Mağaza, anbar, kurs və ya şəxsi bizneslər üçün avtomatik hesablayan cədvəl sistemləri.',
+        card2_wa: 'WhatsApp Sifariş Düyməsi', srv2_title: '1 Səhifəlik Biznes Saytı', card2_desc: 'Məhsullarınızı göstərən, mobil uyğun və müştərini birbaşa WhatsApp-a yönləndirən saytlar.',
+        card3_badge: 'PEŞƏKAR CV & TƏRCÜMƏ', srv3_title: 'Peşəkar CV və Tərcümə', card3_desc: 'Azərbaycan, rus və ingilis dillərində səliqəli CV-lər və dəqiq mətn tərcümələri.',
+        btn_order_now: 'Sifariş et',
+        calc_title: 'Sürətli Qiymət Hesablayıcı', calc_sub: 'Xidmət növünü və mürəkkəblik səviyyəsini seçərək təxmini qiyməti dərhal hesablayın.',
+        lbl_service: 'Xidmət', opt_calc_excel: 'Excel Uçotu', opt_calc_web: 'Biznes Saytı', opt_calc_cv: 'CV / Tərcümə',
+        lbl_tier: 'Səviyyə', opt_tier_basic: 'Sadə', opt_tier_std: 'Standart', opt_tier_pro: 'Pro',
+        lbl_urgent_chk: 'Təcili (+24s)', btn_choose: 'Seç',
+        rev_title: 'Müştəri Rəyləri', btn_write_rev: '+ Rəy Yaz', ph_name: 'Adınız', ph_rev: 'Xidmət haqqında fikrinizi yazın...', btn_send_rev: 'Rəyi Göndər',
+        empty_rev: 'Hələ rəy əlavə edilməyib. İlk rəyi siz yazın.',
+        fallback_rev_msg: 'E-poçt proqramı açılmadısa, buradan göndərin:', btn_open_yahoo: 'Yahoo Mail ilə aç', btn_copy_email: 'reqemsalazoffical@yahoo.com kopyala', toast_email_copied: 'E-poçt ünvanı kopyalandı!', toast_email_sent: 'Sifariş reqemsalazoffical@yahoo.com ünvanına göndərildi! (İlk dəfə gələn təsdiq linkinə klikləyin)', toast_email_fallback: 'Önizləmədə/lokal faylda arxa fon poçtu bloklanır — aşağıdakı Yahoo Mail düyməsi ilə dərhal göndərin və ya Ayarlara Web3Forms açarı daxil edin.',
+        faq_title: 'Tez-tez Verilən Suallar',
+        faq1_q: 'Sadə, Standart və Pro səviyyələrinin fərqi və üstünlükləri nədir?',
+        faq1_a: '<p><strong>Sadə səviyyə:</strong> Əsas ehtiyaclar üçün sürətli və ən sərfəli başlanğıc seçimidir — tək cədvəlli satış uçotu, sadə 1 səhifəlik tanıtım saytı və ya 1 dildə standart CV üçün uyğundur.</p><p><strong>Standart səviyyə:</strong> Kiçik və orta bizneslər üçün ən balanslı paketdir — avtomatik hesablamalar, xərc-gəlir qrafikləri, saytda qiymət kalkulyatoru/filtr və əlavə düzəliş imkanı üstünlüyü verir.</p><p><strong>Pro səviyyə:</strong> Tam fərdiləşdirilmiş peşəkar həlldir — çoxsəhifəli və anbarlı uçot sistemləri, animasiyalı və çoxfunksiyalı biznes saytları, 2+ dildə CV və prioritet dəstək üstünlüyü ilə təhvil verilir.</p>',
+        faq2_q: 'Ödəniş necə edilir?', faq2_a: 'Böyük sifarişlərdə işə başlamazdan əvvəl 50% beh, iş təhvil verildikdən sonra qalan 50% bank kartına (card-to-card) ödənilir.',
+        faq3_q: 'Excel cədvəllərini telefonla işlətmək olurmu?', faq3_a: 'Bəli, cədvəlləri həm kompüterdə Microsoft Excel ilə, həm də telefonda Google Sheets vasitəsilə rahatlıqla istifadə edə bilərsiniz.',
+        faq4_q: 'Əvvəlki sifarişlərimi harada görə bilərəm?', faq4_a: 'Yuxarıdakı <strong>Sifarişlərim</strong> bölməsində göndərdiyiniz bütün sifarişlərin tarixçəsini, statusunu və qeydlərini görə bilərsiniz.',
+        srv_page_title: 'Xidmətlər və Qiymətlər', srv_page_sub: 'Axtarış edin və ya kateqoriyaya görə süzün.', ph_search_srv: 'Xidmət axtar...',
+        flt_all: 'Hamısı', flt_biz: 'Biznes', flt_ind: 'Fərdi',
+        srv1_li1: '• Gəlir, xərc və xalis qazanc paneli', srv1_li2: '• Səhvsiz formullar və açılan siyahılar', srv1_li3: '• 1–2 iş gününə təhvil',
+        srv2_full_desc: 'Məhsul kataloqu, xidmət siyahısı və birbaşa WhatsApp sifariş düyməsi olan müasir sayt.',
+        srv2_li1: '• Telefon və kompüterə tam uyğun', srv2_li2: '• Məhsul kartları və qiymət siyahısı', srv2_li3: '• 2–3 iş gününə təhvil',
+        srv3_full_desc: 'İş müraciətləri üçün peşəkar CV hazırlanması, mətn redaktəsi və dillər arası tərcümə.',
+        srv3_li1: '• AZ / RU / EN dillərində', srv3_li2: '• Word (.docx) və PDF formatda', srv3_li3: '• 24 saat ərzində təhvil',
+        srv1_full_title: 'Excel / Google Sheets Uçot Cədvəli', srv2_full_title: '1 Səhifəlik Biznes / Kataloq Saytı', srv3_full_title: 'Peşəkar CV / Mətn Tərcüməsi',
+        ord_title: 'Yeni Sifariş Ver', ord_sub: '<strong>Sifarişi Göndər</strong> düyməsinə basdıqda sifariş həm <strong>reqemsalazoffical@yahoo.com</strong> ünvanına yönləndirilir, həm də <strong>Sifarişlərim</strong> bölməsində saxlanılır.',
+        lbl_srv_type: 'Xidmət növü', lbl_name: 'Adınız', ph_client_name: 'Məs: Murad', lbl_urgency: 'Təhvil müddəti',
+        opt_urg_std: 'Standart (2–3 gün)', opt_urg_fast: 'Təcili (24 saat)', lbl_note: 'Qısa qeyd',
+        ph_details: 'Məsələn: Mağaza üçün gündəlik satış və xərc cədvəli lazımdır.', lbl_msg_prev: 'Hazır Mesaj Önizləməsi',
+        btn_send_order: 'Sifarişi Göndər', btn_sending: 'Göndərilir...', btn_copy_msg: 'Mesajı Kopyala', btn_wa_contact: 'Whatsappla bizimlə əlaqə saxla',
+        toast_copied: 'Mesaj kopyalandı!', fallback_ord_msg: 'E-poçt proqramı açılmadısa, veb üzərindən göndərin:',
+        ords_title: 'Sifarişlərim', ords_sub: 'Daha öncə etdiyiniz sifarişlər burada göstərilir.',
+        stat_pending: 'Gözləmədə', stat_done: 'Tamamlandı', btn_new_ord: '+ Yeni Sifariş', btn_clear_ords: 'Hamısını Sil', empty_ords: 'Hələ heç bir sifariş yoxdur.',
+        cnt_title: 'Bizimlə Əlaqə', cnt_sub: 'Suallarınız və ya fərdi təklif almaq üçün istədiyiniz kanalla yazın.', cnt_brand_sub: 'Onlayn Biznes və Sənəd Xidmətləri',
+        cnt_lbl_phone: 'Telefon / WhatsApp', cnt_lbl_email: 'E-poçt', cnt_lbl_hours: 'İş Saatları', cnt_hours_val: 'Bazar ertəsi – Şənbə: 09:00 – 20:00',
+        cnt_lbl_area: 'Xidmət Ərazisi', cnt_area_val: 'Bakı və bütün Azərbaycan (100% Onlayn)', cnt_quick_title: 'Sürətli Əlaqə və Paylaşım',
+        cnt_quick_sub: 'Xidmətlərimizi paylaşa və ya birbaşa WhatsApp-da yaza bilərsiniz.', btn_send_email: 'E-poçt Göndər',
+        fallback_cnt_msg: 'E-poçt proqramı açılmadısa:', btn_share_wa: 'WhatsApp-da Paylaş',
+        shr_sub: 'Saytın mesajını və varsa linkini dostlarına göndər və ya kopyala:', shr_host_notice: 'Sayt hələ lokal fayl / önizləmə rejimində olduğu üçün müvəqqəti ünvan başqalarında açılmır. Saytı pulsuz yayımlayıb (Netlify Drop) real linkini aşağıdakı xanaya yapışdıra və ya link olmadan hazır mesajı göndərə bilərsən:', shr_url_lbl: 'Saytın linki (ixtiyari)', shr_msg_lbl: 'Paylaşım mesajı', btn_copy: 'Kopyala', btn_send_wa: 'WhatsApp ilə göndər',
+        btn_send_tg: 'Telegram ilə göndər', btn_native_share: 'Telefonun paylaşım menyusunu aç',
+        set_title: 'Sayt Ayarları', set_lang: 'Dil (Language)', set_theme: 'Tema (Rəng Rejimi)',
+        thm_light: '☀️ Açıq', thm_dark: '🌙 Tünd', thm_ocean: '🌊 Okean', set_accent: 'Vurğu Rəngi',
+        acc_blue: 'Göy', acc_green: 'Yaşıl', acc_violet: 'Bənövşə', acc_amber: 'Narıncı',
+        set_font: 'Şrift Ölçüsü', fnt_sm: 'Kiçik', fnt_md: 'Normal', fnt_lg: 'Böyük', set_curr: 'Valyuta Göstərimi',
+        auth_title: 'Hesab (Giriş / Qeydiyyat)', auth_tab_login: 'Daxil ol', auth_tab_reg: 'Qeydiyyatdan keç', auth_name_lbl: 'Ad və Soyad', auth_email_lbl: 'E-poçt ünvanı', auth_pass_lbl: 'Şifrə', auth_switch_btn: 'Hesab / Giriş', guest_mode: 'Qonaq rejimi', guest_sub: 'Ayarları yadda saxlamaq üçün daxil olun', vip_locked_msg: 'VIP Rejim (ekstra temalar, şriftlər və öncəlikli xidmət) yalnız Admin tərəfindən verilən hesablar üçün aktiv olur.', vip_title: '👑 VIP Rejim Ayarları & Öncəlik', vip_badge: 'VIP AKTİV', vip_themes_lbl: 'VIP Ekstra Temalar', vip_accents_lbl: 'VIP Vurğu Rəngləri', vip_font_lbl: 'VIP Şrift Üslubu', vip_card_lbl: 'Lüks Yumşaq Kartlar', vip_priority_note: '✨ Sifarişləriniz avtomatik olaraq "👑 VIP Öncəlikli Müştəri" nişanı ilə göndərilir və növbəsiz icra olunur.', adm_panel_title: '🛡️ Admin İdarəetmə Paneli', adm_vip_grant_lbl: 'İstədiyiniz hesaba VIP ver / ləğv et (E-poçt):', adm_vip_btn: '👑 VIP Ver / Al', adm_logout: 'Çıxış', adm_ok: 'Admin rejimi aktivləşdirildi!', auth_err_login: 'E-poçt və ya şifrə yanlışdır!', auth_err_email: 'Yalnız həqiqi @gmail.com ünvanı daxil edin!', auth_err_name: 'Ad və soyad ən azı 2 hərfdən ibarət olmalıdır!', auth_err_pass: 'Şifrə ən azı 6 simvoldan ibarət olmalıdır (təkcə nöqtə olmaz)!', auth_err_exists: 'Bu e-poçt artıq qeydiyyatdan keçib!', auth_ok_reg: 'Hesab yaradıldı və daxil olundu!', auth_ok_login: 'Hesaba daxil olundu!', set_w3_lbl: 'Avtomatik E-poçt Açarı (Web3Forms)', set_w3_get: 'Pulsuz açar al →', set_anim: 'Animasiyalar', set_anim_sub: 'Hərəkətli effektləri aç / bağla', anim_on: 'Açıq', anim_off: 'Bağlı',
+        btn_reset: 'Ayarları Sıfırla', btn_close: 'Bağla', ftr_place: 'Rəqəmsal Az • Bakı, Azərbaycan',
+        toast_rev_empty: 'Zəhmət olmasa rəy mətni yazın.', toast_rev_ok: 'Rəy əlavə olundu! E-poçt göndərmə pəncərəsi açılır.',
+        toast_reset: 'Ayarlar sıfırlandı.', toast_ord_saved: 'Sifariş Sifarişlərim bölməsinə əlavə olundu!',
+        toast_ords_cleared: 'Sifariş tarixçəsi təmizləndi.', toast_link_copied: 'Saytın linki kopyalandı!',
+        default_client: 'Müştəri', default_details: 'Ətraflı məlumatı yazışmada bölüşəcəyəm.',
+        wa_greeting: 'Salam! Mən', wa_srv: 'Xidmət', wa_dur: 'Müddət', wa_note: 'Qeyd',
+        card4_badge: 'TƏQDİMAT & SLAYD', card4_tag: 'PPTX / PDF', card4_f1: 'İnfoqrafika ✓', card4_f2: 'Hazır Dizayn ✓',
+        srv4_title: 'Təqdimat (Slayd) Hazırlanması', card4_desc: 'Biznes plan, şirkət və ya dərs üçün müasir PowerPoint və PDF təqdimatları.',
+        card5_badge: 'QR MENYU & ANKET', card5_tag: 'Onlayn', card5_f1: 'Avtomatik cədvələ yazılır',
+        srv5_title: 'QR Menyu və Onlayn Form', card5_desc: 'Kafe və mağazalar üçün QR menyu, müştəri anketi və avtomatik sifariş formu.',
+        card6_badge: 'WORD / PDF SƏNƏD', card6_tag: 'Sürətli', card6_f1: 'Səliqəli Yığım ✓',
+        srv6_title: 'Sənəd Yığımı və PDF Redaktə', card6_desc: 'Şəkil və skanlardan mətn yığımı, PDF birləşdirmə və rəsmi sənəd tərtibatı.',
+        opt_calc_pptx: 'Təqdimat (Slayd)', opt_calc_qr: 'QR Menyu / Form', opt_calc_pdf: 'Sənəd / PDF',
+        srv4_full_desc: 'Biznes plan, şirkət tanıtımı və dərs üçün infoqrafikalı müasir PowerPoint və PDF slaydları.',
+        srv4_li1: '• Müasir korporativ və ya təhsil dizaynı', srv4_li2: '• Qrafiklər, cədvəllər və ikonalar', srv4_li3: '• PowerPoint (.pptx) və PDF formatda',
+        srv5_full_desc: 'Restoran, kafe və mağazalar üçün QR kodlu menyu və Google Forms / cədvəl inteqrasiyası.',
+        srv5_li1: '• Çap üçün hazır yüksək keyfiyyətli QR kod', srv5_li2: '• Cavablar avtomatik Excel/Sheets-ə düşür', srv5_li3: '• 1–2 iş gününə təhvil',
+        srv6_full_desc: 'Şəkil və skan olunmuş mətnlərin Word-ə köçürülməsi, PDF birləşdirmə və rəsmi sənəd tərtibatı.',
+        srv6_li1: '• Səhvsiz yığım və səliqəli cədvəllər', srv6_li2: '• PDF birləşdirmə, bölmə və düzəliş', srv6_li3: '• 24 saat ərzində təhvil',
+        srv4_full_title: 'PowerPoint / PDF Təqdimat', srv5_full_title: 'QR Menyu və Onlayn Sifariş Formu', srv6_full_title: 'Sənəd Yığımı və PDF Redaktə',
+        calc_choice_prefix: 'Hesablayıcı seçimi', default_note_saved: 'Qeyd əlavə edilməyib.',
+        empty_ord_title: 'Bu siyahıda sifariş yoxdur', empty_ord_sub: 'Sifariş bölməsindən yeni sifariş göndərdikdə burada görünəcək.',
+        btn_new_order_empty: 'Yeni Sifariş Ver', btn_delete: 'Sil', toast_ord_deleted: 'Sifariş silindi.',
+        share_title: 'Rəqəmsal Az — Sürətli və sərfəli rəqəmsal xidmətlər', share_msg_with_url: '👋 Salam! Rəqəmsal Az-da münasib qiymətə Excel cədvəlləri, biznes saytı, CV, təqdimat, QR menyu və PDF xidmətləri hazırlanır (5 AZN-dən başlayan qiymətlərlə). 🚀\n🔗 Sayt: {URL}\n📱 WhatsApp: +994 55 550 18 99', share_msg_no_url: '👋 Salam! Rəqəmsal Az-da münasib qiymətə Excel cədvəlləri, biznes saytı, CV, təqdimat, QR menyu və PDF xidmətləri hazırlanır (5 AZN-dən başlayan qiymətlərlə). 🚀\n📱 WhatsApp: +994 55 550 18 99\n📧 E-poçt: reqemsalazoffical@yahoo.com',
+        btn_mark_done: 'Tamamlandı et', btn_mark_pend: 'Gözləməyə al'
+      },
+      ru: {
+        nav_home: 'Главная', nav_services: 'Услуги', nav_order: 'Заказ', nav_orders: 'Мои заказы', nav_contact: 'Контакты',
+        btn_settings: 'Настройки', btn_share_friends: 'Поделиться с друзьями',
+        hero_sub: 'Баку • 100% Онлайн бизнес- и документ-решения',
+        hero_h1: 'Цифровые системы, сайты и профессиональные документы для вашего бизнеса',
+        hero_desc: 'Rəqəmsal Az — онлайн-сервис для малого и среднего бизнеса, магазинов, учебных центров и соискателей. Делаем таблицы Excel, быстрые сайты, резюме и переводы, презентации, QR-меню и PDF-документы под ключ.',
+        pillar1_title: 'Точный учет', pillar1_desc: 'Таблицы Excel / Google Sheets с авторасчетом доходов, расходов, остатков и чистой прибыли.',
+        pillar2_title: 'Быстрый веб', pillar2_desc: 'Одностраничные сайты для телефона и ПК с каталогом товаров и переходом в WhatsApp.',
+        pillar3_title: 'Карьера и тексты', pillar3_desc: 'Современные резюме (CV), деловые письма и точный перевод на 3 языках (AZ/RU/EN).',
+        pillar4_title: 'Презентации', pillar4_desc: 'Стильные слайды PowerPoint / PDF с графиками и инфографикой для бизнеса и учебы.',
+        pillar5_title: 'QR-меню и формы', pillar5_desc: 'Удобные QR-меню для кафе и магазинов и онлайн-формы для быстрого приема заказов.',
+        pillar6_title: 'Документы и PDF', pillar6_desc: 'Аккуратный набор договоров и заявлений, объединение и редактирование PDF к печати.',
+        home_srv_title: 'Наши услуги', home_srv_sub: 'Каждая услуга создается с нуля под задачи вашего бизнеса и сдается полностью готовой.',
+        card1_badge: 'ТАБЛИЦА ПРОДАЖ И РАСХОДОВ', card1_tag: '+Автосумма', card1_inc: 'Доход: ₼', card1_exp: 'Расход: ₼', card1_prof: 'Прибыль ✓',
+        srv1_title: 'Учет в Excel / Google Sheets', card1_desc: 'Автоматические таблицы для магазинов, складов, курсов и малого бизнеса.',
+        card2_wa: 'Кнопка заказа в WhatsApp', srv2_title: 'Одностраничный бизнес-сайт', card2_desc: 'Мобильные сайты с каталогом ваших товаров и прямым переходом клиента в WhatsApp.',
+        card3_badge: 'РЕЗЮМЕ CV И ПЕРЕВОД', srv3_title: 'Профессиональное CV и перевод', card3_desc: 'Аккуратные резюме и точный перевод текстов на азербайджанский, русский и английский языки.',
+        btn_order_now: 'Заказать',
+        calc_title: 'Быстрый калькулятор цены', calc_sub: 'Выберите услугу и уровень сложности, чтобы сразу узнать ориентировочную стоимость.',
+        lbl_service: 'Услуга', opt_calc_excel: 'Учет Excel', opt_calc_web: 'Бизнес-сайт', opt_calc_cv: 'CV / Перевод',
+        lbl_tier: 'Уровень', opt_tier_basic: 'Простой', opt_tier_std: 'Стандарт', opt_tier_pro: 'Про',
+        lbl_urgent_chk: 'Срочно (+24ч)', btn_choose: 'Выбрать',
+        rev_title: 'Отзывы клиентов', btn_write_rev: '+ Написать отзыв', ph_name: 'Ваше имя', ph_rev: 'Напишите ваш отзыв об услуге...', btn_send_rev: 'Отправить отзыв',
+        empty_rev: 'Отзывов пока нет. Оставьте первый отзыв.',
+        fallback_rev_msg: 'Если почтовое приложение не открылось, отправьте здесь:', btn_open_yahoo: 'Открыть в Yahoo Mail', btn_copy_email: 'Копировать reqemsalazoffical@yahoo.com', toast_email_copied: 'E-mail адрес скопирован!', toast_email_sent: 'Заказ отправлен на reqemsalazoffical@yahoo.com! (В первый раз подтвердите письмо активации)', toast_email_fallback: 'В предпросмотре фоновая отправка блокируется — отправьте через Yahoo Mail ниже или добавьте ключ Web3Forms в Настройках.',
+        faq_title: 'Часто задаваемые вопросы',
+        faq1_q: 'В чем разница и преимущества уровней Простой, Стандарт и Про?',
+        faq1_a: '<p><strong>Простой:</strong> Быстрый и выгодный старт для базовых задач — одна таблица продаж, простой одностраничный сайт-визитка или стандартное CV на одном языке.</p><p><strong>Стандарт:</strong> Оптимальный выбор для малого и среднего бизнеса — автоматические формулы, графики доходов/расходов, калькулятор/фильтры на сайте и правки.</p><p><strong>Про:</strong> Полностью индивидуальное решение — многостраничные таблицы со складом, анимированные многофункциональные сайты, CV на 2+ языках и приоритетная поддержка.</p>',
+        faq2_q: 'Как производится оплата?', faq2_a: 'Для крупных заказов — 50% предоплата до начала работы, оставшиеся 50% — после сдачи на банковскую карту (card-to-card).',
+        faq3_q: 'Можно ли пользоваться таблицами Excel с телефона?', faq3_a: 'Да, таблицы удобно работают как в Microsoft Excel на компьютере, так и в Google Sheets на смартфоне.',
+        faq4_q: 'Где я могу посмотреть свои прошлые заказы?', faq4_a: 'Во вкладке <strong>Мои заказы</strong> сверху отображаются история, статус и примечания всех ваших заказов.',
+        srv_page_title: 'Услуги и цены', srv_page_sub: 'Найдите услугу через поиск или фильтр по категориям.', ph_search_srv: 'Поиск услуги...',
+        flt_all: 'Все', flt_biz: 'Бизнес', flt_ind: 'Личные',
+        srv1_li1: '• Панель доходов, расходов и чистой прибыли', srv1_li2: '• Безошибочные формулы и выпадающие списки', srv1_li3: '• Выполнение за 1–2 рабочих дня',
+        srv2_full_desc: 'Современный сайт с каталогом товаров, списком услуг и прямой кнопкой заказа в WhatsApp.',
+        srv2_li1: '• Полная адаптация под телефон и компьютер', srv2_li2: '• Карточки товаров и прайс-лист', srv2_li3: '• Выполнение за 2–3 рабочих дня',
+        srv3_full_desc: 'Профессиональное составление резюме, редактура текстов и перевод между языками.',
+        srv3_li1: '• На языках AZ / RU / EN', srv3_li2: '• В форматах Word (.docx) и PDF', srv3_li3: '• Выполнение за 24 часа',
+        srv1_full_title: 'Таблица учета Excel / Google Sheets', srv2_full_title: 'Одностраничный бизнес-сайт / каталог', srv3_full_title: 'Профессиональное CV / Перевод текстов',
+        ord_title: 'Оформить заказ', ord_sub: 'При нажатии <strong>Отправить заказ</strong> заявка направляется на <strong>reqemsalazoffical@yahoo.com</strong> и сохраняется в разделе <strong>Мои заказы</strong>.',
+        lbl_srv_type: 'Тип услуги', lbl_name: 'Ваше имя', ph_client_name: 'Напр.: Мурад', lbl_urgency: 'Срок выполнения',
+        opt_urg_std: 'Стандарт (2–3 дня)', opt_urg_fast: 'Срочно (24 часа)', lbl_note: 'Краткое примечание',
+        ph_details: 'Например: Нужна таблица ежедневных продаж и расходов для магазина.', lbl_msg_prev: 'Предпросмотр сообщения',
+        btn_send_order: 'Отправить заказ', btn_sending: 'Отправка...', btn_copy_msg: 'Копировать текст', btn_wa_contact: 'Связаться с нами в WhatsApp',
+        toast_copied: 'Сообщение скопировано!', fallback_ord_msg: 'Если почтовое приложение не открылось, отправьте через веб:',
+        ords_title: 'Мои заказы', ords_sub: 'Здесь отображаются ваши ранее оформленные заказы.',
+        stat_pending: 'В ожидании', stat_done: 'Выполнено', btn_new_ord: '+ Новый заказ', btn_clear_ords: 'Очистить всё', empty_ords: 'Заказов пока нет.',
+        cnt_title: 'Контакты', cnt_sub: 'Пишите по любым вопросам и заказам через удобный канал.', cnt_brand_sub: 'Онлайн бизнес- и документ-сервис',
+        cnt_lbl_phone: 'Телефон / WhatsApp', cnt_lbl_email: 'Эл. почта', cnt_lbl_hours: 'Часы работы', cnt_hours_val: 'Понедельник – Суббота: 09:00 – 20:00',
+        cnt_lbl_area: 'Регион работы', cnt_area_val: 'Баку и весь Азербайджан (100% Онлайн)', cnt_quick_title: 'Быстрая связь и отправка',
+        cnt_quick_sub: 'Поделитесь нашим сервисом или напишите нам напрямую в WhatsApp.', btn_send_email: 'Отправить письмо',
+        fallback_cnt_msg: 'Если почта не открылась:', btn_share_wa: 'Поделиться в WhatsApp',
+        shr_sub: 'Отправьте сообщение и ссылку друзьям или скопируйте:', shr_host_notice: 'Сайт открыт как локальный файл / предпросмотр — временный адрес не откроется у других. Опубликуйте сайт бесплатно (Netlify Drop) и вставьте реальную ссылку ниже или отправьте сообщение без ссылки:', shr_url_lbl: 'Ссылка на сайт (необязательно)', shr_msg_lbl: 'Текст сообщения', btn_copy: 'Копировать', btn_send_wa: 'Отправить в WhatsApp',
+        btn_send_tg: 'Отправить в Telegram', btn_native_share: 'Открыть меню «Поделиться»',
+        set_title: 'Настройки сайта', set_lang: 'Язык (Language)', set_theme: 'Тема оформления',
+        thm_light: '☀️ Светлая', thm_dark: '🌙 Тёмная', thm_ocean: '🌊 Океан', set_accent: 'Акцентный цвет',
+        acc_blue: 'Синий', acc_green: 'Зелёный', acc_violet: 'Фиолет.', acc_amber: 'Оранж.',
+        set_font: 'Размер шрифта', fnt_sm: 'Мелкий', fnt_md: 'Обычный', fnt_lg: 'Крупный', set_curr: 'Валюта',
+        auth_title: 'Аккаунт (Вход / Регистрация)', auth_tab_login: 'Войти', auth_tab_reg: 'Регистрация', auth_name_lbl: 'Имя и Фамилия', auth_email_lbl: 'E-mail адрес', auth_pass_lbl: 'Пароль', auth_switch_btn: 'Аккаунт / Вход', guest_mode: 'Режим гостя', guest_sub: 'Войдите, чтобы сохранить настройки', vip_locked_msg: 'VIP-режим (доп. темы, шрифты и приоритет) активируется только администратором.', vip_title: '👑 Настройки VIP и Приоритет', vip_badge: 'VIP АКТИВЕН', vip_themes_lbl: 'VIP Доп. Темы', vip_accents_lbl: 'VIP Акцентные цвета', vip_font_lbl: 'VIP Стиль шрифта', vip_card_lbl: 'Мягкие Люкс-карты', vip_priority_note: '✨ Ваши заказы автоматически отправляются с меткой "👑 VIP Приоритет" и выполняются без очереди.', adm_panel_title: '🛡️ Панель администратора', adm_vip_grant_lbl: 'Выдать / снять VIP (E-mail):', adm_vip_btn: '👑 VIP Вкл / Выкл', adm_logout: 'Выйти', adm_ok: 'Режим админа включён!', auth_err_login: 'Неверный e-mail или пароль!', auth_err_email: 'Введите настоящий адрес @gmail.com!', auth_err_name: 'Имя должно содержать минимум 2 буквы!', auth_err_pass: 'Пароль должен содержать минимум 6 символов!', auth_err_exists: 'Этот e-mail уже зарегистрирован!', auth_ok_reg: 'Аккаунт создан!', auth_ok_login: 'Вход выполнен!', set_w3_lbl: 'Ключ авто-почты (Web3Forms)', set_w3_get: 'Получить ключ →', set_anim: 'Анимации', set_anim_sub: 'Включить / отключить эффекты', anim_on: 'Вкл', anim_off: 'Выкл',
+        btn_reset: 'Сбросить', btn_close: 'Закрыть', ftr_place: 'Rəqəmsal Az • Баку, Азербайджан',
+        toast_rev_empty: 'Пожалуйста, напишите текст отзыва.', toast_rev_ok: 'Отзыв добавлен! Открывается окно отправки письма.',
+        toast_reset: 'Настройки сброшены.', toast_ord_saved: 'Заказ добавлен в раздел «Мои заказы»!',
+        toast_ords_cleared: 'История заказов очищена.', toast_link_copied: 'Ссылка на сайт скопирована!',
+        default_client: 'Клиент', default_details: 'Подробности расскажу в переписке.',
+        wa_greeting: 'Здравствуйте! Меня зовут', wa_srv: 'Услуга', wa_dur: 'Срок', wa_note: 'Примечание',
+        card4_badge: 'ПРЕЗЕНТАЦИИ И СЛАЙДЫ', card4_tag: 'PPTX / PDF', card4_f1: 'Инфографика ✓', card4_f2: 'Готовый дизайн ✓',
+        srv4_title: 'Создание презентаций (слайдов)', card4_desc: 'Современные презентации PowerPoint и PDF для бизнес-планов, компаний и учебы.',
+        card5_badge: 'QR-МЕНЮ И АНКЕТЫ', card5_tag: 'Онлайн', card5_f1: 'Автозапись в таблицу',
+        srv5_title: 'QR-меню и онлайн-формы', card5_desc: 'QR-меню для кафе и магазинов, анкеты клиентов и автоматические формы заказа.',
+        card6_badge: 'WORD / PDF ДОКУМЕНТЫ', card6_tag: 'Быстро', card6_f1: 'Аккуратный набор ✓',
+        srv6_title: 'Набор текста и редактура PDF', card6_desc: 'Набор текста со сканов и фото, объединение PDF и оформление официальных документов.',
+        opt_calc_pptx: 'Презентация', opt_calc_qr: 'QR-меню / Форма', opt_calc_pdf: 'Документ / PDF',
+        srv4_full_desc: 'Современные слайды PowerPoint и PDF с инфографикой для бизнес-плана, компании и учебы.',
+        srv4_li1: '• Современный корпоративный или учебный дизайн', srv4_li2: '• Графики, таблицы и иконки', srv4_li3: '• В форматах PowerPoint (.pptx) и PDF',
+        srv5_full_desc: 'QR-меню для ресторанов, кафе и магазинов с интеграцией Google Forms и таблиц.',
+        srv5_li1: '• Готовый к печати качественный QR-код', srv5_li2: '• Ответы сразу попадают в Excel/Sheets', srv5_li3: '• Выполнение за 1–2 рабочих дня',
+        srv6_full_desc: 'Перевод текста со сканов в Word, объединение PDF и оформление официальных документов.',
+        srv6_li1: '• Набор без ошибок и аккуратные таблицы', srv6_li2: '• Объединение, разделение и правка PDF', srv6_li3: '• Выполнение за 24 часа',
+        srv4_full_title: 'Презентация PowerPoint / PDF', srv5_full_title: 'QR-меню и онлайн-форма заказа', srv6_full_title: 'Набор текста и редактура PDF',
+        calc_choice_prefix: 'Выбор калькулятора', default_note_saved: 'Примечание не добавлено.',
+        empty_ord_title: 'В этом списке нет заказов', empty_ord_sub: 'Новые заказы из раздела «Заказ» появятся здесь.',
+        btn_new_order_empty: 'Оформить заказ', btn_delete: 'Удалить', toast_ord_deleted: 'Заказ удален.',
+        share_title: 'Rəqəmsal Az — Быстрые и доступные цифровые услуги', share_msg_with_url: '👋 Привет! В Rəqəmsal Az делают таблицы Excel, бизнес-сайты, резюме, презентации, QR-меню и PDF-документы по выгодным ценам (от 5 AZN). 🚀\n🔗 Сайт: {URL}\n📱 WhatsApp: +994 55 550 18 99', share_msg_no_url: '👋 Привет! В Rəqəmsal Az делают таблицы Excel, бизнес-сайты, резюме, презентации, QR-меню и PDF-документы по выгодным ценам (от 5 AZN). 🚀\n📱 WhatsApp: +994 55 550 18 99\n📧 E-mail: reqemsalazoffical@yahoo.com',
+        btn_mark_done: 'Отметить выполненным', btn_mark_pend: 'В ожидание'
+      },
+      en: {
+        nav_home: 'Home', nav_services: 'Services', nav_order: 'Order', nav_orders: 'My Orders', nav_contact: 'Contact',
+        btn_settings: 'Settings', btn_share_friends: 'Share with friends',
+        hero_sub: 'Baku • 100% Online Business & Document Solutions',
+        hero_h1: 'Digital Systems, Websites & Professional Documents for Your Business',
+        hero_desc: 'Rəqəmsal Az is a time-saving online service hub for small businesses, shops, training centers, and job seekers. We deliver Excel trackers, fast websites, modern CVs & translations, slide decks, QR menus, and PDF document formatting.',
+        pillar1_title: 'Accurate Tracking', pillar1_desc: 'Excel / Google Sheets templates that automatically calculate daily revenue, expenses, stock, and net profit.',
+        pillar2_title: 'Fast Web', pillar2_desc: 'Mobile-friendly 1-page websites that showcase your products and send customers straight to WhatsApp.',
+        pillar3_title: 'Career & Text', pillar3_desc: 'Eye-catching modern CVs, official letters, and accurate translation in 3 languages (AZ/RU/EN).',
+        pillar4_title: 'Presentations', pillar4_desc: 'Clean PowerPoint / PDF slide decks with charts and infographics for pitches and classes.',
+        pillar5_title: 'QR Menu & Forms', pillar5_desc: 'Mobile-ready QR menus for cafes and shops plus online order forms.',
+        pillar6_title: 'Docs & PDF', pillar6_desc: 'Neat Word/PDF formatting, document merging, and print-ready contracts or forms.',
+        home_srv_title: 'Our Services', home_srv_sub: 'Every service is custom-built from scratch for your business needs and delivered ready to use.',
+        card1_badge: 'SALES & EXPENSE SHEET', card1_tag: '+Auto Sum', card1_inc: 'Income: ₼', card1_exp: 'Expense: ₼', card1_prof: 'Profit ✓',
+        srv1_title: 'Excel / Google Sheets Tracking', card1_desc: 'Automated spreadsheet systems for stores, inventory, courses, and personal businesses.',
+        card2_wa: 'WhatsApp Order Button', srv2_title: '1-Page Business Website', card2_desc: 'Mobile-responsive websites showcasing your products with a direct WhatsApp order button.',
+        card3_badge: 'PRO CV & TRANSLATION', srv3_title: 'Professional CV & Translation', card3_desc: 'Clean, modern CVs and accurate text translations in Azerbaijani, Russian, and English.',
+        btn_order_now: 'Order Now',
+        calc_title: 'Quick Price Calculator', calc_sub: 'Select the service type and complexity tier to estimate the price instantly.',
+        lbl_service: 'Service', opt_calc_excel: 'Excel Tracking', opt_calc_web: 'Business Website', opt_calc_cv: 'CV / Translation',
+        lbl_tier: 'Tier', opt_tier_basic: 'Basic', opt_tier_std: 'Standard', opt_tier_pro: 'Pro',
+        lbl_urgent_chk: 'Urgent (+24h)', btn_choose: 'Select',
+        rev_title: 'Client Reviews', btn_write_rev: '+ Write Review', ph_name: 'Your name', ph_rev: 'Share your feedback about our service...', btn_send_rev: 'Send Review',
+        empty_rev: 'No reviews yet. Be the first to leave one.',
+        fallback_rev_msg: 'If your email app did not open, send here:', btn_open_yahoo: 'Open Yahoo Mail', btn_copy_email: 'Copy reqemsalazoffical@yahoo.com', toast_email_copied: 'Email address copied!', toast_email_sent: 'Order sent to reqemsalazoffical@yahoo.com! (Click the one-time activation link on first use)', toast_email_fallback: 'Background email is blocked in preview/local mode — send via Yahoo Mail below or add a Web3Forms key in Settings.',
+        faq_title: 'Frequently Asked Questions',
+        faq1_q: 'What are the differences and benefits of Basic, Standard, and Pro tiers?',
+        faq1_a: '<p><strong>Basic:</strong> Fast, budget-friendly starter option for core needs — a single sales sheet, simple 1-page showcase site, or standard 1-language CV.</p><p><strong>Standard:</strong> Most popular balanced package for SMEs — includes automated formulas, income/expense charts, site calculator/filters, and extra revisions.</p><p><strong>Pro:</strong> Fully customized solution — multi-sheet inventory systems, animated multi-feature business sites, 2+ language CVs, and priority support.</p>',
+        faq2_q: 'How does payment work?', faq2_a: 'For larger orders, 50% deposit before starting and the remaining 50% via bank card (card-to-card) upon delivery.',
+        faq3_q: 'Can I use Excel spreadsheets on my phone?', faq3_a: 'Yes, you can easily use the spreadsheets in Microsoft Excel on a computer and Google Sheets on your smartphone.',
+        faq4_q: 'Where can I view my previous orders?', faq4_a: 'In the <strong>My Orders</strong> tab above, you can check the history, status, and notes of all your submitted orders.',
+        srv_page_title: 'Services & Pricing', srv_page_sub: 'Search or filter services by category.', ph_search_srv: 'Search service...',
+        flt_all: 'All', flt_biz: 'Business', flt_ind: 'Personal',
+        srv1_li1: '• Revenue, expense, and net profit dashboard', srv1_li2: '• Error-free formulas and dropdown lists', srv1_li3: '• Delivered in 1–2 business days',
+        srv2_full_desc: 'Modern website with product catalog, service list, and a direct WhatsApp order button.',
+        srv2_li1: '• Fully responsive on phone and desktop', srv2_li2: '• Product cards and price list', srv2_li3: '• Delivered in 2–3 business days',
+        srv3_full_desc: 'Professional CV design for job applications, text editing, and multi-language translation.',
+        srv3_li1: '• In AZ / RU / EN languages', srv3_li2: '• Word (.docx) and PDF formats', srv3_li3: '• 24-hour turnaround',
+        srv1_full_title: 'Excel / Google Sheets Tracking System', srv2_full_title: '1-Page Business / Catalog Website', srv3_full_title: 'Professional CV / Text Translation',
+        ord_title: 'Place a New Order', ord_sub: 'Clicking <strong>Send Order</strong> directs your order to <strong>reqemsalazoffical@yahoo.com</strong> and saves it in <strong>My Orders</strong>.',
+        lbl_srv_type: 'Service type', lbl_name: 'Your name', ph_client_name: 'e.g. Murad', lbl_urgency: 'Turnaround time',
+        opt_urg_std: 'Standard (2–3 days)', opt_urg_fast: 'Urgent (24 hours)', lbl_note: 'Short note',
+        ph_details: 'Example: I need a daily sales and expense sheet for my store.', lbl_msg_prev: 'Ready Message Preview',
+        btn_send_order: 'Send Order', btn_sending: 'Sending...', btn_copy_msg: 'Copy Message', btn_wa_contact: 'Contact us on WhatsApp',
+        toast_copied: 'Message copied!', fallback_ord_msg: 'If your email app did not open, send via web:',
+        ords_title: 'My Orders', ords_sub: 'Your previously submitted orders appear here.',
+        stat_pending: 'Pending', stat_done: 'Completed', btn_new_ord: '+ New Order', btn_clear_ords: 'Clear All', empty_ords: 'No orders yet.',
+        cnt_title: 'Contact Us', cnt_sub: 'Reach out via any channel for questions or orders.', cnt_brand_sub: 'Online Business & Document Services',
+        cnt_lbl_phone: 'Phone / WhatsApp', cnt_lbl_email: 'Email', cnt_lbl_hours: 'Working Hours', cnt_hours_val: 'Monday – Saturday: 09:00 – 20:00',
+        cnt_lbl_area: 'Service Area', cnt_area_val: 'Baku & All Azerbaijan (100% Online)', cnt_quick_title: 'Quick Contact & Share',
+        cnt_quick_sub: 'Share our services or message us directly on WhatsApp.', btn_send_email: 'Send Email',
+        fallback_cnt_msg: 'If email did not open:', btn_share_wa: 'Share on WhatsApp',
+        shr_sub: 'Send the message and link to friends or copy it:', shr_host_notice: 'This site is running in local file / preview mode, so a temporary address will not open for others. Publish it for free (Netlify Drop) and paste your real link below, or share the message without a link:', shr_url_lbl: 'Website link (optional)', shr_msg_lbl: 'Share message', btn_copy: 'Copy', btn_send_wa: 'Send via WhatsApp',
+        btn_send_tg: 'Send via Telegram', btn_native_share: 'Open device share menu',
+        set_title: 'Site Settings', set_lang: 'Language', set_theme: 'Theme (Color Mode)',
+        thm_light: '☀️ Light', thm_dark: '🌙 Dark', thm_ocean: '🌊 Ocean', set_accent: 'Accent Color',
+        acc_blue: 'Blue', acc_green: 'Green', acc_violet: 'Violet', acc_amber: 'Amber',
+        set_font: 'Font Size', fnt_sm: 'Small', fnt_md: 'Normal', fnt_lg: 'Large', set_curr: 'Currency Display',
+        auth_title: 'Account (Sign In / Sign Up)', auth_tab_login: 'Sign In', auth_tab_reg: 'Sign Up', auth_name_lbl: 'Full Name', auth_email_lbl: 'Email Address', auth_pass_lbl: 'Password', auth_switch_btn: 'Account / Sign In', guest_mode: 'Guest Mode', guest_sub: 'Sign in to save your preferences', vip_locked_msg: 'VIP Mode (extra themes, fonts & priority service) is unlocked only by the Admin.', vip_title: '👑 VIP Settings & Priority', vip_badge: 'VIP ACTIVE', vip_themes_lbl: 'VIP Extra Themes', vip_accents_lbl: 'VIP Accent Colors', vip_font_lbl: 'VIP Font Style', vip_card_lbl: 'Luxury Soft Cards', vip_priority_note: '✨ Your orders are automatically tagged "👑 VIP Priority" and handled first.', adm_panel_title: '🛡️ Admin Control Panel', adm_vip_grant_lbl: 'Grant / revoke VIP for any account (Email):', adm_vip_btn: '👑 Toggle VIP', adm_logout: 'Log out', adm_ok: 'Admin mode enabled!', auth_err_login: 'Incorrect email or password!', auth_err_email: 'Please enter a valid @gmail.com address!', auth_err_name: 'Full name must be at least 2 letters!', auth_err_pass: 'Password must be at least 6 characters!', auth_err_exists: 'Email already registered!', auth_ok_reg: 'Account created!', auth_ok_login: 'Signed in!', set_w3_lbl: 'Auto-Email Key (Web3Forms)', set_w3_get: 'Get free key →', set_anim: 'Animations', set_anim_sub: 'Turn motion effects on / off', anim_on: 'On', anim_off: 'Off',
+        btn_reset: 'Reset Settings', btn_close: 'Close', ftr_place: 'Rəqəmsal Az • Baku, Azerbaijan',
+        toast_rev_empty: 'Please enter your review text.', toast_rev_ok: 'Review added! Opening email window.',
+        toast_reset: 'Settings reset.', toast_ord_saved: 'Order saved to My Orders!',
+        toast_ords_cleared: 'Order history cleared.', toast_link_copied: 'Website link copied!',
+        default_client: 'Client', default_details: 'I will share details in the chat.',
+        wa_greeting: 'Hello! My name is', wa_srv: 'Service', wa_dur: 'Timeline', wa_note: 'Note',
+        card4_badge: 'PRESENTATIONS & SLIDES', card4_tag: 'PPTX / PDF', card4_f1: 'Infographics ✓', card4_f2: 'Ready Design ✓',
+        srv4_title: 'Presentation (Slide) Design', card4_desc: 'Modern PowerPoint and PDF presentations for business plans, companies, and classes.',
+        card5_badge: 'QR MENU & FORMS', card5_tag: 'Online', card5_f1: 'Auto-saved to sheet',
+        srv5_title: 'QR Menu & Online Forms', card5_desc: 'QR menus for cafes and shops, customer surveys, and automated order forms.',
+        card6_badge: 'WORD / PDF DOCUMENTS', card6_tag: 'Fast', card6_f1: 'Clean Typing ✓',
+        srv6_title: 'Document Typing & PDF Editing', card6_desc: 'Typing from scans/photos, PDF merging, and formatting official documents.',
+        opt_calc_pptx: 'Presentation', opt_calc_qr: 'QR Menu / Form', opt_calc_pdf: 'Document / PDF',
+        srv4_full_desc: 'Modern PowerPoint and PDF slides with infographics for business plans, companies, and classes.',
+        srv4_li1: '• Modern corporate or educational design', srv4_li2: '• Charts, tables, and icons', srv4_li3: '• In PowerPoint (.pptx) and PDF formats',
+        srv5_full_desc: 'QR-code menus for restaurants, cafes, and stores with Google Forms / spreadsheet integration.',
+        srv5_li1: '• Print-ready high-resolution QR code', srv5_li2: '• Responses auto-saved to Excel/Sheets', srv5_li3: '• Delivered in 1–2 business days',
+        srv6_full_desc: 'Transcribing scans/images to Word, merging PDFs, and formatting official documents.',
+        srv6_li1: '• Error-free typing and clean tables', srv6_li2: '• Merge, split, and edit PDF files', srv6_li3: '• 24-hour turnaround',
+        srv4_full_title: 'PowerPoint / PDF Presentation', srv5_full_title: 'QR Menu & Online Order Form', srv6_full_title: 'Document Typing & PDF Editing',
+        calc_choice_prefix: 'Calculator selection', default_note_saved: 'No note added.',
+        empty_ord_title: 'No orders in this list', empty_ord_sub: 'Orders you submit from the Order tab will appear here.',
+        btn_new_order_empty: 'Place New Order', btn_delete: 'Delete', toast_ord_deleted: 'Order deleted.',
+        share_title: 'Rəqəmsal Az — Fast & affordable digital services', share_msg_with_url: '👋 Hi! Rəqəmsal Az creates Excel sheets, business websites, CVs, presentations, QR menus, and PDF documents at affordable prices (starting from 5 AZN). 🚀\n🔗 Website: {URL}\n📱 WhatsApp: +994 55 550 18 99', share_msg_no_url: '👋 Hi! Rəqəmsal Az creates Excel sheets, business websites, CVs, presentations, QR menus, and PDF documents at affordable prices (starting from 5 AZN). 🚀\n📱 WhatsApp: +994 55 550 18 99\n📧 Email: reqemsalazoffical@yahoo.com',
+        btn_mark_done: 'Mark Completed', btn_mark_pend: 'Set Pending'
+      }
+    };
+    function t(key) {
+      const lang = settings.lang || 'az';
+      return (I18N[lang] && I18N[lang][key]) || I18N.az[key] || key;
+    }
+    function applyLanguage() {
+      const lang = settings.lang || 'az';
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+      document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        const active = b.dataset.lang === lang;
+        b.classList.toggle('accent-btn', active);
+        b.classList.toggle('ring-2', active && Boolean(b.closest('#settingsModal')));
+        b.classList.toggle('ring-blue-600', active && Boolean(b.closest('#settingsModal')));
+      });
+      toggleAnimBtn.textContent = settings.animations ? t('anim_on') : t('anim_off');
+      if (typeof web3KeyInput !== 'undefined' && web3KeyInput) web3KeyInput.value = settings.web3Key || DEFAULT_WEB3_KEY;
+      const waShareEl = document.getElementById('waShareBtn');
+      if (waShareEl) { const { shareText } = getShareData(); waShareEl.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`; }
+      updateCalc();
+      updatePreview();
+    initServerSync();
+      renderOrders();
+      renderReviews();
+    }
+
+    const ADMIN_EMAIL = 'reqemsalazoffical@yahoo.com';
+    const ADMIN_PASSWORDS = ['reqemsalazoficce2026.', 'reqemsalazoficce2026'];
+    const STORAGE_USERS = 'reqemsal_az_users_v1';
+    const STORAGE_CURRENT_USER = 'reqemsal_az_current_user_v1';
+    const STORAGE_VIP_LIST = 'reqemsal_az_vip_emails_v1';
+    let usersDb = safeLoad(STORAGE_USERS, {});
+    let vipEmails = safeLoad(STORAGE_VIP_LIST, []);
+    let currentUser = safeLoad(STORAGE_CURRENT_USER, null);
+    let isAdmin = !!(currentUser && currentUser.email === ADMIN_EMAIL);
+    let isVip = isAdmin || !!(currentUser && vipEmails.includes(currentUser.email));
+    let orders = [];
+    let reviews = [];
+
+    function safeLoad(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
+    }
+    function safeSave(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    settings = { ...settings, ...safeLoad(STORAGE_SETTINGS, {}) };
+    orders = [];
+    reviews = safeLoad(STORAGE_REVIEWS, []);
+
+    const globalToast = document.getElementById('globalToast');
+    function showToast(text) {
+      globalToast.textContent = text;
+      globalToast.classList.remove('hidden');
+      setTimeout(() => globalToast.classList.add('hidden'), 2600);
+    }
+
+    // Navigation
+    const views = {
+      home: document.getElementById('view-home'),
+      services: document.getElementById('view-services'),
+      order: document.getElementById('view-order'),
+      orders: document.getElementById('view-orders'),
+      contact: document.getElementById('view-contact'),
+    };
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function showView(viewKey) {
+      Object.entries(views).forEach(([key, el]) => el.classList.toggle('hidden', key !== viewKey));
+      navTabs.forEach((tab) => {
+        const active = tab.dataset.nav === viewKey;
+        tab.classList.toggle('bg-blue-50', active);
+        tab.classList.toggle('text-blue-700', active);
+        tab.classList.toggle('text-slate-600', !active);
+      });
+      mobileMenu.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: settings.animations ? 'smooth' : 'auto' });
+    }
+    document.querySelectorAll('.nav-link').forEach((btn) => btn.addEventListener('click', () => showView(btn.dataset.nav)));
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Quick Price Calculator on Home
+    const calcService = document.getElementById('calcService');
+    const calcTier = document.getElementById('calcTier');
+    const calcUrgent = document.getElementById('calcUrgent');
+    const calcResult = document.getElementById('calcResult');
+    const priceMatrix = {
+      excel: { basic: 15, standard: 30, pro: 45, label: 'Excel / Google Sheets Uçot Cədvəli' },
+      web: { basic: 25, standard: 40, pro: 55, label: '1 Səhifəlik Biznes / Kataloq Saytı' },
+      cv: { basic: 8, standard: 14, pro: 20, label: 'Peşəkar CV / Mətn Tərcüməsi' },
+      pptx: { basic: 15, standard: 25, pro: 35, label: 'PowerPoint / PDF Təqdimat' },
+      qr: { basic: 12, standard: 20, pro: 30, label: 'QR Menyu və Onlayn Sifariş Formu' },
+      pdf: { basic: 5, standard: 10, pro: 15, label: 'Sənəd Yığımı və PDF Redaktə' },
+    };
+    function updateCalc() {
+      const base = priceMatrix[calcService.value][calcTier.value];
+      const totalAzn = base + (calcUrgent.checked ? 5 : 0);
+      calcResult.textContent = settings.currency === 'usd' ? `$${Math.round(totalAzn / 1.7)}` : (settings.currency === 'eur' ? `€${Math.round(totalAzn / 1.82)}` : `${totalAzn} AZN`);
+    }
+    [calcService, calcTier, calcUrgent].forEach((el) => el.addEventListener('change', updateCalc));
+    document.getElementById('calcOrderBtn').addEventListener('click', () => {
+      serviceSelect.value = priceMatrix[calcService.value].label;
+      urgencySelect.value = calcUrgent.checked ? 'Təcili (24 saat)' : 'Standart (2–3 gün)';
+      detailsInput.value = `${t('calc_choice_prefix')}: ${calcTier.options[calcTier.selectedIndex].text} (${calcResult.textContent})`;
+      updatePreview();
+    initServerSync();
+      showView('order');
+    });
+
+    // Reviews (Zero Fake Reviews; forwards to Yahoo Mail)
+    const reviewsGrid = document.getElementById('reviewsGrid');
+    const reviewForm = document.getElementById('reviewForm');
+    function renderReviews() {
+      if (reviews.length === 0) {
+        reviewsGrid.innerHTML = `
+          <div class="md:col-span-3 surface-muted bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center text-sm text-muted text-slate-600">
+            ${t('empty_rev')}
+          </div>`;
+        return;
+      }
+      reviewsGrid.innerHTML = reviews.slice(0, 6).map((r) => `
+        <div class="surface-muted bg-slate-50 border border-slate-200 rounded-2xl p-5">
+          <div class="text-amber-500 text-sm mb-1">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
+          <p class="text-sm mb-3">"${r.text}"</p>
+          <div class="text-xs font-bold text-muted text-slate-500">— ${r.name}</div>
+        </div>
+      `).join('');
+    }
+    document.getElementById('toggleReviewFormBtn').addEventListener('click', () => reviewForm.classList.toggle('hidden'));
+    document.getElementById('submitReviewBtn').addEventListener('click', () => {
+      const name = document.getElementById('revName').value.trim() || t('default_client');
+      const stars = Number(document.getElementById('revStars').value);
+      const text = document.getElementById('revText').value.trim();
+      if (!text) { showToast(t('toast_rev_empty')); return; }
+      reviews = [{ name, stars, text }, ...reviews];
+      safeSave(STORAGE_REVIEWS, reviews);
+      document.getElementById('revName').value = '';
+      document.getElementById('revText').value = '';
+      reviewForm.classList.add('hidden');
+      renderReviews();
+      const rawSubject = `Rəqəmsal Az — Yeni Müştəri Rəyi (${stars}/5)`;
+      const rawBody = `Ad: ${name}\nQiymət: ${stars}/5 ulduz\nRəy: ${text}`;
+      const subject = encodeURIComponent(rawSubject);
+      const body = encodeURIComponent(rawBody);
+      const mailtoUrl = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+      document.getElementById('revYahooLink').href = `https://compose.mail.yahoo.com/?to=${encodeURIComponent(OWNER_EMAIL)}&subject=${subject}&body=${body}`;
+      sendViaFormSubmit({ _subject: rawSubject, Ad: name, Ulduz: `${stars}/5`, Rəy: text }).then((sent) => {
+        if (sent) {
+          document.getElementById('reviewEmailFallback').classList.remove('hidden');
+          showToast(t('toast_email_sent'));
+        } else {
+          document.getElementById('reviewEmailFallback').classList.remove('hidden');
+          showToast(t('toast_email_fallback'));
+        }
+      });
+      showToast(t('toast_rev_ok'));
+    });
+
+    // Settings
+    const settingsModal = document.getElementById('settingsModal');
+    const toggleAnimBtn = document.getElementById('toggleAnimBtn');
+    function getOrdersKey() {
+      return currentUser ? `reqemsal_az_orders_${currentUser.email}` : STORAGE_ORDERS;
+    }
+
+    function loadAccountState() {
+      isAdmin = !!(currentUser && currentUser.email === ADMIN_EMAIL);
+      vipEmails = safeLoad(STORAGE_VIP_LIST, []);
+      isVip = isAdmin || !!(currentUser && vipEmails.includes(currentUser.email));
+      if (currentUser && usersDb[currentUser.email] && usersDb[currentUser.email].settings) {
+        settings = { ...DEFAULT_SETTINGS, ...usersDb[currentUser.email].settings };
+      } else {
+        settings = { ...DEFAULT_SETTINGS, ...safeLoad(STORAGE_SETTINGS, {}) };
+      }
+      orders = safeLoad(getOrdersKey(), []);
+    }
+
+    function saveAccountSettings() {
+      safeSave(STORAGE_SETTINGS, settings);
+      if (currentUser) {
+        if (!usersDb[currentUser.email]) usersDb[currentUser.email] = { name: currentUser.name, email: currentUser.email, settings: {} };
+        usersDb[currentUser.email].settings = { ...settings };
+        safeSave(STORAGE_USERS, usersDb);
+      }
+      if (serverOnline && authToken) apiReq('/api/settings', 'PUT', { settings }).catch(() => {});
+    }
+
+    function renderAdminUsers() {
+      const listEl = document.getElementById('adminUsersList');
+      if (!listEl || !isAdmin) return;
+      const emails = Array.from(new Set([...Object.keys(usersDb), ...vipEmails])).filter((e) => e !== ADMIN_EMAIL);
+      if (!emails.length) {
+        listEl.innerHTML = '<div class="text-slate-500 italic">Hələ qeydiyyatlı istifadəçi yoxdur.</div>';
+        return;
+      }
+      listEl.innerHTML = emails.map((em) => {
+        const hasVip = vipEmails.includes(em);
+        const nm = (usersDb[em] && usersDb[em].name) ? usersDb[em].name : em;
+        return `<div class="flex items-center justify-between bg-white rounded-lg border border-slate-200 px-2.5 py-1.5">
+          <div class="truncate mr-2"><span class="font-semibold">${nm}</span> <span class="text-slate-400">(${em})</span></div>
+          <button type="button" data-vip-email="${em}" class="quick-vip-btn shrink-0 px-2 py-0.5 rounded font-bold ${hasVip ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-700'}">${hasVip ? '👑 VIP' : '+ VIP'}</button>
+        </div>`;
+      }).join('');
+      listEl.querySelectorAll('.quick-vip-btn').forEach((btn) => btn.addEventListener('click', () => {
+        toggleVipEmail(btn.dataset.vipEmail);
+      }));
+    }
+
+    function toggleVipEmail(rawEmail) {
+      const em = (rawEmail || '').trim().toLowerCase();
+      if (!em || em === ADMIN_EMAIL) return;
+      vipEmails = safeLoad(STORAGE_VIP_LIST, []);
+      if (vipEmails.includes(em)) vipEmails = vipEmails.filter((x) => x !== em);
+      else vipEmails.push(em);
+      safeSave(STORAGE_VIP_LIST, vipEmails);
+      renderAdminUsers();
+      showToast(`${em}: ${vipEmails.includes(em) ? '👑 VIP Aktiv' : 'VIP Ləğv edildi'}`);
+    }
+
+    function syncAdminUI() {
+      isAdmin = !!(currentUser && currentUser.email === ADMIN_EMAIL);
+      vipEmails = safeLoad(STORAGE_VIP_LIST, []);
+      isVip = isAdmin || !!(currentUser && vipEmails.includes(currentUser.email));
+
+      const adminOnly = document.getElementById('adminOnlySettings');
+      const resetBtn = document.getElementById('resetSettingsBtn');
+      const clearBtn = document.getElementById('clearOrdersBtn');
+      const vipBox = document.getElementById('vipSettingsBox');
+      const vipLocked = document.getElementById('vipLockedNotice');
+      const headerIcon = document.getElementById('headerAccountIcon');
+      const headerBadge = document.getElementById('headerAccountBadge');
+      const setAccName = document.getElementById('setAccountName');
+      const setAccRole = document.getElementById('setAccountRole');
+      const setLogoutBtn = document.getElementById('setLogoutBtn');
+      const authCurrentCard = document.getElementById('authCurrentCard');
+      const authCurrentInfo = document.getElementById('authCurrentInfo');
+
+      if (adminOnly) adminOnly.classList.toggle('hidden', !isAdmin);
+      if (resetBtn) resetBtn.classList.toggle('hidden', !isAdmin);
+      if (clearBtn) clearBtn.classList.toggle('hidden', !isAdmin);
+      if (vipBox) vipBox.classList.toggle('hidden', !isVip);
+      if (vipLocked) vipLocked.classList.toggle('hidden', isVip);
+      if (setLogoutBtn) setLogoutBtn.classList.toggle('hidden', !currentUser);
+      if (authCurrentCard) authCurrentCard.classList.toggle('hidden', !currentUser);
+
+      if (currentUser) {
+        const icon = isAdmin ? '🛡️' : (isVip ? '👑' : '👤');
+        if (headerIcon) headerIcon.textContent = icon;
+        if (headerBadge) headerBadge.textContent = currentUser.name.split(' ')[0];
+        if (setAccName) setAccName.textContent = `${icon} ${currentUser.name} (${currentUser.email})`;
+        if (setAccRole) setAccRole.textContent = isAdmin ? 'Admin Mod Aktiv' : (isVip ? '👑 VIP Hesab — Öncəlikli Xidmət' : 'Standart Hesab');
+        if (authCurrentInfo) authCurrentInfo.textContent = `${icon} ${currentUser.name} (${currentUser.email})`;
+      } else {
+        if (headerIcon) headerIcon.textContent = '👤';
+        if (headerBadge) headerBadge.textContent = 'Hesab';
+        if (setAccName) setAccName.textContent = t('guest_mode');
+        if (setAccRole) setAccRole.textContent = t('guest_sub');
+      }
+
+      const _shareUrlEl = document.getElementById('shareUrlInput');
+      if (_shareUrlEl) {
+        _shareUrlEl.readOnly = !isAdmin;
+        _shareUrlEl.classList.toggle('bg-slate-100', !isAdmin);
+        _shareUrlEl.classList.toggle('cursor-default', !isAdmin);
+      }
+      renderAdminUsers();
+      if (typeof renderOrders === 'function' && document.getElementById('ordersList')) renderOrders();
+    }
+
+    function applySettings() {
+      document.body.classList.remove(
+        'theme-light', 'theme-dark', 'theme-ocean', 'theme-gold', 'theme-midnight', 'theme-emeraldpro', 'theme-sunset',
+        'accent-blue', 'accent-emerald', 'accent-violet', 'accent-amber', 'accent-rose', 'accent-cyan',
+        'ff-sans', 'ff-serif', 'ff-mono', 'vip-rounded', 'no-anim'
+      );
+      document.body.classList.add(`theme-${settings.theme}`, `accent-${settings.accent}`, `ff-${settings.fontFamily || 'sans'}`);
+      if (settings.vipRounded && isVip) document.body.classList.add('vip-rounded');
+      document.documentElement.classList.remove('font-sm', 'font-md', 'font-lg');
+      document.documentElement.classList.add(`font-${settings.fontSize}`);
+      if (!settings.animations) document.body.classList.add('no-anim');
+
+      document.querySelectorAll('.theme-opt').forEach((b) => { b.classList.toggle('ring-2', b.dataset.theme === settings.theme); b.classList.toggle('ring-blue-600', b.dataset.theme === settings.theme); });
+      document.querySelectorAll('.accent-opt').forEach((b) => { b.classList.toggle('ring-2', b.dataset.accent === settings.accent); b.classList.toggle('ring-blue-600', b.dataset.accent === settings.accent); });
+      document.querySelectorAll('.font-opt').forEach((b) => { b.classList.toggle('ring-2', b.dataset.fontsize === settings.fontSize); b.classList.toggle('ring-blue-600', b.dataset.fontsize === settings.fontSize); });
+      document.querySelectorAll('.curr-opt').forEach((b) => { b.classList.toggle('ring-2', b.dataset.currency === settings.currency); b.classList.toggle('ring-blue-600', b.dataset.currency === settings.currency); });
+      document.querySelectorAll('.ff-opt').forEach((b) => { b.classList.toggle('ring-2', b.dataset.fontfamily === (settings.fontFamily || 'sans')); b.classList.toggle('ring-amber-500', b.dataset.fontfamily === (settings.fontFamily || 'sans')); });
+      const tvc = document.getElementById('toggleVipCardBtn');
+      if (tvc) tvc.textContent = settings.vipRounded ? t('anim_on') : t('anim_off');
+      document.querySelectorAll('.price-tag').forEach((tag) => { tag.textContent = settings.currency === 'usd' ? tag.dataset.usd : (settings.currency === 'eur' ? tag.dataset.eur : tag.dataset.azn); });
+      if (typeof web3KeyInput !== 'undefined' && web3KeyInput) web3KeyInput.value = settings.web3Key || DEFAULT_WEB3_KEY;
+      applyLanguage();
+    }
+
+    document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('hidden'));
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.add('hidden'));
+    document.getElementById('doneSettingsBtn').addEventListener('click', () => settingsModal.classList.add('hidden'));
+    settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.add('hidden'); });
+
+    document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => {
+      settings.lang = b.dataset.lang;
+      saveAccountSettings();
+      applySettings();
+    }));
+    document.querySelectorAll('.theme-opt').forEach((b) => b.addEventListener('click', () => {
+      settings.theme = b.dataset.theme;
+      saveAccountSettings();
+      applySettings();
+    }));
+    document.querySelectorAll('.accent-opt').forEach((b) => b.addEventListener('click', () => {
+      settings.accent = b.dataset.accent;
+      saveAccountSettings();
+      applySettings();
+    }));
+    document.querySelectorAll('.font-opt').forEach((b) => b.addEventListener('click', () => {
+      settings.fontSize = b.dataset.fontsize;
+      saveAccountSettings();
+      applySettings();
+    }));
+    document.querySelectorAll('.curr-opt').forEach((b) => b.addEventListener('click', () => {
+      settings.currency = b.dataset.currency;
+      saveAccountSettings();
+      applySettings();
+    }));
+    document.querySelectorAll('.ff-opt').forEach((b) => b.addEventListener('click', () => {
+      if (!isVip) return;
+      settings.fontFamily = b.dataset.fontfamily;
+      saveAccountSettings();
+      applySettings();
+    }));
+    const toggleVipCardBtn = document.getElementById('toggleVipCardBtn');
+    if (toggleVipCardBtn) {
+      toggleVipCardBtn.addEventListener('click', () => {
+        if (!isVip) return;
+        settings.vipRounded = !settings.vipRounded;
+        saveAccountSettings();
+        applySettings();
+      });
+    }
+    toggleAnimBtn.addEventListener('click', () => {
+      settings.animations = !settings.animations;
+      saveAccountSettings();
+      applySettings();
+    });
+    document.getElementById('resetSettingsBtn').addEventListener('click', () => {
+      settings = { ...DEFAULT_SETTINGS };
+      saveAccountSettings();
+      applySettings();
+      showToast(t('toast_reset'));
+    });
+
+    const adminToggleVipBtn = document.getElementById('adminToggleVipBtn');
+    const adminVipEmailInput = document.getElementById('adminVipEmailInput');
+    if (adminToggleVipBtn && adminVipEmailInput) {
+      adminToggleVipBtn.addEventListener('click', () => {
+        if (!isAdmin) return;
+        toggleVipEmail(adminVipEmailInput.value);
+        adminVipEmailInput.value = '';
+      });
+    }
+
+    // Auth Modal Controls
+    const authModal = document.getElementById('authModal');
+    const authNameWrap = document.getElementById('authNameWrap');
+    const authNameInput = document.getElementById('authNameInput');
+    const authEmailInput = document.getElementById('authEmailInput');
+    const authPassInput = document.getElementById('authPassInput');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const authErrorBox = document.getElementById('authErrorBox');
+    const tabLoginBtn = document.getElementById('tabLoginBtn');
+    const tabRegBtn = document.getElementById('tabRegBtn');
+    let authMode = 'login';
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      if (authErrorBox) authErrorBox.classList.add('hidden');
+      authNameWrap.classList.toggle('hidden', mode === 'login');
+      authSubmitBtn.textContent = mode === 'login' ? t('auth_tab_login') : t('auth_tab_reg');
+      tabLoginBtn.className = mode === 'login' ? 'rounded-lg py-2 text-xs font-bold accent-btn transition' : 'rounded-lg py-2 text-xs font-bold text-slate-600 transition';
+      tabRegBtn.className = mode === 'register' ? 'rounded-lg py-2 text-xs font-bold accent-btn transition' : 'rounded-lg py-2 text-xs font-bold text-slate-600 transition';
+    }
+
+    function showAuthErr(msg) {
+      if (authErrorBox) { authErrorBox.textContent = msg; authErrorBox.classList.remove('hidden'); }
+      showToast(msg);
+    }
+
+    function isValidEmail(em) {
+      if (em === ADMIN_EMAIL) return true;
+      if (!/^[a-z0-9][a-z0-9._]{2,28}[a-z0-9]@gmail\.com$/i.test(em)) return false;
+      if (em.includes('..')) return false;
+      const local = em.split('@')[0];
+      if (!/[a-z]{2,}/i.test(local)) return false;
+      if (/^(test|fake|qwerty|asdf|admin|demo|null|none|1234)/i.test(local)) return false;
+      return true;
+    }
+
+    async function handleAuthSubmit() {
+      if (authErrorBox) authErrorBox.classList.add('hidden');
+      const email = (authEmailInput.value || '').trim().toLowerCase();
+      const pass = (authPassInput.value || '').trim();
+      if (!isValidEmail(email)) { showAuthErr(t('auth_err_email')); return; }
+      if (!pass) { showAuthErr(t('auth_err_pass')); return; }
+      if (serverOnline) {
+        try {
+          const endpoint = authMode === 'login' ? '/api/auth/login' : '/api/auth/register';
+          const payload = authMode === 'login'
+            ? { email, password: pass }
+            : { name: (authNameInput.value || '').trim(), email, password: pass, settings };
+          const data = await apiReq(endpoint, 'POST', payload);
+          authToken = data.token;
+          safeSave(STORAGE_TOKEN, authToken);
+          currentUser = data.user;
+          isAdmin = !!data.user.isAdmin;
+          isVip = !!data.user.isVip;
+          if (data.user.settings) settings = { ...DEFAULT_SETTINGS, ...data.user.settings };
+          const ord = await apiReq('/api/orders');
+          orders = ord.orders || [];
+          applySettings(); syncAdminUI();
+          authModal.classList.add('hidden'); authPassInput.value = ''; authNameInput.value = '';
+          showToast(isAdmin ? t('adm_ok') : (authMode === 'login' ? t('auth_ok_login') : t('auth_ok_reg')));
+        } catch (err) {
+          showAuthErr(err.message);
+        }
+        return;
+      }
+      if (authMode === 'login') {
+        if (email === ADMIN_EMAIL && ADMIN_PASSWORDS.includes(pass)) {
+          currentUser = { name: 'Admin', email: ADMIN_EMAIL };
+          safeSave(STORAGE_CURRENT_USER, currentUser);
+          loadAccountState(); applySettings(); syncAdminUI();
+          authModal.classList.add('hidden'); authPassInput.value = '';
+          showToast(t('adm_ok'));
+          return;
+        }
+        const u = usersDb[email];
+        if (!u || (u.password || '').trim() !== pass) { showAuthErr(t('auth_err_login')); return; }
+        currentUser = { name: u.name, email };
+        safeSave(STORAGE_CURRENT_USER, currentUser);
+        loadAccountState(); applySettings(); syncAdminUI();
+        authModal.classList.add('hidden'); authPassInput.value = '';
+        showToast(t('auth_ok_login'));
+      } else {
+        const name = (authNameInput.value || '').trim();
+        if (!/[A-Za-zƏəÖöÜüÇçŞşĞğİıА-Яа-яЁё]{2,}/.test(name)) { showAuthErr(t('auth_err_name')); return; }
+        if (pass.length < 6 || /^[.\s]+$/.test(pass)) { showAuthErr(t('auth_err_pass')); return; }
+        if (email === ADMIN_EMAIL || usersDb[email]) { showAuthErr(t('auth_err_exists')); return; }
+        usersDb[email] = { name, email, password: pass, settings: { ...DEFAULT_SETTINGS } };
+        safeSave(STORAGE_USERS, usersDb);
+        currentUser = { name, email };
+        safeSave(STORAGE_CURRENT_USER, currentUser);
+        loadAccountState(); applySettings(); syncAdminUI();
+        authModal.classList.add('hidden'); authPassInput.value = ''; authNameInput.value = '';
+        showToast(t('auth_ok_reg'));
+      }
+    }
+
+    function doLogout() {
+      currentUser = null;
+      localStorage.removeItem(STORAGE_CURRENT_USER);
+      loadAccountState(); applySettings(); syncAdminUI();
+    }
+
+    if (tabLoginBtn) tabLoginBtn.addEventListener('click', () => setAuthMode('login'));
+    if (tabRegBtn) tabRegBtn.addEventListener('click', () => setAuthMode('register'));
+    document.getElementById('openAuthBtn').addEventListener('click', () => { syncAdminUI(); authModal.classList.remove('hidden'); });
+    document.getElementById('openAuthFromSetBtn').addEventListener('click', () => { settingsModal.classList.add('hidden'); syncAdminUI(); authModal.classList.remove('hidden'); });
+    document.getElementById('closeAuthBtn').addEventListener('click', () => authModal.classList.add('hidden'));
+    authModal.addEventListener('click', (e) => { if (e.target === authModal) authModal.classList.add('hidden'); });
+    authSubmitBtn.addEventListener('click', handleAuthSubmit);
+    [authEmailInput, authPassInput, authNameInput].forEach((inp) => {
+      if (inp) inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleAuthSubmit(); } });
+    });
+    document.getElementById('setLogoutBtn').addEventListener('click', doLogout);
+    document.getElementById('authModalLogoutBtn').addEventListener('click', () => { doLogout(); authModal.classList.add('hidden'); });
+
+    // Orders & History
+    const ordersList = document.getElementById('ordersList');
+    const ordersBadge = document.getElementById('ordersBadge');
+    const orderStatusFilter = document.getElementById('orderStatusFilter');
+    const serviceSelect = document.getElementById('serviceSelect');
+    const clientName = document.getElementById('clientName');
+    const urgencySelect = document.getElementById('urgencySelect');
+    const detailsInput = document.getElementById('detailsInput');
+    const messagePreview = document.getElementById('messagePreview');
+    const sendOrderEmailBtn = document.getElementById('sendOrderEmailBtn');
+    const waLink = document.getElementById('waLink');
+    const copyToast = document.getElementById('copyToast');
+
+    function renderOrders() {
+      ordersBadge.textContent = String(orders.length);
+      const filterVal = orderStatusFilter.value;
+      const filtered = filterVal === 'all' ? orders : orders.filter((o) => o.status === filterVal);
+      if (filtered.length === 0) {
+        ordersList.innerHTML = `
+          <div class="surface bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <p class="font-semibold mb-1">${t('empty_ord_title')}</p>
+            <p class="text-sm text-muted text-slate-500 mb-4">${t('empty_ord_sub')}</p>
+            <button type="button" id="emptyGoOrderBtn" class="rounded-xl accent-btn text-sm font-semibold px-4 py-2">${t('btn_new_order_empty')}</button>
+          </div>`;
+        const goBtn = document.getElementById('emptyGoOrderBtn');
+        if (goBtn) goBtn.addEventListener('click', () => showView('order'));
+        return;
+      }
+      ordersList.innerHTML = filtered.map((o) => `
+        <div class="surface bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-base">${o.service}</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${o.status === 'Tamamlandı' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${o.status}</span>
+            </div>
+            <div class="text-xs text-muted text-slate-500">${o.date} &bull; ${o.urgency} &bull; ${o.name}</div>
+            <p class="text-sm pt-1">${o.details}</p>
+          </div>
+          ${isAdmin ? `<div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-order-id="${o.id}" class="toggle-status-btn rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold hover:bg-slate-100">
+              ${o.status === 'Tamamlandı' ? t('btn_mark_pend') : t('btn_mark_done')}
+            </button>
+            <button type="button" data-order-id="${o.id}" class="delete-order-btn rounded-lg border border-rose-200 text-rose-600 px-3 py-1.5 text-xs font-semibold hover:bg-rose-50">${t('btn_delete')}</button>
+          </div>` : ''}
+        </div>`).join('');
+      ordersList.querySelectorAll('.toggle-status-btn').forEach((b) => b.addEventListener('click', () => {
+        const id = Number(b.dataset.orderId);
+        orders = orders.map((o) => o.id === id ? { ...o, status: o.status === 'Tamamlandı' ? 'Gözləmədə' : 'Tamamlandı' } : o);
+        safeSave(getOrdersKey(), orders); renderOrders();
+      }));
+      ordersList.querySelectorAll('.delete-order-btn').forEach((b) => b.addEventListener('click', () => {
+        const id = Number(b.dataset.orderId);
+        orders = orders.filter((o) => o.id !== id);
+        safeSave(getOrdersKey(), orders); renderOrders(); showToast(t('toast_ord_deleted'));
+      }));
+    }
+    orderStatusFilter.addEventListener('change', renderOrders);
+
+    function recordOrder() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('az-AZ') + ' ' + now.toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' });
+      orders = [{
+        id: Date.now(),
+        service: serviceSelect.value,
+        name: clientName.value.trim() || t('default_client'),
+        urgency: urgencySelect.value,
+        details: detailsInput.value.trim() || t('default_note_saved'),
+        date: dateStr,
+        status: 'Gözləmədə',
+      }, ...orders];
+      safeSave(getOrdersKey(), orders); renderOrders();
+      showToast(t('toast_ord_saved'));
+    }
+    const web3KeyInput = document.getElementById('web3KeyInput');
+    if (web3KeyInput) {
+      web3KeyInput.value = settings.web3Key || DEFAULT_WEB3_KEY;
+      web3KeyInput.addEventListener('input', () => {
+        settings.web3Key = web3KeyInput.value.trim();
+        saveAccountSettings();
+      });
+    }
+
+    async function sendViaFormSubmit(payload) {
+      const key = (settings.web3Key || DEFAULT_WEB3_KEY).trim();
+      if (key) {
+        try {
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ access_key: key, from_name: 'Rəqəmsal Az', subject: payload._subject || 'Rəqəmsal Az', ...payload }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.success) return true;
+          if (data && data.message) window.__lastEmailErr = data.message;
+        } catch {}
+      }
+      const href = (window.location.href || '').split('#')[0];
+      const isLivePublic = /^https?:\/\//i.test(href) && !['localhost', '127.0.0.1', 'googleusercontent.com', 'usercontent.goog'].some((b) => href.toLowerCase().includes(b));
+      if (isLivePublic) {
+        try {
+          const res = await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ _captcha: 'false', _template: 'table', ...payload }),
+          });
+          if (res.ok) {
+            const json = await res.json().catch(() => ({}));
+            if (json.success === 'true' || json.success === true) return true;
+          }
+        } catch {}
+      }
+      return false;
+    }
+
+    sendOrderEmailBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      recordOrder();
+      const origText = sendOrderEmailBtn.textContent;
+      sendOrderEmailBtn.textContent = t('btn_sending');
+      sendOrderEmailBtn.classList.add('opacity-70', 'pointer-events-none');
+      const baseName = clientName.value.trim() || (currentUser ? currentUser.name : t('default_client'));
+      const name = isVip ? `👑 [VIP] ${baseName}` : baseName;
+      const service = serviceSelect.options[serviceSelect.selectedIndex]?.text || serviceSelect.value;
+      const urgency = urgencySelect.options[urgencySelect.selectedIndex]?.text || urgencySelect.value;
+      const details = detailsInput.value.trim() || '-';
+      const sent = await sendViaFormSubmit({
+        _subject: `Rəqəmsal Az — Yeni Sifariş: ${service}`,
+        Xidmət: service,
+        Ad: name,
+        Müddət: urgency,
+        Qeyd: details,
+        Mesaj: messagePreview.textContent,
+      });
+      sendOrderEmailBtn.textContent = origText;
+      sendOrderEmailBtn.classList.remove('opacity-70', 'pointer-events-none');
+      if (sent) {
+        document.getElementById('orderEmailFallback').classList.remove('hidden');
+        showToast(t('toast_email_sent'));
+      } else {
+        document.getElementById('orderEmailFallback').classList.remove('hidden');
+        showToast(t('toast_email_fallback'));
+      }
+    });
+    waLink.addEventListener('click', () => recordOrder());
+    document.getElementById('clearOrdersBtn').addEventListener('click', () => { orders = []; safeSave(getOrdersKey(), orders); renderOrders(); showToast(t('toast_ords_cleared')); });
+
+    function updatePreview() {
+      const baseName = clientName.value.trim() || (currentUser ? currentUser.name : t('default_client'));
+      const name = isVip ? `👑 [VIP] ${baseName}` : baseName;
+      const service = serviceSelect.options[serviceSelect.selectedIndex]?.text || serviceSelect.value;
+      const urgency = urgencySelect.options[urgencySelect.selectedIndex]?.text || urgencySelect.value;
+      const details = detailsInput.value.trim() || t('default_details');
+      const msg = `👋 ${t('wa_greeting')} ${name}.\n📌 ${t('wa_srv')}: ${service}\n⏱️ ${t('wa_dur')}: ${urgency}\n📝 ${t('wa_note')}: ${details}`;
+      messagePreview.textContent = msg;
+      waLink.href = `https://wa.me/994555501899?text=${encodeURIComponent(msg)}`;
+      const orderSubj = encodeURIComponent(`Yeni Sifariş: ${service}`);
+      const orderBody = encodeURIComponent(msg);
+      sendOrderEmailBtn.href = `mailto:${OWNER_EMAIL}?subject=${orderSubj}&body=${orderBody}`;
+      document.getElementById('orderYahooLink').href = `https://compose.mail.yahoo.com/?to=${encodeURIComponent(OWNER_EMAIL)}&subject=${orderSubj}&body=${orderBody}`;
+    }
+    document.querySelectorAll('.select-service-btn').forEach((btn) => btn.addEventListener('click', () => { serviceSelect.value = btn.dataset.service; updatePreview(); showView('order'); }));
+    [serviceSelect, clientName, urgencySelect, detailsInput].forEach((el) => { el.addEventListener('input', updatePreview); el.addEventListener('change', updatePreview); });
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const text = messagePreview.textContent;
+      try { await navigator.clipboard.writeText(text); } catch {
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      }
+      copyToast.classList.remove('hidden'); setTimeout(() => copyToast.classList.add('hidden'), 2500);
+    });
+
+    // Share
+    const STORAGE_SHARE_URL = 'reqemsal_az_custom_url';
+    const shareModal = document.getElementById('shareModal');
+    const shareUrlInput = document.getElementById('shareUrlInput');
+    const shareMsgInput = document.getElementById('shareMsgInput');
+    const shareHostNotice = document.getElementById('shareHostNotice');
+    const shareWaLink = document.getElementById('shareWaLink');
+    const shareTgLink = document.getElementById('shareTgLink');
+    const nativeShareBtn = document.getElementById('nativeShareBtn');
+
+    function isPublicWebUrl(url) {
+      if (!url || !/^https?:\/\//i.test(url)) return false;
+      const blocked = ['localhost', '127.0.0.1', 'googleusercontent.com', 'usercontent.goog', 'reqemsal-az.netlify.app'];
+      return !blocked.some((b) => url.toLowerCase().includes(b));
+    }
+
+    const DEFAULT_SITE_URL = 'https://reqamsalaz.edgeone.dev/';
+    function getDefaultPublicUrl() {
+      if (isAdmin) {
+        const saved = safeLoad(STORAGE_SHARE_URL, '');
+        if (isPublicWebUrl(saved)) return saved;
+      }
+      const href = (window.location.href || '').split('#')[0];
+      return isPublicWebUrl(href) ? href : DEFAULT_SITE_URL;
+    }
+
+    function buildShareMessage(url) {
+      const cleanUrl = (url || '').trim();
+      if (cleanUrl && /^https?:\/\//i.test(cleanUrl)) {
+        return t('share_msg_with_url').replace('{URL}', cleanUrl);
+      }
+      return t('share_msg_no_url');
+    }
+
+    function syncShareLinks() {
+      const pageUrl = (shareUrlInput ? shareUrlInput.value.trim() : '') || getDefaultPublicUrl();
+      const msg = (shareMsgInput && shareMsgInput.value.trim()) ? shareMsgInput.value.trim() : buildShareMessage(pageUrl);
+      if (shareHostNotice) shareHostNotice.classList.toggle('hidden', isPublicWebUrl(pageUrl));
+      shareWaLink.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      shareTgLink.href = pageUrl && /^https?:\/\//i.test(pageUrl)
+        ? `https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(msg)}`
+        : `https://t.me/share/url?url=${encodeURIComponent('https://wa.me/994555501899')}&text=${encodeURIComponent(msg)}`;
+      return { pageUrl, shareText: msg };
+    }
+
+    function getShareData() {
+      const pageUrl = getDefaultPublicUrl();
+      return { pageUrl, shareText: buildShareMessage(pageUrl) };
+    }
+
+    function shareSite() {
+      const url = getDefaultPublicUrl();
+      shareUrlInput.value = url;
+      shareMsgInput.value = buildShareMessage(url);
+      syncShareLinks();
+      if (navigator.share) {
+        nativeShareBtn.classList.remove('hidden');
+      } else {
+        nativeShareBtn.classList.add('hidden');
+      }
+      shareModal.classList.remove('hidden');
+    }
+
+    shareUrlInput.addEventListener('input', () => {
+      const val = shareUrlInput.value.trim();
+      if (isPublicWebUrl(val)) localStorage.setItem(STORAGE_SHARE_URL, JSON.stringify(val));
+      else if (!val) localStorage.removeItem(STORAGE_SHARE_URL);
+      shareMsgInput.value = buildShareMessage(val);
+      syncShareLinks();
+    });
+    shareMsgInput.addEventListener('input', syncShareLinks);
+
+    document.getElementById('closeShareBtn').addEventListener('click', () => shareModal.classList.add('hidden'));
+    shareModal.addEventListener('click', (e) => { if (e.target === shareModal) shareModal.classList.add('hidden'); });
+    document.getElementById('copyShareUrlBtn').addEventListener('click', async () => {
+      const { pageUrl, shareText } = syncShareLinks();
+      const textToCopy = pageUrl || shareText;
+      try { await navigator.clipboard.writeText(textToCopy); } catch {
+        const targetEl = pageUrl ? shareUrlInput : shareMsgInput;
+        targetEl.select(); document.execCommand('copy');
+      }
+      showToast(t('toast_link_copied'));
+    });
+    nativeShareBtn.addEventListener('click', async () => {
+      const { pageUrl, shareText } = syncShareLinks();
+      if (navigator.share) {
+        const payload = { title: t('share_title'), text: shareText };
+        if (pageUrl && /^https?:\/\//i.test(pageUrl)) payload.url = pageUrl;
+        try { await navigator.share(payload); } catch {}
+      }
+    });
+    ['headerShareBtn', 'mobileShareBtn', 'contactShareBtn'].forEach((id) => { const el = document.getElementById(id); if (el) el.addEventListener('click', shareSite); });
+        ['copyEmailRevBtn', 'copyEmailOrderBtn', 'copyEmailContactBtn'].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(OWNER_EMAIL); } catch {}
+        showToast(t('toast_email_copied'));
+      });
+    });
+    document.getElementById('contactEmailBtn').addEventListener('click', () => document.getElementById('contactEmailFallback').classList.remove('hidden'));
+
+    // FAQ & Service Search/Filter
+    document.querySelectorAll('.faq-toggle').forEach((btn) => btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item'); const body = item.querySelector('.faq-body'); const icon = item.querySelector('.faq-icon');
+      const isHidden = body.classList.contains('hidden'); body.classList.toggle('hidden', !isHidden); icon.textContent = isHidden ? '−' : '+';
+    }));
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+    const serviceSearch = document.getElementById('serviceSearch');
+    let activeCat = 'all';
+    function filterServices() {
+      const q = serviceSearch.value.trim().toLowerCase();
+      serviceCards.forEach((card) => {
+        const catOk = activeCat === 'all' || card.dataset.category === activeCat;
+        const textOk = !q || card.dataset.title.includes(q) || card.textContent.toLowerCase().includes(q);
+        card.classList.toggle('hidden', !(catOk && textOk));
+      });
+    }
+    filterBtns.forEach((btn) => btn.addEventListener('click', () => {
+      activeCat = btn.dataset.filter;
+      filterBtns.forEach((b) => {
+        const isSelected = b === btn;
+        b.classList.toggle('bg-slate-900', isSelected); b.classList.toggle('text-white', isSelected);
+        b.classList.toggle('bg-white', !isSelected); b.classList.toggle('text-slate-700', !isSelected);
+        b.classList.toggle('border', !isSelected); b.classList.toggle('border-slate-200', !isSelected);
+      });
+      filterServices();
+    }));
+    serviceSearch.addEventListener('input', filterServices);
+
+    // Init
+    loadAccountState();
+    applySettings();
+    syncAdminUI();
+    renderReviews();
+    renderOrders();
+    updatePreview();
+    initServerSync();
+  </script>
+</body>
+</html>

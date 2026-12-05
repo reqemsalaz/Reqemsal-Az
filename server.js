@@ -1,0 +1,242 @@
+const express = require('express');
+const cors = require('cors');
+const crypto = require('crypto');
+const dns = require('dns').promises;
+const fs = require('fs');
+const path = require('path');
+const nodemailer = require('nodemailer');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'reqemsalazoffical@yahoo.com').toLowerCase();
+const ADMIN_PASSWORDS = [process.env.ADMIN_PASS || 'reqemsalazoficce2026.', 'reqemsalazoficce2026'];
+
+const DATA_DIR = path.join(__dirname, 'data');
+const DB_FILE = path.join(DATA_DIR, 'db.json');
+if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+
+function readDb() {
+  try {
+    if (!fs.existsSync(DB_FILE)) return { users: {}, sessions: {}, orders: [], reviews: [] };
+    return JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+  } catch {
+    return { users: {}, sessions: {}, orders: [], reviews: [] };
+  }
+}
+function writeDb(db) {
+  fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2), 'utf8');
+}
+
+function hashPassword(pass, salt = crypto.randomBytes(16).toString('hex')) {
+  const hash = crypto.scryptSync(pass, salt, 64).toString('hex');
+  return `${salt}:${hash}`;
+}
+function verifyPassword(pass, stored) {
+  const [salt, key] = (stored || '').split(':');
+  if (!salt || !key) return false;
+  const derived = crypto.scryptSync(pass, salt, 64).toString('hex');
+  return crypto.timingSafeEqual(Buffer.from(key, 'hex'), Buffer.from(derived, 'hex'));
+}
+
+function isValidGmailFormat(em) {
+  if (!/^[a-z0-9][a-z0-9._]{2,28}[a-z0-9]@gmail\.com$/i.test(em)) return false;
+  if (em.includes('..')) return false;
+  const local = em.split('@')[0];
+  if (!/[a-z]{2,}/i.test(local)) return false;
+  if (/^(test|fake|qwerty|asdf|admin|demo|null|none|1234)/i.test(local)) return false;
+  return true;
+}
+
+function getTransporter() {
+  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) return null;
+  return nodemailer.createTransport({
+    host: process.env.SMTP_HOST || 'smtp.mail.yahoo.com',
+    port: Number(process.env.SMTP_PORT || 465),
+    secure: Number(process.env.SMTP_PORT || 465) === 465,
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+  });
+}
+
+app.use(cors());
+app.use(express.json({ limit: '1mb' }));
+app.use(express.static(path.join(__dirname, 'public')));
+
+function authMiddleware(req, res, next) {
+  const hdr = req.headers.authorization || '';
+  const token = hdr.startsWith('Bearer ') ? hdr.slice(7).trim() : '';
+  if (!token) { req.user = null; return next(); }
+  const db = readDb();
+  const sess = db.sessions[token];
+  if (!sess) { req.user = null; return next(); }
+  if (sess.email === ADMIN_EMAIL) {
+    req.user = { name: 'Admin', email: ADMIN_EMAIL, isAdmin: true, isVip: true };
+    return next();
+  }
+  const u = db.users[sess.email];
+  if (!u) { req.user = null; return next(); }
+  req.user = { name: u.name, email: u.email, isAdmin: false, isVip: !!u.isVip, settings: u.settings || {} };
+  next();
+}
+app.use(authMiddleware);
+
+app.get('/api/health', (_req, res) => res.json({ ok: true, server: 'reqemsal-az' }));
+
+app.post('/api/auth/register', async (req, res) => {
+  const name = String(req.body.name || '').trim();
+  const email = String(req.body.email || '').trim().toLowerCase();
+  const password = String(req.body.password || '').trim();
+
+  if (!/[A-Za-zƏəÖöÜüÇçŞşĞğİıА-Яа-яЁё]{2,}/.test(name)) {
+    return res.status(400).json({ error: 'Ad və soyad ən azı 2 hərfdən ibarət olmalıdır!' });
+  }
+  if (!isValidGmailFormat(email)) {
+    return res.status(400).json({ error: 'Yalnız həqiqi @gmail.com ünvanı daxil edin!' });
+  }
+  if (password.length < 6 || /^[.\s]+$/.test(password)) {
+    return res.status(400).json({ error: 'Şifrə ən azı 6 simvoldan ibarət olmalıdır!' });
+  }
+  try {
+    const mx = await dns.resolveMx('gmail.com');
+    if (!mx || !mx.length) return res.status(400).json({ error: 'Gmail DNS yoxlaması uğursuz oldu.' });
+  } catch {}
+
+  const db = readDb();
+  if (email === ADMIN_EMAIL || db.users[email]) {
+    return res.status(409).json({ error: 'Bu e-poçt artıq qeydiyyatdan keçib!' });
+  }
+  db.users[email] = {
+    name,
+    email,
+    passwordHash: hashPassword(password),
+    isVip: false,
+    settings: req.body.settings || {},
+    createdAt: new Date().toISOString(),
+  };
+  const token = crypto.randomBytes(24).toString('hex');
+  db.sessions[token] = { email, createdAt: Date.now() };
+  writeDb(db);
+
+  res.json({ token, user: { name, email, isAdmin: false, isVip: false, settings: db.users[email].settings } });
+});
+
+app.post('/api/auth/login', (req, res) => {
+  const email = String(req.body.email || '').trim().toLowerCase();
+  const password = String(req.body.password || '').trim();
+  const db = readDb();
+
+  if (email === ADMIN_EMAIL && ADMIN_PASSWORDS.includes(password)) {
+    const token = crypto.randomBytes(24).toString('hex');
+    db.sessions[token] = { email: ADMIN_EMAIL, createdAt: Date.now() };
+    writeDb(db);
+    const adminSettings = (db.users[ADMIN_EMAIL] && db.users[ADMIN_EMAIL].settings) || {};
+    return res.json({ token, user: { name: 'Admin', email: ADMIN_EMAIL, isAdmin: true, isVip: true, settings: adminSettings } });
+  }
+
+  const u = db.users[email];
+  if (!u || !verifyPassword(password, u.passwordHash)) {
+    return res.status(401).json({ error: 'E-poçt və ya şifrə yanlışdır!' });
+  }
+  const token = crypto.randomBytes(24).toString('hex');
+  db.sessions[token] = { email, createdAt: Date.now() };
+  writeDb(db);
+  res.json({ token, user: { name: u.name, email: u.email, isAdmin: false, isVip: !!u.isVip, settings: u.settings || {} } });
+});
+
+app.get('/api/auth/me', (req, res) => {
+  if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
+  res.json({ user: req.user });
+});
+
+app.put('/api/settings', (req, res) => {
+  if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
+  const db = readDb();
+  if (!db.users[req.user.email]) {
+    db.users[req.user.email] = { name: req.user.name, email: req.user.email, isVip: req.user.isVip, settings: {} };
+  }
+  db.users[req.user.email].settings = req.body.settings || {};
+  writeDb(db);
+  res.json({ ok: true });
+});
+
+app.get('/api/orders', (req, res) => {
+  const db = readDb();
+  if (!req.user) return res.json({ orders: [] });
+  if (req.user.isAdmin) return res.json({ orders: db.orders });
+  return res.json({ orders: db.orders.filter((o) => o.ownerEmail === req.user.email) });
+});
+
+app.post('/api/orders', async (req, res) => {
+  const db = readDb();
+  const order = {
+    id: Date.now(),
+    ownerEmail: req.user ? req.user.email : 'guest',
+    service: String(req.body.service || ''),
+    name: String(req.body.name || ''),
+    urgency: String(req.body.urgency || ''),
+    details: String(req.body.details || ''),
+    date: new Date().toLocaleDateString('az-AZ'),
+    status: 'Gözləmədə',
+  };
+  db.orders.unshift(order);
+  writeDb(db);
+
+  const mailer = getTransporter();
+  if (mailer) {
+    try {
+      await mailer.sendMail({
+        from: process.env.SMTP_USER,
+        to: ADMIN_EMAIL,
+        subject: `Rəqəmsal Az — Yeni Sifariş: ${order.service}`,
+        text: `Xidmət: ${order.service}\nAd: ${order.name}\nMüddət: ${order.urgency}\nQeyd: ${order.details}`,
+      });
+    } catch {}
+  }
+  res.json({ ok: true, order });
+});
+
+app.patch('/api/orders/:id', (req, res) => {
+  if (!req.user || !req.user.isAdmin) return res.status(403).json({ error: 'Admin only' });
+  const id = Number(req.params.id);
+  const db = readDb();
+  db.orders = db.orders.map((o) => o.id === id ? { ...o, status: o.status === 'Tamamlandı' ? 'Gözləmədə' : 'Tamamlandı' } : o);
+  writeDb(db);
+  res.json({ ok: true });
+});
+
+app.delete('/api/orders/:id', (req, res) => {
+  if (!req.user || !req.user.isAdmin) return res.status(403).json({ error: 'Admin only' });
+  const id = Number(req.params.id);
+  const db = readDb();
+  db.orders = db.orders.filter((o) => o.id !== id);
+  writeDb(db);
+  res.json({ ok: true });
+});
+
+app.delete('/api/orders', (req, res) => {
+  if (!req.user || !req.user.isAdmin) return res.status(403).json({ error: 'Admin only' });
+  const db = readDb();
+  db.orders = [];
+  writeDb(db);
+  res.json({ ok: true });
+});
+
+app.get('/api/admin/users', (req, res) => {
+  if (!req.user || !req.user.isAdmin) return res.status(403).json({ error: 'Admin only' });
+  const db = readDb();
+  const list = Object.values(db.users)
+    .filter((u) => u.email !== ADMIN_EMAIL)
+    .map((u) => ({ name: u.name, email: u.email, isVip: !!u.isVip }));
+  res.json({ users: list });
+});
+
+app.post('/api/admin/vip', (req, res) => {
+  if (!req.user || !req.user.isAdmin) return res.status(403).json({ error: 'Admin only' });
+  const email = String(req.body.email || '').trim().toLowerCase();
+  const db = readDb();
+  if (!db.users[email]) return res.status(404).json({ error: 'İstifadəçi tapılmadı!' });
+  db.users[email].isVip = !db.users[email].isVip;
+  writeDb(db);
+  res.json({ ok: true, email, isVip: db.users[email].isVip });
+});
+
+app.listen(PORT, () => console.log(`Rəqəmsal Az server running on port ${PORT}`));
