@@ -60,6 +60,14 @@ function getTransporter() {
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(__dirname));
+app.get('/', (_req, res) => {
+  const pubIdx = path.join(__dirname, 'public', 'index.html');
+  const rootIdx = path.join(__dirname, 'index.html');
+  if (fs.existsSync(pubIdx)) return res.sendFile(pubIdx);
+  if (fs.existsSync(rootIdx)) return res.sendFile(rootIdx);
+  return res.status(404).send('index.html tapılmadı — index.html faylını GitHub-a yükləyin.');
+});
 
 function authMiddleware(req, res, next) {
   const hdr = req.headers.authorization || '';
