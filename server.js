@@ -65,8 +65,15 @@ app.use(express.static(__dirname));
 app.get('/', (_req, res) => {
   const pubIdx = path.join(__dirname, 'public', 'index.html');
   const rootIdx = path.join(__dirname, 'index.html');
-  if (fs.existsSync(pubIdx)) return res.sendFile(pubIdx);
-  if (fs.existsSync(rootIdx)) return res.sendFile(rootIdx);
+  const hasPub = fs.existsSync(pubIdx);
+  const hasRoot = fs.existsSync(rootIdx);
+  if (hasPub && hasRoot) {
+    const pubTime = fs.statSync(pubIdx).mtimeMs;
+    const rootTime = fs.statSync(rootIdx).mtimeMs;
+    return res.sendFile(rootTime > pubTime ? rootIdx : pubIdx);
+  }
+  if (hasPub) return res.sendFile(pubIdx);
+  if (hasRoot) return res.sendFile(rootIdx);
   return res.status(404).send('index.html tapılmadı — index.html faylını GitHub-a yükləyin.');
 });
 

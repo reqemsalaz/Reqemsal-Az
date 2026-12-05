@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rəqəmsal Az — Onlayn Biznes və Sənəd Xidmətləri</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer onload="if(typeof initGoogleSignIn==='function')initGoogleSignIn()"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     :root {
@@ -671,7 +672,7 @@
     <section id="view-order" class="page-view hidden max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
       <div class="surface bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
         <h2 data-i18n="ord_title" class="text-2xl font-bold mb-2">Yeni Sifariş Ver</h2>
-        <p data-i18n-html="ord_sub" class="text-sm text-muted text-slate-600 mb-6"><strong>Sifarişi Göndər</strong> düyməsinə basdıqda sifariş həm <strong>reqemsalazoffical@yahoo.com</strong> ünvanına yönləndirilir, həm də <strong>Sifarişlərim</strong> bölməsində saxlanılır.</p>
+        <p data-i18n-html="ord_sub" class="text-sm text-muted text-slate-600 mb-6"><strong>Sifarişi Göndər</strong> düyməsinə basdıqda sifarişiniz qəbul edilir və <strong>Sifarişlərim</strong> bölməsində saxlanılır.</p>
 
         <form id="orderForm" class="space-y-4">
           <div>
@@ -853,31 +854,27 @@
         <h3 data-i18n="auth_title" class="text-lg font-bold">Hesab (Giriş / Qeydiyyat)</h3>
         <button type="button" id="closeAuthBtn" class="text-slate-500 hover:text-slate-900 text-lg font-bold px-2">&times;</button>
       </div>
-      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 surface-muted">
-        <button type="button" id="tabLoginBtn" class="rounded-lg py-2 text-xs font-bold accent-btn transition" data-i18n="auth_tab_login">Daxil ol</button>
-        <button type="button" id="tabRegBtn" class="rounded-lg py-2 text-xs font-bold text-slate-600 transition" data-i18n="auth_tab_reg">Qeydiyyatdan keç</button>
-      </div>
-      <div id="authForm" class="space-y-3">
-        <div id="authNameWrap" class="hidden">
-          <label for="authNameInput" data-i18n="auth_name_lbl" class="block text-xs font-semibold mb-1">Ad və Soyad</label>
-          <input id="authNameInput" type="text" placeholder="Məs: Aysel Məmmədova" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
-        </div>
-        <div>
-          <label for="authEmailInput" data-i18n="auth_email_lbl" class="block text-xs font-semibold mb-1">E-poçt ünvanı</label>
-          <input id="authEmailInput" type="email" placeholder="... @gmail.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
-        </div>
-        <div>
-          <label for="authPassInput" data-i18n="auth_pass_lbl" class="block text-xs font-semibold mb-1">Şifrə</label>
-          <input id="authPassInput" type="password" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
-        </div>
+      <div id="authForm" class="space-y-4">
+        <p class="text-xs text-slate-500 text-center" data-i18n="auth_google_only_desc">Hesabınıza daxil olmaq üçün Google hesabınızı seçin:</p>
+        <div id="googleBtnContainer" class="flex justify-center min-h-[44px]"></div>
         <div id="authErrorBox" class="hidden rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-700 font-semibold"></div>
-        <button type="button" id="authSubmitBtn" class="w-full rounded-xl accent-btn font-semibold py-2.5 text-sm transition" data-i18n="auth_tab_login">Daxil ol</button>
-        <div class="relative flex items-center py-1">
-          <div class="flex-grow border-t border-slate-200"></div>
-          <span class="mx-3 text-[11px] font-semibold text-slate-400 uppercase" data-i18n="auth_or">və ya</span>
-          <div class="flex-grow border-t border-slate-200"></div>
+        <div class="pt-2 border-t border-slate-100 text-center">
+          <button type="button" id="toggleAdminLoginBtn" class="text-[11px] font-semibold text-slate-400 hover:text-slate-700 transition">🛡️ Admin girişi</button>
         </div>
-        <div id="googleBtnContainer" class="flex justify-center min-h-[42px]"></div>
+        <div id="adminLoginBox" class="hidden space-y-3 pt-1">
+          <div id="authNameWrap" class="hidden">
+            <input id="authNameInput" type="text" />
+          </div>
+          <div>
+            <label for="authEmailInput" data-i18n="auth_email_lbl" class="block text-xs font-semibold mb-1">E-poçt ünvanı</label>
+            <input id="authEmailInput" type="email" placeholder="reqemsalazoffical@yahoo.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
+          </div>
+          <div>
+            <label for="authPassInput" data-i18n="auth_pass_lbl" class="block text-xs font-semibold mb-1">Şifrə</label>
+            <input id="authPassInput" type="password" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
+          </div>
+          <button type="button" id="authSubmitBtn" class="w-full rounded-xl accent-btn font-semibold py-2.5 text-sm transition" data-i18n="auth_tab_login">Daxil ol</button>
+        </div>
       </div>
       <div id="authCurrentCard" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-900 space-y-2">
         <div class="flex items-center justify-between">
@@ -1112,7 +1109,7 @@
         lbl_urgent_chk: 'Təcili (+24s)', btn_choose: 'Seç',
         rev_title: 'Müştəri Rəyləri', btn_write_rev: '+ Rəy Yaz', ph_name: 'Adınız', ph_rev: 'Xidmət haqqında fikrinizi yazın...', btn_send_rev: 'Rəyi Göndər',
         empty_rev: 'Hələ rəy əlavə edilməyib. İlk rəyi siz yazın.',
-        fallback_rev_msg: 'E-poçt proqramı açılmadısa, buradan göndərin:', btn_open_yahoo: 'Yahoo Mail ilə aç', btn_copy_email: 'reqemsalazoffical@yahoo.com kopyala', toast_email_copied: 'E-poçt ünvanı kopyalandı!', toast_email_sent: 'Sifariş reqemsalazoffical@yahoo.com ünvanına göndərildi! (İlk dəfə gələn təsdiq linkinə klikləyin)', toast_email_fallback: 'Önizləmədə/lokal faylda arxa fon poçtu bloklanır — aşağıdakı Yahoo Mail düyməsi ilə dərhal göndərin və ya Ayarlara Web3Forms açarı daxil edin.',
+        fallback_rev_msg: 'E-poçt proqramı açılmadısa, buradan göndərin:', btn_open_yahoo: 'Yahoo Mail ilə aç', btn_copy_email: 'reqemsalazoffical@yahoo.com kopyala', toast_email_copied: 'E-poçt ünvanı kopyalandı!', toast_email_sent: 'Sifarişiniz qəbul edildi!', toast_email_fallback: 'Önizləmədə/lokal faylda arxa fon poçtu bloklanır — aşağıdakı Yahoo Mail düyməsi ilə dərhal göndərin və ya Ayarlara Web3Forms açarı daxil edin.',
         faq_title: 'Tez-tez Verilən Suallar',
         faq1_q: 'Sadə, Standart və Pro səviyyələrinin fərqi və üstünlükləri nədir?',
         faq1_a: '<p><strong>Sadə səviyyə:</strong> Əsas ehtiyaclar üçün sürətli və ən sərfəli başlanğıc seçimidir — tək cədvəlli satış uçotu, sadə 1 səhifəlik tanıtım saytı və ya 1 dildə standart CV üçün uyğundur.</p><p><strong>Standart səviyyə:</strong> Kiçik və orta bizneslər üçün ən balanslı paketdir — avtomatik hesablamalar, xərc-gəlir qrafikləri, saytda qiymət kalkulyatoru/filtr və əlavə düzəliş imkanı üstünlüyü verir.</p><p><strong>Pro səviyyə:</strong> Tam fərdiləşdirilmiş peşəkar həlldir — çoxsəhifəli və anbarlı uçot sistemləri, animasiyalı və çoxfunksiyalı biznes saytları, 2+ dildə CV və prioritet dəstək üstünlüyü ilə təhvil verilir.</p>',
@@ -1127,7 +1124,7 @@
         srv3_full_desc: 'İş müraciətləri üçün peşəkar CV hazırlanması, mətn redaktəsi və dillər arası tərcümə.',
         srv3_li1: '• AZ / RU / EN dillərində', srv3_li2: '• Word (.docx) və PDF formatda', srv3_li3: '• 24 saat ərzində təhvil',
         srv1_full_title: 'Excel / Google Sheets Uçot Cədvəli', srv2_full_title: '1 Səhifəlik Biznes / Kataloq Saytı', srv3_full_title: 'Peşəkar CV / Mətn Tərcüməsi',
-        ord_title: 'Yeni Sifariş Ver', ord_sub: '<strong>Sifarişi Göndər</strong> düyməsinə basdıqda sifariş həm <strong>reqemsalazoffical@yahoo.com</strong> ünvanına yönləndirilir, həm də <strong>Sifarişlərim</strong> bölməsində saxlanılır.',
+        ord_title: 'Yeni Sifariş Ver', ord_sub: '<strong>Sifarişi Göndər</strong> düyməsinə basdıqda sifarişiniz qəbul edilir və <strong>Sifarişlərim</strong> bölməsində saxlanılır.',
         lbl_srv_type: 'Xidmət növü', lbl_name: 'Adınız', ph_client_name: 'Məs: Murad', lbl_urgency: 'Təhvil müddəti',
         opt_urg_std: 'Standart (2–3 gün)', opt_urg_fast: 'Təcili (24 saat)', lbl_note: 'Qısa qeyd',
         ph_details: 'Məsələn: Mağaza üçün gündəlik satış və xərc cədvəli lazımdır.', lbl_msg_prev: 'Hazır Mesaj Önizləməsi',
@@ -1197,7 +1194,7 @@
         lbl_urgent_chk: 'Срочно (+24ч)', btn_choose: 'Выбрать',
         rev_title: 'Отзывы клиентов', btn_write_rev: '+ Написать отзыв', ph_name: 'Ваше имя', ph_rev: 'Напишите ваш отзыв об услуге...', btn_send_rev: 'Отправить отзыв',
         empty_rev: 'Отзывов пока нет. Оставьте первый отзыв.',
-        fallback_rev_msg: 'Если почтовое приложение не открылось, отправьте здесь:', btn_open_yahoo: 'Открыть в Yahoo Mail', btn_copy_email: 'Копировать reqemsalazoffical@yahoo.com', toast_email_copied: 'E-mail адрес скопирован!', toast_email_sent: 'Заказ отправлен на reqemsalazoffical@yahoo.com! (В первый раз подтвердите письмо активации)', toast_email_fallback: 'В предпросмотре фоновая отправка блокируется — отправьте через Yahoo Mail ниже или добавьте ключ Web3Forms в Настройках.',
+        fallback_rev_msg: 'Если почтовое приложение не открылось, отправьте здесь:', btn_open_yahoo: 'Открыть в Yahoo Mail', btn_copy_email: 'Копировать reqemsalazoffical@yahoo.com', toast_email_copied: 'E-mail адрес скопирован!', toast_email_sent: 'Ваш заказ принят!', toast_email_fallback: 'В предпросмотре фоновая отправка блокируется — отправьте через Yahoo Mail ниже или добавьте ключ Web3Forms в Настройках.',
         faq_title: 'Часто задаваемые вопросы',
         faq1_q: 'В чем разница и преимущества уровней Простой, Стандарт и Про?',
         faq1_a: '<p><strong>Простой:</strong> Быстрый и выгодный старт для базовых задач — одна таблица продаж, простой одностраничный сайт-визитка или стандартное CV на одном языке.</p><p><strong>Стандарт:</strong> Оптимальный выбор для малого и среднего бизнеса — автоматические формулы, графики доходов/расходов, калькулятор/фильтры на сайте и правки.</p><p><strong>Про:</strong> Полностью индивидуальное решение — многостраничные таблицы со складом, анимированные многофункциональные сайты, CV на 2+ языках и приоритетная поддержка.</p>',
@@ -1212,7 +1209,7 @@
         srv3_full_desc: 'Профессиональное составление резюме, редактура текстов и перевод между языками.',
         srv3_li1: '• На языках AZ / RU / EN', srv3_li2: '• В форматах Word (.docx) и PDF', srv3_li3: '• Выполнение за 24 часа',
         srv1_full_title: 'Таблица учета Excel / Google Sheets', srv2_full_title: 'Одностраничный бизнес-сайт / каталог', srv3_full_title: 'Профессиональное CV / Перевод текстов',
-        ord_title: 'Оформить заказ', ord_sub: 'При нажатии <strong>Отправить заказ</strong> заявка направляется на <strong>reqemsalazoffical@yahoo.com</strong> и сохраняется в разделе <strong>Мои заказы</strong>.',
+        ord_title: 'Оформить заказ', ord_sub: 'При нажатии <strong>Отправить заказ</strong> ваш заказ принимается и сохраняется в разделе <strong>Мои заказы</strong>.',
         lbl_srv_type: 'Тип услуги', lbl_name: 'Ваше имя', ph_client_name: 'Напр.: Мурад', lbl_urgency: 'Срок выполнения',
         opt_urg_std: 'Стандарт (2–3 дня)', opt_urg_fast: 'Срочно (24 часа)', lbl_note: 'Краткое примечание',
         ph_details: 'Например: Нужна таблица ежедневных продаж и расходов для магазина.', lbl_msg_prev: 'Предпросмотр сообщения',
@@ -1282,7 +1279,7 @@
         lbl_urgent_chk: 'Urgent (+24h)', btn_choose: 'Select',
         rev_title: 'Client Reviews', btn_write_rev: '+ Write Review', ph_name: 'Your name', ph_rev: 'Share your feedback about our service...', btn_send_rev: 'Send Review',
         empty_rev: 'No reviews yet. Be the first to leave one.',
-        fallback_rev_msg: 'If your email app did not open, send here:', btn_open_yahoo: 'Open Yahoo Mail', btn_copy_email: 'Copy reqemsalazoffical@yahoo.com', toast_email_copied: 'Email address copied!', toast_email_sent: 'Order sent to reqemsalazoffical@yahoo.com! (Click the one-time activation link on first use)', toast_email_fallback: 'Background email is blocked in preview/local mode — send via Yahoo Mail below or add a Web3Forms key in Settings.',
+        fallback_rev_msg: 'If your email app did not open, send here:', btn_open_yahoo: 'Open Yahoo Mail', btn_copy_email: 'Copy reqemsalazoffical@yahoo.com', toast_email_copied: 'Email address copied!', toast_email_sent: 'Your order has been received!', toast_email_fallback: 'Background email is blocked in preview/local mode — send via Yahoo Mail below or add a Web3Forms key in Settings.',
         faq_title: 'Frequently Asked Questions',
         faq1_q: 'What are the differences and benefits of Basic, Standard, and Pro tiers?',
         faq1_a: '<p><strong>Basic:</strong> Fast, budget-friendly starter option for core needs — a single sales sheet, simple 1-page showcase site, or standard 1-language CV.</p><p><strong>Standard:</strong> Most popular balanced package for SMEs — includes automated formulas, income/expense charts, site calculator/filters, and extra revisions.</p><p><strong>Pro:</strong> Fully customized solution — multi-sheet inventory systems, animated multi-feature business sites, 2+ language CVs, and priority support.</p>',
@@ -1297,7 +1294,7 @@
         srv3_full_desc: 'Professional CV design for job applications, text editing, and multi-language translation.',
         srv3_li1: '• In AZ / RU / EN languages', srv3_li2: '• Word (.docx) and PDF formats', srv3_li3: '• 24-hour turnaround',
         srv1_full_title: 'Excel / Google Sheets Tracking System', srv2_full_title: '1-Page Business / Catalog Website', srv3_full_title: 'Professional CV / Text Translation',
-        ord_title: 'Place a New Order', ord_sub: 'Clicking <strong>Send Order</strong> directs your order to <strong>reqemsalazoffical@yahoo.com</strong> and saves it in <strong>My Orders</strong>.',
+        ord_title: 'Place a New Order', ord_sub: 'Clicking <strong>Send Order</strong> submits your order and saves it in <strong>My Orders</strong>.',
         lbl_srv_type: 'Service type', lbl_name: 'Your name', ph_client_name: 'e.g. Murad', lbl_urgency: 'Turnaround time',
         opt_urg_std: 'Standard (2–3 days)', opt_urg_fast: 'Urgent (24 hours)', lbl_note: 'Short note',
         ph_details: 'Example: I need a daily sales and expense sheet for my store.', lbl_msg_prev: 'Ready Message Preview',
@@ -1417,6 +1414,14 @@
 
     function showView(viewKey) {
       Object.entries(views).forEach(([key, el]) => el.classList.toggle('hidden', key !== viewKey));
+      if (viewKey === 'orders' && serverOnline && authToken) {
+        apiReq('/api/orders').then((ord) => {
+          if (ord && Array.isArray(ord.orders)) {
+            orders = ord.orders;
+            renderOrders();
+          }
+        }).catch(() => {});
+      }
       navTabs.forEach((tab) => {
         const active = tab.dataset.nav === viewKey;
         tab.classList.toggle('bg-blue-50', active);
@@ -1723,12 +1728,16 @@
     let authMode = 'login';
 
     function setAuthMode(mode) {
-      authMode = mode;
+      authMode = 'login';
       if (authErrorBox) authErrorBox.classList.add('hidden');
-      authNameWrap.classList.toggle('hidden', mode === 'login');
-      authSubmitBtn.textContent = mode === 'login' ? t('auth_tab_login') : t('auth_tab_reg');
-      tabLoginBtn.className = mode === 'login' ? 'rounded-lg py-2 text-xs font-bold accent-btn transition' : 'rounded-lg py-2 text-xs font-bold text-slate-600 transition';
-      tabRegBtn.className = mode === 'register' ? 'rounded-lg py-2 text-xs font-bold accent-btn transition' : 'rounded-lg py-2 text-xs font-bold text-slate-600 transition';
+      if (authSubmitBtn) authSubmitBtn.textContent = t('auth_tab_login');
+    }
+    const toggleAdminLoginBtn = document.getElementById('toggleAdminLoginBtn');
+    const adminLoginBox = document.getElementById('adminLoginBox');
+    if (toggleAdminLoginBtn && adminLoginBox) {
+      toggleAdminLoginBtn.addEventListener('click', () => {
+        adminLoginBox.classList.toggle('hidden');
+      });
     }
 
     function showAuthErr(msg) {
@@ -1814,8 +1823,8 @@
 
     if (tabLoginBtn) tabLoginBtn.addEventListener('click', () => setAuthMode('login'));
     if (tabRegBtn) tabRegBtn.addEventListener('click', () => setAuthMode('register'));
-    document.getElementById('openAuthBtn').addEventListener('click', () => { syncAdminUI(); initGoogleSignIn(); authModal.classList.remove('hidden'); });
-    document.getElementById('openAuthFromSetBtn').addEventListener('click', () => { settingsModal.classList.add('hidden'); syncAdminUI(); initGoogleSignIn(); authModal.classList.remove('hidden'); });
+    document.getElementById('openAuthBtn').addEventListener('click', () => { syncAdminUI(); authModal.classList.remove('hidden'); initGoogleSignIn(); });
+    document.getElementById('openAuthFromSetBtn').addEventListener('click', () => { settingsModal.classList.add('hidden'); syncAdminUI(); authModal.classList.remove('hidden'); initGoogleSignIn(); });
     document.getElementById('closeAuthBtn').addEventListener('click', () => authModal.classList.add('hidden'));
     authModal.addEventListener('click', (e) => { if (e.target === authModal) authModal.classList.add('hidden'); });
     authSubmitBtn.addEventListener('click', handleAuthSubmit);
@@ -1875,13 +1884,29 @@
       showToast(t('auth_ok_login'));
     }
 
+    let googleRetryCount = 0;
+    let googleInited = false;
     function initGoogleSignIn() {
       const container = document.getElementById('googleBtnContainer');
-      if (!container || !window.google || !window.google.accounts || !window.google.accounts.id) return;
-      if (container.dataset.inited === '1') return;
-      container.dataset.inited = '1';
-      window.google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleGoogleCredential });
-      window.google.accounts.id.renderButton(container, { theme: 'outline', size: 'large', width: 320, text: 'signin_with', shape: 'pill' });
+      if (!container) return;
+      if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+        if (!container.innerHTML.trim()) {
+          container.innerHTML = '<span class="text-xs text-slate-400 py-2">Google yüklənir...</span>';
+        }
+        if (googleRetryCount < 20) {
+          googleRetryCount += 1;
+          setTimeout(initGoogleSignIn, 400);
+        }
+        return;
+      }
+      if (!googleInited) {
+        window.google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleGoogleCredential });
+        googleInited = true;
+      }
+      if (container.dataset.rendered === '1' && container.querySelector('iframe, div[role="button"]')) return;
+      container.innerHTML = '';
+      window.google.accounts.id.renderButton(container, { theme: 'outline', size: 'large', width: 300, text: 'signin_with', shape: 'pill' });
+      container.dataset.rendered = '1';
     }
 
     // Orders & History
@@ -1929,33 +1954,47 @@
             <button type="button" data-order-id="${o.id}" class="delete-order-btn rounded-lg border border-rose-200 text-rose-600 px-3 py-1.5 text-xs font-semibold hover:bg-rose-50">${t('btn_delete')}</button>
           </div>` : ''}
         </div>`).join('');
-      ordersList.querySelectorAll('.toggle-status-btn').forEach((b) => b.addEventListener('click', () => {
+      ordersList.querySelectorAll('.toggle-status-btn').forEach((b) => b.addEventListener('click', async () => {
         const id = Number(b.dataset.orderId);
+        if (serverOnline && authToken) {
+          try { await apiReq(`/api/orders/${id}`, 'PATCH'); } catch {}
+        }
         orders = orders.map((o) => o.id === id ? { ...o, status: o.status === 'Tamamlandı' ? 'Gözləmədə' : 'Tamamlandı' } : o);
         safeSave(getOrdersKey(), orders); renderOrders();
       }));
-      ordersList.querySelectorAll('.delete-order-btn').forEach((b) => b.addEventListener('click', () => {
+      ordersList.querySelectorAll('.delete-order-btn').forEach((b) => b.addEventListener('click', async () => {
         const id = Number(b.dataset.orderId);
+        if (serverOnline && authToken) {
+          try { await apiReq(`/api/orders/${id}`, 'DELETE'); } catch {}
+        }
         orders = orders.filter((o) => o.id !== id);
         safeSave(getOrdersKey(), orders); renderOrders(); showToast(t('toast_ord_deleted'));
       }));
     }
     orderStatusFilter.addEventListener('change', renderOrders);
 
-    function recordOrder() {
+    async function recordOrder() {
       const now = new Date();
       const dateStr = now.toLocaleDateString('az-AZ') + ' ' + now.toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' });
-      orders = [{
+      const baseName = clientName.value.trim() || (currentUser ? currentUser.name : t('default_client'));
+      const finalName = isVip ? `👑 [VIP] ${baseName}` : baseName;
+      let newOrder = {
         id: Date.now(),
         service: serviceSelect.value,
-        name: clientName.value.trim() || t('default_client'),
+        name: finalName,
         urgency: urgencySelect.value,
         details: detailsInput.value.trim() || t('default_note_saved'),
         date: dateStr,
         status: 'Gözləmədə',
-      }, ...orders];
+      };
+      if (serverOnline) {
+        try {
+          const res = await apiReq('/api/orders', 'POST', newOrder);
+          if (res && res.order) newOrder = res.order;
+        } catch {}
+      }
+      orders = [newOrder, ...orders];
       safeSave(getOrdersKey(), orders); renderOrders();
-      showToast(t('toast_ord_saved'));
     }
     const web3KeyInput = document.getElementById('web3KeyInput');
     if (web3KeyInput) {
@@ -2000,16 +2039,16 @@
 
     sendOrderEmailBtn.addEventListener('click', async (e) => {
       e.preventDefault();
-      recordOrder();
       const origText = sendOrderEmailBtn.textContent;
       sendOrderEmailBtn.textContent = t('btn_sending');
       sendOrderEmailBtn.classList.add('opacity-70', 'pointer-events-none');
+      await recordOrder();
       const baseName = clientName.value.trim() || (currentUser ? currentUser.name : t('default_client'));
       const name = isVip ? `👑 [VIP] ${baseName}` : baseName;
       const service = serviceSelect.options[serviceSelect.selectedIndex]?.text || serviceSelect.value;
       const urgency = urgencySelect.options[urgencySelect.selectedIndex]?.text || urgencySelect.value;
       const details = detailsInput.value.trim() || '-';
-      const sent = await sendViaFormSubmit({
+      await sendViaFormSubmit({
         _subject: `Rəqəmsal Az — Yeni Sifariş: ${service}`,
         Xidmət: service,
         Ad: name,
@@ -2019,16 +2058,10 @@
       });
       sendOrderEmailBtn.textContent = origText;
       sendOrderEmailBtn.classList.remove('opacity-70', 'pointer-events-none');
-      if (sent) {
-        document.getElementById('orderEmailFallback').classList.remove('hidden');
-        showToast(t('toast_email_sent'));
-      } else {
-        document.getElementById('orderEmailFallback').classList.remove('hidden');
-        showToast(t('toast_email_fallback'));
-      }
+      showToast(t('toast_email_sent'));
     });
     waLink.addEventListener('click', () => recordOrder());
-    document.getElementById('clearOrdersBtn').addEventListener('click', () => { orders = []; safeSave(getOrdersKey(), orders); renderOrders(); showToast(t('toast_ords_cleared')); });
+    document.getElementById('clearOrdersBtn').addEventListener('click', async () => { if (serverOnline && authToken) { try { await apiReq('/api/orders', 'DELETE'); } catch {} } orders = []; safeSave(getOrdersKey(), orders); renderOrders(); showToast(t('toast_ords_cleared')); });
 
     function updatePreview() {
       const baseName = clientName.value.trim() || (currentUser ? currentUser.name : t('default_client'));
