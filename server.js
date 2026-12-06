@@ -427,9 +427,12 @@ app.post('/api/reviews', async (req, res) => {
     name,
     stars,
     text,
+    isVip: !!(req.user && req.user.isVip),
     ownerEmail: req.user ? req.user.email : 'guest',
     guestKey: req.user ? '' : guestKey,
     date: new Date().toLocaleDateString('az-AZ'),
+    adminReply: '',
+    replyDate: '',
   };
   db.reviews.unshift(review);
   writeDb(db);
@@ -446,6 +449,22 @@ app.post('/api/reviews', async (req, res) => {
     } catch {}
   }
   res.json({ ok: true, review });
+});
+
+
+app.post('/api/reviews/:id/reply', (req, res) => {
+  if (!req.user || !req.user.isAdmin) {
+    return res.status(403).json({ error: 'Yalnız Admin rəylərə cavab verə bilər' });
+  }
+  const id = Number(req.params.id);
+  const reply = String(req.body.reply || '').trim();
+  const db = readDb();
+  const target = (db.reviews || []).find((r) => r.id === id);
+  if (!target) return res.status(404).json({ error: 'Rəy tapılmadı' });
+  target.adminReply = reply;
+  target.replyDate = reply ? new Date().toLocaleDateString('az-AZ') : '';
+  writeDb(db);
+  res.json({ ok: true, review: target });
 });
 
 app.delete('/api/reviews/:id', (req, res) => {
