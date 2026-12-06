@@ -125,13 +125,29 @@ app.use(authMiddleware);
 
 app.get('/api/health', (_req, res) => res.json({ ok: true, server: 'reqemsal-az' }));
 
+function isValidFullName(raw) {
+  const cleaned = String(raw || '').trim().replace(/\s+/g, ' ');
+  if (!cleaned || cleaned.length < 5 || cleaned.length > 50) return false;
+  if (/\d|_/.test(cleaned)) return false;
+  if (!/^[A-Za-zƏəÖöÜüÇçŞşĞğİıА-Яа-яЁё\s-]+$/.test(cleaned)) return false;
+  const words = cleaned.split(' ').filter(Boolean);
+  if (words.length < 2) return false;
+  const bad = new Set(['admin', 'test', 'user', 'guest', 'boss', 'king', 'kral', 'anonim', 'anonymous', 'qwerty', 'asdf', 'asdfg', 'zxcv', 'null', 'none', 'salam', 'abc', 'pro', 'vip', 'gamer', 'hacker', 'noob', 'lord', 'legend', 'unknown', 'nick', 'nickname', 'leqeb']);
+  for (const w of words) {
+    if (w.length < 2) return false;
+    if (/(.)\1\1/i.test(w)) return false;
+    if (bad.has(w.toLowerCase())) return false;
+  }
+  return true;
+}
+
 app.post('/api/auth/register', async (req, res) => {
   const name = String(req.body.name || '').trim();
   const email = String(req.body.email || '').trim().toLowerCase();
   const password = String(req.body.password || '').trim();
 
-  if (!/[A-Za-zƏəÖöÜüÇçŞşĞğİıА-Яа-яЁё]{2,}/.test(name)) {
-    return res.status(400).json({ error: 'Ad və soyad ən azı 2 hərfdən ibarət olmalıdır!' });
+  if (!isValidFullName(name)) {
+    return res.status(400).json({ error: 'Həqiqi ad və soyadınızı yazın (məs: Aysel Məmmədova). Ləqəb və rəqəm qəbul olunmur!' });
   }
   if (!isValidGmailFormat(email)) {
     return res.status(400).json({ error: 'Yalnız həqiqi @gmail.com ünvanı daxil edin!' });
@@ -287,6 +303,24 @@ app.patch('/api/orders/:id', (req, res) => {
   const id = Number(req.params.id);
   const db = readDb();
   db.orders = db.orders.map((o) => o.id === id ? { ...o, status: o.status === 'Tamamlandı' ? 'Gözləmədə' : 'Tamamlandı' } : o);
+  writeDb(db);
+  res.json({ ok: true });
+});
+
+
+app.post('/api/orders/:id/cancel', (req, res) => {
+  if (!req.user) return res.status(401).json({ error: 'Giriş tələb olunur!' });
+  const id = Number(req.params.id);
+  const db = readDb();
+  const target = (db.orders || []).find((o) => o.id === id);
+  if (!target) return res.status(404).json({ error: 'Sifariş tapılmadı!' });
+  if (!req.user.isAdmin && target.ownerEmail !== req.user.email) {
+    return res.status(403).json({ error: 'Bu sifarişi ləğv etmək icazəniz yoxdur!' });
+  }
+  if (target.status !== 'Gözləmədə') {
+    return res.status(400).json({ error: 'Yalnız gözləmədə olan sifariş ləğv edilə bilər!' });
+  }
+  db.orders = db.orders.map((o) => o.id === id ? { ...o, status: 'Ləğv edildi' } : o);
   writeDb(db);
   res.json({ ok: true });
 });
