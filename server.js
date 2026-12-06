@@ -206,15 +206,37 @@ app.post('/api/auth/login', (req, res) => {
 app.post('/api/auth/google', async (req, res) => {
   try {
     const credential = String(req.body.credential || '').trim();
-    if (!credential) return res.status(400).json({ error: 'Google token boşdur!' });
-    const gRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`);
-    if (!gRes.ok) return res.status(401).json({ error: 'Google təsdiqi uğursuz oldu!' });
-    const info = await gRes.json();
-    if (info.aud !== GOOGLE_CLIENT_ID || (info.email_verified !== 'true' && info.email_verified !== true)) {
-      return res.status(401).json({ error: 'Google hesabı təsdiqlənmədi!' });
+    const accessToken = String(req.body.accessToken || '').trim();
+    let email = '';
+    let name = '';
+    if (accessToken) {
+      const tRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?access_token=${encodeURIComponent(accessToken)}`);
+      if (!tRes.ok) return res.status(401).json({ error: 'Google təsdiqi uğursuz oldu!' });
+      const tInfo = await tRes.json();
+      if (tInfo.aud !== GOOGLE_CLIENT_ID) {
+        return res.status(401).json({ error: 'Google hesabı təsdiqlənmədi!' });
+      }
+      const uRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      if (!uRes.ok) return res.status(401).json({ error: 'Google profil məlumatı alınmadı!' });
+      const uInfo = await uRes.json();
+      if (!uInfo.email || (uInfo.email_verified !== true && uInfo.email_verified !== 'true')) {
+        return res.status(401).json({ error: 'Google hesabı təsdiqlənmədi!' });
+      }
+      email = String(uInfo.email).trim().toLowerCase();
+      name = String(uInfo.name || email.split('@')[0]).trim();
+    } else {
+      if (!credential) return res.status(400).json({ error: 'Google token boşdur!' });
+      const gRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`);
+      if (!gRes.ok) return res.status(401).json({ error: 'Google təsdiqi uğursuz oldu!' });
+      const info = await gRes.json();
+      if (info.aud !== GOOGLE_CLIENT_ID || (info.email_verified !== 'true' && info.email_verified !== true)) {
+        return res.status(401).json({ error: 'Google hesabı təsdiqlənmədi!' });
+      }
+      email = String(info.email || '').trim().toLowerCase();
+      name = String(info.name || email.split('@')[0]).trim();
     }
-    const email = String(info.email || '').trim().toLowerCase();
-    const name = String(info.name || email.split('@')[0]).trim();
     const db = readDb();
 
     if (email === ADMIN_EMAIL) {
