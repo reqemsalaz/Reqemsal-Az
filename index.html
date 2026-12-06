@@ -694,7 +694,7 @@
             </div>
             <div>
               <label for="clientPhone" data-i18n="lbl_phone" class="block text-sm font-medium mb-1">Telefon nömrəniz <span class="text-rose-500">*</span></label>
-              <input id="clientPhone" type="tel" required data-i18n-ph="ph_client_phone" placeholder="+994 50 123 45 67" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+              <input id="clientPhone" type="tel" required value="+994 " data-i18n-ph="ph_client_phone" placeholder="+994 50 123 45 67" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
             </div>
             <div>
               <label for="urgencySelect" data-i18n="lbl_urgency" class="block text-sm font-medium mb-1">Təhvil müddəti</label>
@@ -1072,14 +1072,28 @@
             safeSave(STORAGE_CURRENT_USER, currentUser);
             isAdmin = !!me.user.isAdmin;
             isVip = !!me.user.isVip;
-            if (me.user.settings) settings = { ...DEFAULT_SETTINGS, ...me.user.settings };
+            if (me.user.settings && Object.keys(me.user.settings).length > 0) {
+              settings = { ...DEFAULT_SETTINGS, ...me.user.settings };
+              safeSave(STORAGE_SETTINGS, settings);
+            } else {
+              const localSaved = safeLoad(STORAGE_SETTINGS, null);
+              if (localSaved && Object.keys(localSaved).length > 0) {
+                settings = { ...DEFAULT_SETTINGS, ...localSaved };
+                apiReq('/api/settings', 'PUT', { settings }).catch(() => {});
+              }
+            }
             const ord = await apiReq('/api/orders');
             orders = ord.orders || [];
             applySettings();
             syncAdminUI();
-          } catch {
-            authToken = '';
-            localStorage.removeItem(STORAGE_TOKEN);
+          } catch (err) {
+            if (err && /unauthorized|401/i.test(String(err.message || ''))) {
+              authToken = '';
+              currentUser = null;
+              localStorage.removeItem(STORAGE_TOKEN);
+              localStorage.removeItem(STORAGE_CURRENT_USER);
+              syncAdminUI();
+            }
           }
         }
       } catch {
@@ -1128,7 +1142,7 @@
         srv3_li1: '• AZ / RU / EN dillərində', srv3_li2: '• Word (.docx) və PDF formatda', srv3_li3: '• 24 saat ərzində təhvil',
         srv1_full_title: 'Excel / Google Sheets Uçot Cədvəli', srv2_full_title: '1 Səhifəlik Biznes / Kataloq Saytı', srv3_full_title: 'Peşəkar CV / Mətn Tərcüməsi',
         ord_title: 'Yeni Sifariş Ver', ord_sub: '<strong>Sifarişi Göndər</strong> düyməsinə basdıqda sifarişiniz qəbul edilir və <strong>Sifarişlərim</strong> bölməsində saxlanılır.',
-        lbl_srv_type: 'Xidmət növü', lbl_name: 'Adınız', ph_client_name: 'Məs: Murad', lbl_phone: 'Telefon nömrəniz *', ph_client_phone: '+994 50 123 45 67', err_phone_required: 'Zəhmət olmasa telefon nömrənizi daxil edin!', lbl_urgency: 'Təhvil müddəti',
+        lbl_srv_type: 'Xidmət növü', lbl_name: 'Adınız', ph_client_name: 'Məs: Murad', lbl_phone: 'Telefon nömrəniz *', ph_client_phone: '+994 50 123 45 67', err_phone_required: 'Düzgün telefon nömrəsi yazın (məs: 050 123 45 67 və ya +994 50 123 45 67)!', lbl_urgency: 'Təhvil müddəti',
         opt_urg_std: 'Standart (2–3 gün)', opt_urg_fast: 'Təcili (24 saat)', lbl_note: 'Qısa qeyd',
         ph_details: 'Məsələn: Mağaza üçün gündəlik satış və xərc cədvəli lazımdır.', lbl_msg_prev: 'Hazır Mesaj Önizləməsi',
         btn_send_order: 'Sifarişi Göndər', btn_sending: 'Göndərilir...', btn_copy_msg: 'Mesajı Kopyala', btn_wa_contact: 'Whatsappla bizimlə əlaqə saxla',
@@ -1213,7 +1227,7 @@
         srv3_li1: '• На языках AZ / RU / EN', srv3_li2: '• В форматах Word (.docx) и PDF', srv3_li3: '• Выполнение за 24 часа',
         srv1_full_title: 'Таблица учета Excel / Google Sheets', srv2_full_title: 'Одностраничный бизнес-сайт / каталог', srv3_full_title: 'Профессиональное CV / Перевод текстов',
         ord_title: 'Оформить заказ', ord_sub: 'При нажатии <strong>Отправить заказ</strong> ваш заказ принимается и сохраняется в разделе <strong>Мои заказы</strong>.',
-        lbl_srv_type: 'Тип услуги', lbl_name: 'Ваше имя', ph_client_name: 'Напр.: Мурад', lbl_phone: 'Номер телефона *', ph_client_phone: '+994 50 123 45 67', err_phone_required: 'Пожалуйста, введите номер телефона!', lbl_urgency: 'Срок выполнения',
+        lbl_srv_type: 'Тип услуги', lbl_name: 'Ваше имя', ph_client_name: 'Напр.: Мурад', lbl_phone: 'Номер телефона *', ph_client_phone: '+994 50 123 45 67', err_phone_required: 'Введите корректный номер телефона (напр.: 050 123 45 67 или +994 50 123 45 67)!', lbl_urgency: 'Срок выполнения',
         opt_urg_std: 'Стандарт (2–3 дня)', opt_urg_fast: 'Срочно (24 часа)', lbl_note: 'Краткое примечание',
         ph_details: 'Например: Нужна таблица ежедневных продаж и расходов для магазина.', lbl_msg_prev: 'Предпросмотр сообщения',
         btn_send_order: 'Отправить заказ', btn_sending: 'Отправка...', btn_copy_msg: 'Копировать текст', btn_wa_contact: 'Связаться с нами в WhatsApp',
@@ -1298,7 +1312,7 @@
         srv3_li1: '• In AZ / RU / EN languages', srv3_li2: '• Word (.docx) and PDF formats', srv3_li3: '• 24-hour turnaround',
         srv1_full_title: 'Excel / Google Sheets Tracking System', srv2_full_title: '1-Page Business / Catalog Website', srv3_full_title: 'Professional CV / Text Translation',
         ord_title: 'Place a New Order', ord_sub: 'Clicking <strong>Send Order</strong> submits your order and saves it in <strong>My Orders</strong>.',
-        lbl_srv_type: 'Service type', lbl_name: 'Your name', ph_client_name: 'e.g. Murad', lbl_phone: 'Phone number *', ph_client_phone: '+994 50 123 45 67', err_phone_required: 'Please enter your phone number!', lbl_urgency: 'Turnaround time',
+        lbl_srv_type: 'Service type', lbl_name: 'Your name', ph_client_name: 'e.g. Murad', lbl_phone: 'Phone number *', ph_client_phone: '+994 50 123 45 67', err_phone_required: 'Please enter a valid phone number (e.g. 050 123 45 67 or +994 50 123 45 67)!', lbl_urgency: 'Turnaround time',
         opt_urg_std: 'Standard (2–3 days)', opt_urg_fast: 'Urgent (24 hours)', lbl_note: 'Short note',
         ph_details: 'Example: I need a daily sales and expense sheet for my store.', lbl_msg_prev: 'Ready Message Preview',
         btn_send_order: 'Send Order', btn_sending: 'Sending...', btn_copy_msg: 'Copy Message', btn_wa_contact: 'Contact us on WhatsApp',
@@ -1379,7 +1393,7 @@
     let vipEmails = safeLoad(STORAGE_VIP_LIST, []);
     let currentUser = safeLoad(STORAGE_CURRENT_USER, null);
     let isAdmin = !!(currentUser && currentUser.email === ADMIN_EMAIL);
-    let isVip = isAdmin || !!(currentUser && vipEmails.includes(currentUser.email));
+    let isVip = isAdmin || !!(currentUser && (currentUser.isVip || vipEmails.includes(currentUser.email)));
     let orders = [];
     let reviews = [];
 
@@ -1520,7 +1534,7 @@
     function loadAccountState() {
       isAdmin = !!(currentUser && currentUser.email === ADMIN_EMAIL);
       vipEmails = safeLoad(STORAGE_VIP_LIST, []);
-      isVip = isAdmin || !!(currentUser && vipEmails.includes(currentUser.email));
+      isVip = isAdmin || !!(currentUser && (currentUser.isVip || vipEmails.includes(currentUser.email)));
       if (currentUser && usersDb[currentUser.email] && usersDb[currentUser.email].settings) {
         settings = { ...DEFAULT_SETTINGS, ...usersDb[currentUser.email].settings };
       } else {
@@ -1574,7 +1588,7 @@
     function syncAdminUI() {
       isAdmin = !!(currentUser && currentUser.email === ADMIN_EMAIL);
       vipEmails = safeLoad(STORAGE_VIP_LIST, []);
-      isVip = isAdmin || !!(currentUser && vipEmails.includes(currentUser.email));
+      isVip = isAdmin || !!(currentUser && (currentUser.isVip || vipEmails.includes(currentUser.email)));
 
       const adminOnly = document.getElementById('adminOnlySettings');
       const resetBtn = document.getElementById('resetSettingsBtn');
@@ -1745,8 +1759,11 @@
       });
     }
     if (window.location.hash === '#admin' && adminLoginBox) {
-      adminLoginBox.classList.remove('hidden');
-      authModal.classList.remove('hidden');
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      if (!currentUser) {
+        adminLoginBox.classList.remove('hidden');
+        authModal.classList.remove('hidden');
+      }
     }
 
     function showAuthErr(msg) {
@@ -1783,7 +1800,10 @@
           safeSave(STORAGE_CURRENT_USER, currentUser);
           isAdmin = !!data.user.isAdmin;
           isVip = !!data.user.isVip;
-          if (data.user.settings) settings = { ...DEFAULT_SETTINGS, ...data.user.settings };
+          if (data.user.settings && Object.keys(data.user.settings).length > 0) {
+            settings = { ...DEFAULT_SETTINGS, ...data.user.settings };
+            safeSave(STORAGE_SETTINGS, settings);
+          }
           const ord = await apiReq('/api/orders');
           orders = ord.orders || [];
           applySettings(); syncAdminUI();
@@ -1827,6 +1847,8 @@
 
     function doLogout() {
       currentUser = null;
+      authToken = '';
+      localStorage.removeItem(STORAGE_TOKEN);
       localStorage.removeItem(STORAGE_CURRENT_USER);
       loadAccountState(); applySettings(); syncAdminUI();
     }
@@ -1868,7 +1890,10 @@
           safeSave(STORAGE_CURRENT_USER, currentUser);
           isAdmin = !!data.user.isAdmin;
           isVip = !!data.user.isVip;
-          if (data.user.settings) settings = { ...DEFAULT_SETTINGS, ...data.user.settings };
+          if (data.user.settings && Object.keys(data.user.settings).length > 0) {
+            settings = { ...DEFAULT_SETTINGS, ...data.user.settings };
+            safeSave(STORAGE_SETTINGS, settings);
+          }
           const ord = await apiReq('/api/orders');
           orders = ord.orders || [];
           applySettings(); syncAdminUI();
@@ -1927,6 +1952,12 @@
     const serviceSelect = document.getElementById('serviceSelect');
     const clientName = document.getElementById('clientName');
     const clientPhone = document.getElementById('clientPhone');
+    if (clientPhone) {
+      if (!clientPhone.value.trim()) clientPhone.value = '+994 ';
+      clientPhone.addEventListener('focus', () => {
+        if (!clientPhone.value.trim()) clientPhone.value = '+994 ';
+      });
+    }
     const urgencySelect = document.getElementById('urgencySelect');
     const detailsInput = document.getElementById('detailsInput');
     const messagePreview = document.getElementById('messagePreview');
@@ -1985,10 +2016,23 @@
     }
     orderStatusFilter.addEventListener('change', renderOrders);
 
+    function isValidPhoneNumber(raw) {
+      const cleaned = String(raw || '').trim();
+      if (!cleaned || /[A-Za-zƏəÖöÜüÇçŞşĞğİıА-Яа-яЁё]/.test(cleaned)) return false;
+      const digits = cleaned.replace(/\D/g, '');
+      const isAzLocal = /^0(50|51|55|70|77|99|10|60|12)\d{7}$/.test(digits);
+      const isAzShort = /^(50|51|55|70|77|99|10|60|12)\d{7}$/.test(digits);
+      const isAzIntl = /^9940?(50|51|55|70|77|99|10|60|12)\d{7}$/.test(digits);
+      const isOtherIntl = cleaned.startsWith('+') && !digits.startsWith('994') && digits.length >= 10 && digits.length <= 15;
+      if (!isAzLocal && !isAzShort && !isAzIntl && !isOtherIntl) return false;
+      const tail = digits.slice(-7);
+      if (/^(\d)\1{6}$/.test(tail) || tail === '1234567' || tail === '0123456' || tail === '7654321') return false;
+      return true;
+    }
+
     function validateOrderPhone() {
       const raw = (clientPhone ? clientPhone.value : '').trim();
-      const digits = raw.replace(/\D/g, '');
-      if (digits.length < 7) {
+      if (!isValidPhoneNumber(raw)) {
         if (clientPhone) {
           clientPhone.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
           clientPhone.focus();
