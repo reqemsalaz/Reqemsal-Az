@@ -350,12 +350,14 @@ app.post('/api/reviews', async (req, res) => {
   if (!text) return res.status(400).json({ error: 'Rəy mətni boş ola bilməz!' });
   const db = readDb();
   if (!Array.isArray(db.reviews)) db.reviews = [];
+  const guestKey = String(req.body.guestKey || '').trim();
   const review = {
     id: Date.now(),
     name,
     stars,
     text,
     ownerEmail: req.user ? req.user.email : 'guest',
+    guestKey: req.user ? '' : guestKey,
     date: new Date().toLocaleDateString('az-AZ'),
   };
   db.reviews.unshift(review);
@@ -376,9 +378,16 @@ app.post('/api/reviews', async (req, res) => {
 });
 
 app.delete('/api/reviews/:id', (req, res) => {
-  if (!req.user || !req.user.isAdmin) return res.status(403).json({ error: 'Admin only' });
   const id = Number(req.params.id);
   const db = readDb();
+  const target = (db.reviews || []).find((r) => r.id === id);
+  if (!target) return res.status(404).json({ error: 'Rəy tapılmadı' });
+  const isOwner = req.user && target.ownerEmail && target.ownerEmail === req.user.email;
+  const guestKey = String(req.headers['x-guest-key'] || '').trim();
+  const isGuestOwner = !req.user && target.ownerEmail === 'guest' && target.guestKey && guestKey && target.guestKey === guestKey;
+  if (!(req.user && req.user.isAdmin) && !isOwner && !isGuestOwner) {
+    return res.status(403).json({ error: 'Bu rəyi silmək icazəniz yoxdur' });
+  }
   db.reviews = (db.reviews || []).filter((r) => r.id !== id);
   writeDb(db);
   res.json({ ok: true });

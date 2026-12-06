@@ -496,6 +496,8 @@
                 <option value="5">★★★★★ (5/5)</option>
                 <option value="4">★★★★☆ (4/5)</option>
                 <option value="3">★★★☆☆ (3/5)</option>
+                <option value="2">★★☆☆☆ (2/5)</option>
+                <option value="1">★☆☆☆☆ (1/5)</option>
               </select>
             </div>
             <textarea id="revText" rows="2" data-i18n-ph="ph_rev" placeholder="Xidmət haqqında fikrinizi yazın..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
@@ -858,25 +860,31 @@
         <h3 id="authModalTitle" data-i18n="auth_title" class="text-lg font-bold select-none cursor-default">Hesab (Giriş / Qeydiyyat)</h3>
         <button type="button" id="closeAuthBtn" class="text-slate-500 hover:text-slate-900 text-lg font-bold px-2">&times;</button>
       </div>
-      <div id="authForm" class="space-y-4">
-        <p class="text-xs text-slate-500 text-center" data-i18n="auth_google_only_desc">Hesabınıza daxil olmaq üçün Google hesabınızı seçin:</p>
-        <div id="googleBtnContainer" class="flex justify-center min-h-[44px]"></div>
-        <div id="authErrorBox" class="hidden rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-700 font-semibold"></div>
-
-        <div id="adminLoginBox" class="hidden space-y-3 pt-1">
-          <div id="authNameWrap" class="hidden">
-            <input id="authNameInput" type="text" />
-          </div>
-          <div>
-            <label for="authEmailInput" data-i18n="auth_email_lbl" class="block text-xs font-semibold mb-1">E-poçt ünvanı</label>
-            <input id="authEmailInput" type="email" placeholder="reqemsalazoffical@yahoo.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
-          </div>
-          <div>
-            <label for="authPassInput" data-i18n="auth_pass_lbl" class="block text-xs font-semibold mb-1">Şifrə</label>
-            <input id="authPassInput" type="password" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
-          </div>
-          <button type="button" id="authSubmitBtn" class="w-full rounded-xl accent-btn font-semibold py-2.5 text-sm transition" data-i18n="auth_tab_login">Daxil ol</button>
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 surface-muted">
+        <button type="button" id="tabLoginBtn" class="rounded-lg py-2 text-xs font-bold accent-btn transition" data-i18n="auth_tab_login">Daxil ol</button>
+        <button type="button" id="tabRegBtn" class="rounded-lg py-2 text-xs font-bold text-slate-600 transition" data-i18n="auth_tab_reg">Qeydiyyatdan keç</button>
+      </div>
+      <div id="authForm" class="space-y-3">
+        <div id="authNameWrap" class="hidden">
+          <label for="authNameInput" data-i18n="auth_name_lbl" class="block text-xs font-semibold mb-1">Ad və Soyad</label>
+          <input id="authNameInput" type="text" placeholder="Məs: Aysel Məmmədova" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
         </div>
+        <div>
+          <label for="authEmailInput" data-i18n="auth_email_lbl" class="block text-xs font-semibold mb-1">E-poçt ünvanı</label>
+          <input id="authEmailInput" type="email" placeholder="... @gmail.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
+        </div>
+        <div>
+          <label for="authPassInput" data-i18n="auth_pass_lbl" class="block text-xs font-semibold mb-1">Şifrə</label>
+          <input id="authPassInput" type="password" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-50" />
+        </div>
+        <div id="authErrorBox" class="hidden rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-700 font-semibold"></div>
+        <button type="button" id="authSubmitBtn" class="w-full rounded-xl accent-btn font-semibold py-2.5 text-sm transition" data-i18n="auth_tab_login">Daxil ol</button>
+        <div class="relative flex items-center py-1">
+          <div class="flex-grow border-t border-slate-200"></div>
+          <span class="mx-3 text-[11px] font-semibold text-slate-400 uppercase" data-i18n="auth_or">və ya</span>
+          <div class="flex-grow border-t border-slate-200"></div>
+        </div>
+        <div id="googleBtnContainer" class="flex justify-center min-h-[44px]"></div>
       </div>
       <div id="authCurrentCard" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-900 space-y-2">
         <div class="flex items-center justify-between">
@@ -1150,7 +1158,7 @@
         srv3_li1: '• AZ / RU / EN dillərində', srv3_li2: '• Word (.docx) və PDF formatda', srv3_li3: '• 24 saat ərzində təhvil',
         srv1_full_title: 'Excel / Google Sheets Uçot Cədvəli', srv2_full_title: '1 Səhifəlik Biznes / Kataloq Saytı', srv3_full_title: 'Peşəkar CV / Mətn Tərcüməsi',
         ord_title: 'Yeni Sifariş Ver', ord_sub: '<strong>Sifarişi Göndər</strong> düyməsinə basdıqda sifarişiniz qəbul edilir və <strong>Sifarişlərim</strong> bölməsində saxlanılır.',
-        lbl_srv_type: 'Xidmət növü', lbl_name: 'Adınız', ph_client_name: 'Məs: Murad', lbl_phone: 'Telefon nömrəniz *', ph_client_phone: '+994 50 123 45 67', err_phone_required: 'Düzgün telefon nömrəsi yazın (məs: 050 123 45 67 və ya +994 50 123 45 67)!', lbl_urgency: 'Təhvil müddəti',
+        lbl_srv_type: 'Xidmət növü', lbl_name: 'Adınız', ph_client_name: 'Məs: Murad', lbl_phone: 'Telefon nömrəniz *', ph_client_phone: '+994 50 123 45 67', err_phone_required: 'Düzgün telefon nömrəsi yazın (məs: 050 123 45 67 və ya +994 50 123 45 67)!', err_login_to_order: 'Sifariş vermək üçün əvvəlcə hesabınıza daxil olun!', lbl_urgency: 'Təhvil müddəti',
         opt_urg_std: 'Standart (2–3 gün)', opt_urg_fast: 'Təcili (24 saat)', lbl_note: 'Qısa qeyd',
         ph_details: 'Məsələn: Mağaza üçün gündəlik satış və xərc cədvəli lazımdır.', lbl_msg_prev: 'Hazır Mesaj Önizləməsi',
         btn_send_order: 'Sifarişi Göndər', btn_sending: 'Göndərilir...', btn_copy_msg: 'Mesajı Kopyala', btn_wa_contact: 'Whatsappla bizimlə əlaqə saxla',
@@ -1235,7 +1243,7 @@
         srv3_li1: '• На языках AZ / RU / EN', srv3_li2: '• В форматах Word (.docx) и PDF', srv3_li3: '• Выполнение за 24 часа',
         srv1_full_title: 'Таблица учета Excel / Google Sheets', srv2_full_title: 'Одностраничный бизнес-сайт / каталог', srv3_full_title: 'Профессиональное CV / Перевод текстов',
         ord_title: 'Оформить заказ', ord_sub: 'При нажатии <strong>Отправить заказ</strong> ваш заказ принимается и сохраняется в разделе <strong>Мои заказы</strong>.',
-        lbl_srv_type: 'Тип услуги', lbl_name: 'Ваше имя', ph_client_name: 'Напр.: Мурад', lbl_phone: 'Номер телефона *', ph_client_phone: '+994 50 123 45 67', err_phone_required: 'Введите корректный номер телефона (напр.: 050 123 45 67 или +994 50 123 45 67)!', lbl_urgency: 'Срок выполнения',
+        lbl_srv_type: 'Тип услуги', lbl_name: 'Ваше имя', ph_client_name: 'Напр.: Мурад', lbl_phone: 'Номер телефона *', ph_client_phone: '+994 50 123 45 67', err_phone_required: 'Введите корректный номер телефона (напр.: 050 123 45 67 или +994 50 123 45 67)!', err_login_to_order: 'Для оформления заказа сначала войдите в аккаунт!', lbl_urgency: 'Срок выполнения',
         opt_urg_std: 'Стандарт (2–3 дня)', opt_urg_fast: 'Срочно (24 часа)', lbl_note: 'Краткое примечание',
         ph_details: 'Например: Нужна таблица ежедневных продаж и расходов для магазина.', lbl_msg_prev: 'Предпросмотр сообщения',
         btn_send_order: 'Отправить заказ', btn_sending: 'Отправка...', btn_copy_msg: 'Копировать текст', btn_wa_contact: 'Связаться с нами в WhatsApp',
@@ -1320,7 +1328,7 @@
         srv3_li1: '• In AZ / RU / EN languages', srv3_li2: '• Word (.docx) and PDF formats', srv3_li3: '• 24-hour turnaround',
         srv1_full_title: 'Excel / Google Sheets Tracking System', srv2_full_title: '1-Page Business / Catalog Website', srv3_full_title: 'Professional CV / Text Translation',
         ord_title: 'Place a New Order', ord_sub: 'Clicking <strong>Send Order</strong> submits your order and saves it in <strong>My Orders</strong>.',
-        lbl_srv_type: 'Service type', lbl_name: 'Your name', ph_client_name: 'e.g. Murad', lbl_phone: 'Phone number *', ph_client_phone: '+994 50 123 45 67', err_phone_required: 'Please enter a valid phone number (e.g. 050 123 45 67 or +994 50 123 45 67)!', lbl_urgency: 'Turnaround time',
+        lbl_srv_type: 'Service type', lbl_name: 'Your name', ph_client_name: 'e.g. Murad', lbl_phone: 'Phone number *', ph_client_phone: '+994 50 123 45 67', err_phone_required: 'Please enter a valid phone number (e.g. 050 123 45 67 or +994 50 123 45 67)!', err_login_to_order: 'Please sign in to your account first to place an order!', lbl_urgency: 'Turnaround time',
         opt_urg_std: 'Standard (2–3 days)', opt_urg_fast: 'Urgent (24 hours)', lbl_note: 'Short note',
         ph_details: 'Example: I need a daily sales and expense sheet for my store.', lbl_msg_prev: 'Ready Message Preview',
         btn_send_order: 'Send Order', btn_sending: 'Sending...', btn_copy_msg: 'Copy Message', btn_wa_contact: 'Contact us on WhatsApp',
@@ -1494,23 +1502,33 @@
           </div>`;
         return;
       }
+      const myGuestKey = safeLoad('reqemsal_az_guest_rev_key', '');
       const listToShow = isAdmin ? reviews : reviews.slice(0, 6);
-      reviewsGrid.innerHTML = listToShow.map((r) => `
+      reviewsGrid.innerHTML = listToShow.map((r) => {
+        const canDelete = isAdmin
+          || (currentUser && r.ownerEmail && r.ownerEmail === currentUser.email)
+          || (!currentUser && r.ownerEmail === 'guest' && myGuestKey && r.guestKey === myGuestKey);
+        return `
         <div class="surface-muted bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="text-amber-500 text-sm">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span>
-              ${isAdmin && r.id ? `<button type="button" data-rev-id="${r.id}" class="delete-rev-btn text-[11px] font-semibold text-rose-600 hover:underline">${t('btn_delete')}</button>` : ''}
+              ${canDelete && r.id ? `<button type="button" data-rev-id="${r.id}" class="delete-rev-btn text-[11px] font-semibold text-rose-600 hover:underline">${t('btn_delete')}</button>` : ''}
             </div>
             <p class="text-sm mb-3">"${r.text}"</p>
           </div>
           <div class="text-xs font-bold text-muted text-slate-500">— ${r.name}${isAdmin && r.ownerEmail && r.ownerEmail !== 'guest' ? ` (${r.ownerEmail})` : ''}</div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
       reviewsGrid.querySelectorAll('.delete-rev-btn').forEach((btn) => btn.addEventListener('click', async () => {
         const id = Number(btn.dataset.revId);
-        if (serverOnline && authToken) {
-          try { await apiReq(`/api/reviews/${id}`, 'DELETE'); } catch {}
+        if (serverOnline) {
+          try {
+            const headers = { 'Content-Type': 'application/json' };
+            if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+            if (myGuestKey) headers['X-Guest-Key'] = myGuestKey;
+            await fetch(`/api/reviews/${id}`, { method: 'DELETE', headers });
+          } catch {}
         }
         reviews = reviews.filter((r) => r.id !== id);
         safeSave(STORAGE_REVIEWS, reviews);
@@ -1523,10 +1541,15 @@
       const stars = Number(document.getElementById('revStars').value);
       const text = document.getElementById('revText').value.trim();
       if (!text) { showToast(t('toast_rev_empty')); return; }
-      let newRev = { id: Date.now(), name, stars, text };
+      let guestKey = safeLoad('reqemsal_az_guest_rev_key', '');
+      if (!guestKey) {
+        guestKey = 'g_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        safeSave('reqemsal_az_guest_rev_key', guestKey);
+      }
+      let newRev = { id: Date.now(), name, stars, text, ownerEmail: currentUser ? currentUser.email : 'guest', guestKey: currentUser ? '' : guestKey };
       if (serverOnline) {
         try {
-          const res = await apiReq('/api/reviews', 'POST', { name, stars, text });
+          const res = await apiReq('/api/reviews', 'POST', { name, stars, text, guestKey });
           if (res && res.review) newRev = res.review;
         } catch {}
       }
@@ -1791,29 +1814,17 @@
     let authMode = 'login';
 
     function setAuthMode(mode) {
-      authMode = 'login';
+      authMode = mode;
       if (authErrorBox) authErrorBox.classList.add('hidden');
-      if (authSubmitBtn) authSubmitBtn.textContent = t('auth_tab_login');
+      if (authNameWrap) authNameWrap.classList.toggle('hidden', mode === 'login');
+      if (authSubmitBtn) authSubmitBtn.textContent = mode === 'login' ? t('auth_tab_login') : t('auth_tab_reg');
+      if (tabLoginBtn) tabLoginBtn.className = mode === 'login' ? 'rounded-lg py-2 text-xs font-bold accent-btn transition' : 'rounded-lg py-2 text-xs font-bold text-slate-600 transition';
+      if (tabRegBtn) tabRegBtn.className = mode === 'register' ? 'rounded-lg py-2 text-xs font-bold accent-btn transition' : 'rounded-lg py-2 text-xs font-bold text-slate-600 transition';
     }
-    const authModalTitle = document.getElementById('authModalTitle');
-    const adminLoginBox = document.getElementById('adminLoginBox');
-    let adminTapCount = 0;
-    let adminTapTimer = null;
-    if (authModalTitle && adminLoginBox) {
-      authModalTitle.addEventListener('click', () => {
-        adminTapCount += 1;
-        clearTimeout(adminTapTimer);
-        adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 1500);
-        if (adminTapCount >= 5) {
-          adminTapCount = 0;
-          adminLoginBox.classList.toggle('hidden');
-        }
-      });
-    }
-    if (window.location.hash === '#admin' && adminLoginBox) {
+    if (window.location.hash === '#admin') {
       history.replaceState(null, '', window.location.pathname + window.location.search);
       if (!currentUser) {
-        adminLoginBox.classList.remove('hidden');
+        setAuthMode('login');
         authModal.classList.remove('hidden');
       }
     }
@@ -2162,8 +2173,18 @@
       return false;
     }
 
+    function requireLoginForOrder() {
+      if (currentUser) return true;
+      syncAdminUI();
+      authModal.classList.remove('hidden');
+      initGoogleSignIn();
+      showToast(t('err_login_to_order'));
+      return false;
+    }
+
     sendOrderEmailBtn.addEventListener('click', async (e) => {
       e.preventDefault();
+      if (!requireLoginForOrder()) return;
       if (!validateOrderPhone()) return;
       const origText = sendOrderEmailBtn.textContent;
       sendOrderEmailBtn.textContent = t('btn_sending');
