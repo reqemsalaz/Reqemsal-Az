@@ -687,10 +687,14 @@
             </select>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label for="clientName" data-i18n="lbl_name" class="block text-sm font-medium mb-1">Adınız</label>
               <input id="clientName" type="text" data-i18n-ph="ph_client_name" placeholder="Məs: Murad" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label for="clientPhone" data-i18n="lbl_phone" class="block text-sm font-medium mb-1">Telefon nömrəniz <span class="text-rose-500">*</span></label>
+              <input id="clientPhone" type="tel" required data-i18n-ph="ph_client_phone" placeholder="+994 50 123 45 67" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
             </div>
             <div>
               <label for="urgencySelect" data-i18n="lbl_urgency" class="block text-sm font-medium mb-1">Təhvil müddəti</label>
@@ -851,16 +855,14 @@
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="surface bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 data-i18n="auth_title" class="text-lg font-bold">Hesab (Giriş / Qeydiyyat)</h3>
+        <h3 id="authModalTitle" data-i18n="auth_title" class="text-lg font-bold select-none cursor-default">Hesab (Giriş / Qeydiyyat)</h3>
         <button type="button" id="closeAuthBtn" class="text-slate-500 hover:text-slate-900 text-lg font-bold px-2">&times;</button>
       </div>
       <div id="authForm" class="space-y-4">
         <p class="text-xs text-slate-500 text-center" data-i18n="auth_google_only_desc">Hesabınıza daxil olmaq üçün Google hesabınızı seçin:</p>
         <div id="googleBtnContainer" class="flex justify-center min-h-[44px]"></div>
         <div id="authErrorBox" class="hidden rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-700 font-semibold"></div>
-        <div class="pt-2 border-t border-slate-100 text-center">
-          <button type="button" id="toggleAdminLoginBtn" class="text-[11px] font-semibold text-slate-400 hover:text-slate-700 transition">🛡️ Admin girişi</button>
-        </div>
+
         <div id="adminLoginBox" class="hidden space-y-3 pt-1">
           <div id="authNameWrap" class="hidden">
             <input id="authNameInput" type="text" />
@@ -1067,6 +1069,7 @@
           try {
             const me = await apiReq('/api/auth/me');
             currentUser = me.user;
+            safeSave(STORAGE_CURRENT_USER, currentUser);
             isAdmin = !!me.user.isAdmin;
             isVip = !!me.user.isVip;
             if (me.user.settings) settings = { ...DEFAULT_SETTINGS, ...me.user.settings };
@@ -1125,7 +1128,7 @@
         srv3_li1: '• AZ / RU / EN dillərində', srv3_li2: '• Word (.docx) və PDF formatda', srv3_li3: '• 24 saat ərzində təhvil',
         srv1_full_title: 'Excel / Google Sheets Uçot Cədvəli', srv2_full_title: '1 Səhifəlik Biznes / Kataloq Saytı', srv3_full_title: 'Peşəkar CV / Mətn Tərcüməsi',
         ord_title: 'Yeni Sifariş Ver', ord_sub: '<strong>Sifarişi Göndər</strong> düyməsinə basdıqda sifarişiniz qəbul edilir və <strong>Sifarişlərim</strong> bölməsində saxlanılır.',
-        lbl_srv_type: 'Xidmət növü', lbl_name: 'Adınız', ph_client_name: 'Məs: Murad', lbl_urgency: 'Təhvil müddəti',
+        lbl_srv_type: 'Xidmət növü', lbl_name: 'Adınız', ph_client_name: 'Məs: Murad', lbl_phone: 'Telefon nömrəniz *', ph_client_phone: '+994 50 123 45 67', err_phone_required: 'Zəhmət olmasa telefon nömrənizi daxil edin!', lbl_urgency: 'Təhvil müddəti',
         opt_urg_std: 'Standart (2–3 gün)', opt_urg_fast: 'Təcili (24 saat)', lbl_note: 'Qısa qeyd',
         ph_details: 'Məsələn: Mağaza üçün gündəlik satış və xərc cədvəli lazımdır.', lbl_msg_prev: 'Hazır Mesaj Önizləməsi',
         btn_send_order: 'Sifarişi Göndər', btn_sending: 'Göndərilir...', btn_copy_msg: 'Mesajı Kopyala', btn_wa_contact: 'Whatsappla bizimlə əlaqə saxla',
@@ -1210,7 +1213,7 @@
         srv3_li1: '• На языках AZ / RU / EN', srv3_li2: '• В форматах Word (.docx) и PDF', srv3_li3: '• Выполнение за 24 часа',
         srv1_full_title: 'Таблица учета Excel / Google Sheets', srv2_full_title: 'Одностраничный бизнес-сайт / каталог', srv3_full_title: 'Профессиональное CV / Перевод текстов',
         ord_title: 'Оформить заказ', ord_sub: 'При нажатии <strong>Отправить заказ</strong> ваш заказ принимается и сохраняется в разделе <strong>Мои заказы</strong>.',
-        lbl_srv_type: 'Тип услуги', lbl_name: 'Ваше имя', ph_client_name: 'Напр.: Мурад', lbl_urgency: 'Срок выполнения',
+        lbl_srv_type: 'Тип услуги', lbl_name: 'Ваше имя', ph_client_name: 'Напр.: Мурад', lbl_phone: 'Номер телефона *', ph_client_phone: '+994 50 123 45 67', err_phone_required: 'Пожалуйста, введите номер телефона!', lbl_urgency: 'Срок выполнения',
         opt_urg_std: 'Стандарт (2–3 дня)', opt_urg_fast: 'Срочно (24 часа)', lbl_note: 'Краткое примечание',
         ph_details: 'Например: Нужна таблица ежедневных продаж и расходов для магазина.', lbl_msg_prev: 'Предпросмотр сообщения',
         btn_send_order: 'Отправить заказ', btn_sending: 'Отправка...', btn_copy_msg: 'Копировать текст', btn_wa_contact: 'Связаться с нами в WhatsApp',
@@ -1295,7 +1298,7 @@
         srv3_li1: '• In AZ / RU / EN languages', srv3_li2: '• Word (.docx) and PDF formats', srv3_li3: '• 24-hour turnaround',
         srv1_full_title: 'Excel / Google Sheets Tracking System', srv2_full_title: '1-Page Business / Catalog Website', srv3_full_title: 'Professional CV / Text Translation',
         ord_title: 'Place a New Order', ord_sub: 'Clicking <strong>Send Order</strong> submits your order and saves it in <strong>My Orders</strong>.',
-        lbl_srv_type: 'Service type', lbl_name: 'Your name', ph_client_name: 'e.g. Murad', lbl_urgency: 'Turnaround time',
+        lbl_srv_type: 'Service type', lbl_name: 'Your name', ph_client_name: 'e.g. Murad', lbl_phone: 'Phone number *', ph_client_phone: '+994 50 123 45 67', err_phone_required: 'Please enter your phone number!', lbl_urgency: 'Turnaround time',
         opt_urg_std: 'Standard (2–3 days)', opt_urg_fast: 'Urgent (24 hours)', lbl_note: 'Short note',
         ph_details: 'Example: I need a daily sales and expense sheet for my store.', lbl_msg_prev: 'Ready Message Preview',
         btn_send_order: 'Send Order', btn_sending: 'Sending...', btn_copy_msg: 'Copy Message', btn_wa_contact: 'Contact us on WhatsApp',
@@ -1363,9 +1366,6 @@
       if (waShareEl) { const { shareText } = getShareData(); waShareEl.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`; }
       updateCalc();
       updatePreview();
-    initServerSync();
-    window.addEventListener('load', initGoogleSignIn);
-    setTimeout(initGoogleSignIn, 1200);
       renderOrders();
       renderReviews();
     }
@@ -1458,9 +1458,6 @@
       urgencySelect.value = calcUrgent.checked ? 'Təcili (24 saat)' : 'Standart (2–3 gün)';
       detailsInput.value = `${t('calc_choice_prefix')}: ${calcTier.options[calcTier.selectedIndex].text} (${calcResult.textContent})`;
       updatePreview();
-    initServerSync();
-    window.addEventListener('load', initGoogleSignIn);
-    setTimeout(initGoogleSignIn, 1200);
       showView('order');
     });
 
@@ -1732,12 +1729,24 @@
       if (authErrorBox) authErrorBox.classList.add('hidden');
       if (authSubmitBtn) authSubmitBtn.textContent = t('auth_tab_login');
     }
-    const toggleAdminLoginBtn = document.getElementById('toggleAdminLoginBtn');
+    const authModalTitle = document.getElementById('authModalTitle');
     const adminLoginBox = document.getElementById('adminLoginBox');
-    if (toggleAdminLoginBtn && adminLoginBox) {
-      toggleAdminLoginBtn.addEventListener('click', () => {
-        adminLoginBox.classList.toggle('hidden');
+    let adminTapCount = 0;
+    let adminTapTimer = null;
+    if (authModalTitle && adminLoginBox) {
+      authModalTitle.addEventListener('click', () => {
+        adminTapCount += 1;
+        clearTimeout(adminTapTimer);
+        adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 1500);
+        if (adminTapCount >= 5) {
+          adminTapCount = 0;
+          adminLoginBox.classList.toggle('hidden');
+        }
       });
+    }
+    if (window.location.hash === '#admin' && adminLoginBox) {
+      adminLoginBox.classList.remove('hidden');
+      authModal.classList.remove('hidden');
     }
 
     function showAuthErr(msg) {
@@ -1771,6 +1780,7 @@
           authToken = data.token;
           safeSave(STORAGE_TOKEN, authToken);
           currentUser = data.user;
+          safeSave(STORAGE_CURRENT_USER, currentUser);
           isAdmin = !!data.user.isAdmin;
           isVip = !!data.user.isVip;
           if (data.user.settings) settings = { ...DEFAULT_SETTINGS, ...data.user.settings };
@@ -1855,6 +1865,7 @@
           authToken = data.token;
           safeSave(STORAGE_TOKEN, authToken);
           currentUser = data.user;
+          safeSave(STORAGE_CURRENT_USER, currentUser);
           isAdmin = !!data.user.isAdmin;
           isVip = !!data.user.isVip;
           if (data.user.settings) settings = { ...DEFAULT_SETTINGS, ...data.user.settings };
@@ -1915,6 +1926,7 @@
     const orderStatusFilter = document.getElementById('orderStatusFilter');
     const serviceSelect = document.getElementById('serviceSelect');
     const clientName = document.getElementById('clientName');
+    const clientPhone = document.getElementById('clientPhone');
     const urgencySelect = document.getElementById('urgencySelect');
     const detailsInput = document.getElementById('detailsInput');
     const messagePreview = document.getElementById('messagePreview');
@@ -1944,7 +1956,7 @@
               <span class="font-bold text-base">${o.service}</span>
               <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${o.status === 'Tamamlandı' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${o.status}</span>
             </div>
-            <div class="text-xs text-muted text-slate-500">${o.date} &bull; ${o.urgency} &bull; ${o.name}</div>
+            <div class="text-xs text-muted text-slate-500">${o.date} &bull; ${o.urgency} &bull; ${o.name}${o.phone ? ` &bull; 📞 ${o.phone}` : ""}</div>
             <p class="text-sm pt-1">${o.details}</p>
           </div>
           ${isAdmin ? `<div class="flex items-center gap-2 shrink-0">
@@ -1973,15 +1985,32 @@
     }
     orderStatusFilter.addEventListener('change', renderOrders);
 
+    function validateOrderPhone() {
+      const raw = (clientPhone ? clientPhone.value : '').trim();
+      const digits = raw.replace(/\D/g, '');
+      if (digits.length < 7) {
+        if (clientPhone) {
+          clientPhone.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+          clientPhone.focus();
+          setTimeout(() => clientPhone.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200'), 2500);
+        }
+        showToast(t('err_phone_required'));
+        return false;
+      }
+      return true;
+    }
+
     async function recordOrder() {
       const now = new Date();
       const dateStr = now.toLocaleDateString('az-AZ') + ' ' + now.toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' });
       const baseName = clientName.value.trim() || (currentUser ? currentUser.name : t('default_client'));
       const finalName = isVip ? `👑 [VIP] ${baseName}` : baseName;
+      const phone = (clientPhone ? clientPhone.value : '').trim();
       let newOrder = {
         id: Date.now(),
         service: serviceSelect.value,
         name: finalName,
+        phone,
         urgency: urgencySelect.value,
         details: detailsInput.value.trim() || t('default_note_saved'),
         date: dateStr,
@@ -2039,6 +2068,7 @@
 
     sendOrderEmailBtn.addEventListener('click', async (e) => {
       e.preventDefault();
+      if (!validateOrderPhone()) return;
       const origText = sendOrderEmailBtn.textContent;
       sendOrderEmailBtn.textContent = t('btn_sending');
       sendOrderEmailBtn.classList.add('opacity-70', 'pointer-events-none');
@@ -2052,6 +2082,7 @@
         _subject: `Rəqəmsal Az — Yeni Sifariş: ${service}`,
         Xidmət: service,
         Ad: name,
+        Telefon: (clientPhone ? clientPhone.value : '').trim(),
         Müddət: urgency,
         Qeyd: details,
         Mesaj: messagePreview.textContent,
@@ -2060,7 +2091,7 @@
       sendOrderEmailBtn.classList.remove('opacity-70', 'pointer-events-none');
       showToast(t('toast_email_sent'));
     });
-    waLink.addEventListener('click', () => recordOrder());
+    waLink.addEventListener('click', (e) => { if (!validateOrderPhone()) { e.preventDefault(); return; } recordOrder(); });
     document.getElementById('clearOrdersBtn').addEventListener('click', async () => { if (serverOnline && authToken) { try { await apiReq('/api/orders', 'DELETE'); } catch {} } orders = []; safeSave(getOrdersKey(), orders); renderOrders(); showToast(t('toast_ords_cleared')); });
 
     function updatePreview() {
@@ -2069,7 +2100,9 @@
       const service = serviceSelect.options[serviceSelect.selectedIndex]?.text || serviceSelect.value;
       const urgency = urgencySelect.options[urgencySelect.selectedIndex]?.text || urgencySelect.value;
       const details = detailsInput.value.trim() || t('default_details');
-      const msg = `👋 ${t('wa_greeting')} ${name}.\n📌 ${t('wa_srv')}: ${service}\n⏱️ ${t('wa_dur')}: ${urgency}\n📝 ${t('wa_note')}: ${details}`;
+      const phoneVal = (clientPhone ? clientPhone.value : '').trim();
+      const phoneLine = phoneVal ? `\n📞 Tel: ${phoneVal}` : '';
+      const msg = `👋 ${t('wa_greeting')} ${name}.${phoneLine}\n📌 ${t('wa_srv')}: ${service}\n⏱️ ${t('wa_dur')}: ${urgency}\n📝 ${t('wa_note')}: ${details}`;
       messagePreview.textContent = msg;
       waLink.href = `https://wa.me/994555501899?text=${encodeURIComponent(msg)}`;
       const orderSubj = encodeURIComponent(`Yeni Sifariş: ${service}`);
@@ -2078,7 +2111,7 @@
       document.getElementById('orderYahooLink').href = `https://compose.mail.yahoo.com/?to=${encodeURIComponent(OWNER_EMAIL)}&subject=${orderSubj}&body=${orderBody}`;
     }
     document.querySelectorAll('.select-service-btn').forEach((btn) => btn.addEventListener('click', () => { serviceSelect.value = btn.dataset.service; updatePreview(); showView('order'); }));
-    [serviceSelect, clientName, urgencySelect, detailsInput].forEach((el) => { el.addEventListener('input', updatePreview); el.addEventListener('change', updatePreview); });
+    [serviceSelect, clientName, clientPhone, urgencySelect, detailsInput].forEach((el) => { el.addEventListener('input', updatePreview); el.addEventListener('change', updatePreview); });
     document.getElementById('copyBtn').addEventListener('click', async () => {
       const text = messagePreview.textContent;
       try { await navigator.clipboard.writeText(text); } catch {

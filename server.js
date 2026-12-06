@@ -10,6 +10,24 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'reqemsalazoffical@yahoo.com').toLowerCase();
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '465282568396-l18efbovg8m99umv5lmj2ua58m5lgb2m.apps.googleusercontent.com';
+const TOKEN_SECRET = process.env.TOKEN_SECRET || 'reqemsalaz-stable-secret-2026';
+function signToken(payload) {
+  const data = Buffer.from(JSON.stringify({ ...payload, exp: Date.now() + 1000 * 60 * 60 * 24 * 30 })).toString('base64url');
+  const sig = crypto.createHmac('sha256', TOKEN_SECRET).update(data).digest('base64url');
+  return `${data}.${sig}`;
+}
+function verifyToken(token) {
+  try {
+    const [data, sig] = String(token || '').split('.');
+    if (!data || !sig) return null;
+    const expected = crypto.createHmac('sha256', TOKEN_SECRET).update(data).digest('base64url');
+    if (sig !== expected) return null;
+    const parsed = JSON.parse(Buffer.from(data, 'base64url').toString('utf8'));
+    if (parsed.exp && Date.now() > parsed.exp) return null;
+    return parsed;
+  } catch { return null; }
+}
+
 const ADMIN_PASSWORDS = [process.env.ADMIN_PASS || 'reqemsalazoficce2026.', 'reqemsalazoficce2026'];
 
 const DATA_DIR = path.join(__dirname, 'data');
@@ -82,13 +100,23 @@ function authMiddleware(req, res, next) {
   const token = hdr.startsWith('Bearer ') ? hdr.slice(7).trim() : '';
   if (!token) { req.user = null; return next(); }
   const db = readDb();
-  const sess = db.sessions[token];
+  let sess = db.sessions[token];
+  if (!sess) {
+    const verified = verifyToken(token);
+    if (verified && verified.email) sess = verified;
+  }
   if (!sess) { req.user = null; return next(); }
   if (sess.email === ADMIN_EMAIL) {
-    req.user = { name: 'Admin', email: ADMIN_EMAIL, isAdmin: true, isVip: true };
+    const adminSettings = (db.users[ADMIN_EMAIL] && db.users[ADMIN_EMAIL].settings) || {};
+    req.user = { name: 'Admin', email: ADMIN_EMAIL, isAdmin: true, isVip: true, settings: adminSettings };
     return next();
   }
-  const u = db.users[sess.email];
+  let u = db.users[sess.email];
+  if (!u && sess.email) {
+    u = { name: sess.name || sess.email.split('@')[0], email: sess.email, googleVerified: true, isVip: false, settings: {} };
+    db.users[sess.email] = u;
+    writeDb(db);
+  }
   if (!u) { req.user = null; return next(); }
   req.user = { name: u.name, email: u.email, isAdmin: false, isVip: !!u.isVip, settings: u.settings || {} };
   next();
@@ -128,7 +156,7 @@ app.post('/api/auth/register', async (req, res) => {
     settings: req.body.settings || {},
     createdAt: new Date().toISOString(),
   };
-  const token = crypto.randomBytes(24).toString('hex');
+  const token = signToken({ email, name: u.name, isAdmin: false });
   db.sessions[token] = { email, createdAt: Date.now() };
   writeDb(db);
 
@@ -141,7 +169,7 @@ app.post('/api/auth/login', (req, res) => {
   const db = readDb();
 
   if (email === ADMIN_EMAIL && ADMIN_PASSWORDS.includes(password)) {
-    const token = crypto.randomBytes(24).toString('hex');
+    const token = signToken({ email: ADMIN_EMAIL, name: 'Admin', isAdmin: true });
     db.sessions[token] = { email: ADMIN_EMAIL, createdAt: Date.now() };
     writeDb(db);
     const adminSettings = (db.users[ADMIN_EMAIL] && db.users[ADMIN_EMAIL].settings) || {};
@@ -152,7 +180,7 @@ app.post('/api/auth/login', (req, res) => {
   if (!u || !verifyPassword(password, u.passwordHash)) {
     return res.status(401).json({ error: 'E-poçt və ya şifrə yanlışdır!' });
   }
-  const token = crypto.randomBytes(24).toString('hex');
+  const token = signToken({ email, name: u.name, isAdmin: false });
   db.sessions[token] = { email, createdAt: Date.now() };
   writeDb(db);
   res.json({ token, user: { name: u.name, email: u.email, isAdmin: false, isVip: !!u.isVip, settings: u.settings || {} } });
@@ -174,7 +202,7 @@ app.post('/api/auth/google', async (req, res) => {
     const db = readDb();
 
     if (email === ADMIN_EMAIL) {
-      const token = crypto.randomBytes(24).toString('hex');
+      const token = signToken({ email: ADMIN_EMAIL, name: 'Admin', isAdmin: true });
       db.sessions[token] = { email: ADMIN_EMAIL, createdAt: Date.now() };
       writeDb(db);
       const adminSettings = (db.users[ADMIN_EMAIL] && db.users[ADMIN_EMAIL].settings) || {};
@@ -191,7 +219,7 @@ app.post('/api/auth/google', async (req, res) => {
         createdAt: new Date().toISOString(),
       };
     }
-    const token = crypto.randomBytes(24).toString('hex');
+    const token = signToken({ email, name: (db.users[email] && db.users[email].name) || name, isAdmin: false });
     db.sessions[token] = { email, createdAt: Date.now() };
     writeDb(db);
     const u = db.users[email];
@@ -231,6 +259,7 @@ app.post('/api/orders', async (req, res) => {
     ownerEmail: req.user ? req.user.email : 'guest',
     service: String(req.body.service || ''),
     name: String(req.body.name || ''),
+    phone: String(req.body.phone || ''),
     urgency: String(req.body.urgency || ''),
     details: String(req.body.details || ''),
     date: new Date().toLocaleDateString('az-AZ'),
@@ -246,7 +275,7 @@ app.post('/api/orders', async (req, res) => {
         from: process.env.SMTP_USER,
         to: ADMIN_EMAIL,
         subject: `Rəqəmsal Az — Yeni Sifariş: ${order.service}`,
-        text: `Xidmət: ${order.service}\nAd: ${order.name}\nMüddət: ${order.urgency}\nQeyd: ${order.details}`,
+        text: `Xidmət: ${order.service}\nAd: ${order.name}\nTelefon: ${order.phone}\nMüddət: ${order.urgency}\nQeyd: ${order.details}`,
       });
     } catch {}
   }
