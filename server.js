@@ -320,11 +320,68 @@ app.get('/api/admin/users', (req, res) => {
 app.post('/api/admin/vip', (req, res) => {
   if (!req.user || !req.user.isAdmin) return res.status(403).json({ error: 'Admin only' });
   const email = String(req.body.email || '').trim().toLowerCase();
+  if (!email || email === ADMIN_EMAIL) return res.status(400).json({ error: 'Düzgün e-poçt daxil edin!' });
   const db = readDb();
-  if (!db.users[email]) return res.status(404).json({ error: 'İstifadəçi tapılmadı!' });
-  db.users[email].isVip = !db.users[email].isVip;
+  if (!db.users[email]) {
+    db.users[email] = {
+      name: email.split('@')[0],
+      email,
+      googleVerified: true,
+      isVip: true,
+      settings: {},
+      createdAt: new Date().toISOString(),
+    };
+  } else {
+    db.users[email].isVip = !db.users[email].isVip;
+  }
   writeDb(db);
   res.json({ ok: true, email, isVip: db.users[email].isVip });
+});
+
+app.get('/api/reviews', (_req, res) => {
+  const db = readDb();
+  res.json({ reviews: Array.isArray(db.reviews) ? db.reviews : [] });
+});
+
+app.post('/api/reviews', async (req, res) => {
+  const name = String(req.body.name || 'Müştəri').trim();
+  const stars = Math.min(5, Math.max(1, Number(req.body.stars || 5)));
+  const text = String(req.body.text || '').trim();
+  if (!text) return res.status(400).json({ error: 'Rəy mətni boş ola bilməz!' });
+  const db = readDb();
+  if (!Array.isArray(db.reviews)) db.reviews = [];
+  const review = {
+    id: Date.now(),
+    name,
+    stars,
+    text,
+    ownerEmail: req.user ? req.user.email : 'guest',
+    date: new Date().toLocaleDateString('az-AZ'),
+  };
+  db.reviews.unshift(review);
+  writeDb(db);
+
+  const mailer = getTransporter();
+  if (mailer) {
+    try {
+      await mailer.sendMail({
+        from: process.env.SMTP_USER,
+        to: ADMIN_EMAIL,
+        subject: `Rəqəmsal Az — Yeni Müştəri Rəyi (${stars}/5)`,
+        text: `Ad: ${name}\nQiymət: ${stars}/5 ulduz\nRəy: ${text}`,
+      });
+    } catch {}
+  }
+  res.json({ ok: true, review });
+});
+
+app.delete('/api/reviews/:id', (req, res) => {
+  if (!req.user || !req.user.isAdmin) return res.status(403).json({ error: 'Admin only' });
+  const id = Number(req.params.id);
+  const db = readDb();
+  db.reviews = (db.reviews || []).filter((r) => r.id !== id);
+  writeDb(db);
+  res.json({ ok: true });
 });
 
 app.listen(PORT, () => console.log(`Rəqəmsal Az server running on port ${PORT}`));

@@ -1096,6 +1096,14 @@
             }
           }
         }
+        try {
+          const revRes = await apiReq('/api/reviews');
+          if (revRes && Array.isArray(revRes.reviews)) {
+            reviews = revRes.reviews;
+            safeSave(STORAGE_REVIEWS, reviews);
+            renderReviews();
+          }
+        } catch {}
       } catch {
         serverOnline = false;
       }
@@ -1486,41 +1494,50 @@
           </div>`;
         return;
       }
-      reviewsGrid.innerHTML = reviews.slice(0, 6).map((r) => `
-        <div class="surface-muted bg-slate-50 border border-slate-200 rounded-2xl p-5">
-          <div class="text-amber-500 text-sm mb-1">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
-          <p class="text-sm mb-3">"${r.text}"</p>
-          <div class="text-xs font-bold text-muted text-slate-500">— ${r.name}</div>
+      const listToShow = isAdmin ? reviews : reviews.slice(0, 6);
+      reviewsGrid.innerHTML = listToShow.map((r) => `
+        <div class="surface-muted bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-amber-500 text-sm">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span>
+              ${isAdmin && r.id ? `<button type="button" data-rev-id="${r.id}" class="delete-rev-btn text-[11px] font-semibold text-rose-600 hover:underline">${t('btn_delete')}</button>` : ''}
+            </div>
+            <p class="text-sm mb-3">"${r.text}"</p>
+          </div>
+          <div class="text-xs font-bold text-muted text-slate-500">— ${r.name}${isAdmin && r.ownerEmail && r.ownerEmail !== 'guest' ? ` (${r.ownerEmail})` : ''}</div>
         </div>
       `).join('');
+      reviewsGrid.querySelectorAll('.delete-rev-btn').forEach((btn) => btn.addEventListener('click', async () => {
+        const id = Number(btn.dataset.revId);
+        if (serverOnline && authToken) {
+          try { await apiReq(`/api/reviews/${id}`, 'DELETE'); } catch {}
+        }
+        reviews = reviews.filter((r) => r.id !== id);
+        safeSave(STORAGE_REVIEWS, reviews);
+        renderReviews();
+      }));
     }
     document.getElementById('toggleReviewFormBtn').addEventListener('click', () => reviewForm.classList.toggle('hidden'));
-    document.getElementById('submitReviewBtn').addEventListener('click', () => {
-      const name = document.getElementById('revName').value.trim() || t('default_client');
+    document.getElementById('submitReviewBtn').addEventListener('click', async () => {
+      const name = document.getElementById('revName').value.trim() || (currentUser ? currentUser.name : t('default_client'));
       const stars = Number(document.getElementById('revStars').value);
       const text = document.getElementById('revText').value.trim();
       if (!text) { showToast(t('toast_rev_empty')); return; }
-      reviews = [{ name, stars, text }, ...reviews];
+      let newRev = { id: Date.now(), name, stars, text };
+      if (serverOnline) {
+        try {
+          const res = await apiReq('/api/reviews', 'POST', { name, stars, text });
+          if (res && res.review) newRev = res.review;
+        } catch {}
+      }
+      reviews = [newRev, ...reviews];
       safeSave(STORAGE_REVIEWS, reviews);
       document.getElementById('revName').value = '';
       document.getElementById('revText').value = '';
       reviewForm.classList.add('hidden');
       renderReviews();
       const rawSubject = `Rəqəmsal Az — Yeni Müştəri Rəyi (${stars}/5)`;
-      const rawBody = `Ad: ${name}\nQiymət: ${stars}/5 ulduz\nRəy: ${text}`;
-      const subject = encodeURIComponent(rawSubject);
-      const body = encodeURIComponent(rawBody);
-      const mailtoUrl = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
-      document.getElementById('revYahooLink').href = `https://compose.mail.yahoo.com/?to=${encodeURIComponent(OWNER_EMAIL)}&subject=${subject}&body=${body}`;
-      sendViaFormSubmit({ _subject: rawSubject, Ad: name, Ulduz: `${stars}/5`, Rəy: text }).then((sent) => {
-        if (sent) {
-          document.getElementById('reviewEmailFallback').classList.remove('hidden');
-          showToast(t('toast_email_sent'));
-        } else {
-          document.getElementById('reviewEmailFallback').classList.remove('hidden');
-          showToast(t('toast_email_fallback'));
-        }
-      });
+      sendViaFormSubmit({ _subject: rawSubject, Ad: name, Ulduz: `${stars}/5`, Rəy: text }).catch(() => {});
       showToast(t('toast_rev_ok'));
     });
 
@@ -1553,20 +1570,41 @@
       if (serverOnline && authToken) apiReq('/api/settings', 'PUT', { settings }).catch(() => {});
     }
 
-    function renderAdminUsers() {
+    let serverUsersList = [];
+    async function renderAdminUsers() {
       const listEl = document.getElementById('adminUsersList');
       if (!listEl || !isAdmin) return;
-      const emails = Array.from(new Set([...Object.keys(usersDb), ...vipEmails])).filter((e) => e !== ADMIN_EMAIL);
-      if (!emails.length) {
+      if (serverOnline && authToken) {
+        try {
+          const data = await apiReq('/api/admin/users');
+          if (data && Array.isArray(data.users)) {
+            serverUsersList = data.users;
+            vipEmails = data.users.filter((u) => u.isVip).map((u) => u.email.toLowerCase());
+            safeSave(STORAGE_VIP_LIST, vipEmails);
+          }
+        } catch {}
+      }
+      const userMap = new Map();
+      serverUsersList.forEach((u) => userMap.set(u.email.toLowerCase(), { name: u.name, email: u.email.toLowerCase(), isVip: !!u.isVip }));
+      Object.keys(usersDb).forEach((em) => {
+        const low = em.toLowerCase();
+        if (!userMap.has(low) && low !== ADMIN_EMAIL) {
+          userMap.set(low, { name: usersDb[em].name || low, email: low, isVip: vipEmails.includes(low) });
+        }
+      });
+      vipEmails.forEach((em) => {
+        const low = em.toLowerCase();
+        if (!userMap.has(low) && low !== ADMIN_EMAIL) userMap.set(low, { name: low, email: low, isVip: true });
+      });
+      const list = Array.from(userMap.values());
+      if (!list.length) {
         listEl.innerHTML = '<div class="text-slate-500 italic">Hələ qeydiyyatlı istifadəçi yoxdur.</div>';
         return;
       }
-      listEl.innerHTML = emails.map((em) => {
-        const hasVip = vipEmails.includes(em);
-        const nm = (usersDb[em] && usersDb[em].name) ? usersDb[em].name : em;
+      listEl.innerHTML = list.map((u) => {
         return `<div class="flex items-center justify-between bg-white rounded-lg border border-slate-200 px-2.5 py-1.5">
-          <div class="truncate mr-2"><span class="font-semibold">${nm}</span> <span class="text-slate-400">(${em})</span></div>
-          <button type="button" data-vip-email="${em}" class="quick-vip-btn shrink-0 px-2 py-0.5 rounded font-bold ${hasVip ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-700'}">${hasVip ? '👑 VIP' : '+ VIP'}</button>
+          <div class="truncate mr-2"><span class="font-semibold">${u.name}</span> <span class="text-slate-400">(${u.email})</span></div>
+          <button type="button" data-vip-email="${u.email}" class="quick-vip-btn shrink-0 px-2 py-0.5 rounded font-bold ${u.isVip ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-700'}">${u.isVip ? '👑 VIP' : '+ VIP'}</button>
         </div>`;
       }).join('');
       listEl.querySelectorAll('.quick-vip-btn').forEach((btn) => btn.addEventListener('click', () => {
@@ -1574,15 +1612,28 @@
       }));
     }
 
-    function toggleVipEmail(rawEmail) {
+    async function toggleVipEmail(rawEmail) {
       const em = (rawEmail || '').trim().toLowerCase();
       if (!em || em === ADMIN_EMAIL) return;
+      let nowVip = false;
+      if (serverOnline && authToken) {
+        try {
+          const res = await apiReq('/api/admin/vip', 'POST', { email: em });
+          nowVip = !!res.isVip;
+        } catch (err) {
+          showToast(err.message || 'Xəta baş verdi');
+          return;
+        }
+      } else {
+        vipEmails = safeLoad(STORAGE_VIP_LIST, []);
+        nowVip = !vipEmails.includes(em);
+      }
       vipEmails = safeLoad(STORAGE_VIP_LIST, []);
-      if (vipEmails.includes(em)) vipEmails = vipEmails.filter((x) => x !== em);
-      else vipEmails.push(em);
+      if (nowVip && !vipEmails.includes(em)) vipEmails.push(em);
+      if (!nowVip) vipEmails = vipEmails.filter((x) => x !== em);
       safeSave(STORAGE_VIP_LIST, vipEmails);
-      renderAdminUsers();
-      showToast(`${em}: ${vipEmails.includes(em) ? '👑 VIP Aktiv' : 'VIP Ləğv edildi'}`);
+      await renderAdminUsers();
+      showToast(`${em}: ${nowVip ? '👑 VIP Aktiv' : 'VIP Ləğv edildi'}`);
     }
 
     function syncAdminUI() {
@@ -1632,6 +1683,7 @@
         _shareUrlEl.classList.toggle('cursor-default', !isAdmin);
       }
       renderAdminUsers();
+      if (typeof renderReviews === 'function' && document.getElementById('reviewsGrid')) renderReviews();
       if (typeof renderOrders === 'function' && document.getElementById('ordersList')) renderOrders();
     }
 
@@ -1659,7 +1711,7 @@
       applyLanguage();
     }
 
-    document.getElementById('openSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('hidden'));
+    document.getElementById('openSettingsBtn').addEventListener('click', () => { settingsModal.classList.remove('hidden'); if (isAdmin) renderAdminUsers(); });
     document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.add('hidden'));
     document.getElementById('doneSettingsBtn').addEventListener('click', () => settingsModal.classList.add('hidden'));
     settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.add('hidden'); });
