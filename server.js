@@ -373,6 +373,21 @@ app.get('/api/admin/users', (req, res) => {
   res.json({ users: list });
 });
 
+
+app.delete('/api/admin/users/:email', (req, res) => {
+  if (!req.user || !req.user.isAdmin) return res.status(403).json({ error: 'Admin only' });
+  const email = decodeURIComponent(String(req.params.email || '')).trim().toLowerCase();
+  if (!email || email === ADMIN_EMAIL) return res.status(400).json({ error: 'Bu hesabı silmək olmaz!' });
+  const db = readDb();
+  if (!db.users[email]) return res.status(404).json({ error: 'İstifadəçi tapılmadı!' });
+  delete db.users[email];
+  Object.keys(db.sessions || {}).forEach((tok) => {
+    if (db.sessions[tok] && db.sessions[tok].email === email) delete db.sessions[tok];
+  });
+  writeDb(db);
+  res.json({ ok: true, email });
+});
+
 app.post('/api/admin/vip', (req, res) => {
   if (!req.user || !req.user.isAdmin) return res.status(403).json({ error: 'Admin only' });
   const email = String(req.body.email || '').trim().toLowerCase();
