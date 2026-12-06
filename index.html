@@ -216,13 +216,13 @@
       </div>
 
       <!-- Xidmətlərimiz (Live Animations + Direct Details on Home) -->
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-14">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-4">
         <div class="text-center mb-10">
           <h2 data-i18n="home_srv_title" class="text-2xl sm:text-3xl font-bold mb-2">Xidmətlərimiz</h2>
           <p data-i18n="home_srv_sub" class="text-muted text-slate-600 text-sm sm:text-base">Hər xidmət biznesinizin ehtiyacına uyğun sıfırdan qurulur və tam işlək şəkildə təhvil verilir.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- Animation 1 -->
           <div class="home-service-card surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
             <div>
@@ -231,17 +231,16 @@
                   <span data-i18n="card1_badge">SATIŞ VƏ XƏRC CƏDVƏLİ</span>
                   <span data-i18n="card1_tag" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 anim-badge">+Avto Cəm</span>
                 </div>
-                <div class="grid grid-cols-5 gap-2 items-end h-20 pt-2">
-                  <div class="bg-blue-500 rounded-t-md h-3/4 anim-bar"></div>
-                  <div class="bg-emerald-400 rounded-t-md h-full anim-bar anim-bar-2"></div>
-                  <div class="bg-cyan-400 rounded-t-md h-2/3 anim-bar anim-bar-3"></div>
-                  <div class="bg-indigo-400 rounded-t-md h-5/6 anim-bar anim-bar-4"></div>
-                  <div class="bg-teal-400 rounded-t-md h-full anim-bar anim-bar-2"></div>
+                <div class="flex items-end gap-2 h-16 px-2">
+                  <div class="w-1/4 bg-blue-500/70 rounded-t-md h-8 anim-bar"></div>
+                  <div class="w-1/4 bg-emerald-400/80 rounded-t-md h-14 anim-bar anim-bar-2"></div>
+                  <div class="w-1/4 bg-sky-400/80 rounded-t-md h-10 anim-bar anim-bar-3"></div>
+                  <div class="w-1/4 bg-emerald-500 rounded-t-md h-16 anim-bar anim-bar-4"></div>
                 </div>
                 <div class="grid grid-cols-3 gap-1.5 text-[10px] text-slate-300 font-mono">
-                  <div data-i18n="card1_inc" class="bg-white/10 rounded px-2 py-1">Gəlir: ₼</div>
-                  <div data-i18n="card1_exp" class="bg-white/10 rounded px-2 py-1">Xərc: ₼</div>
-                  <div data-i18n="card1_prof" class="bg-emerald-500/25 text-emerald-200 rounded px-2 py-1 anim-pulse">Qazanc ✓</div>
+                  <div data-i18n="card1_inc" class="bg-white/5 rounded px-2 py-1">Gəlir: ₼</div>
+                  <div data-i18n="card1_exp" class="bg-white/5 rounded px-2 py-1">Xərc: ₼</div>
+                  <div data-i18n="card1_prof" class="bg-emerald-500/20 text-emerald-300 rounded px-2 py-1">Qazanc ✓</div>
                 </div>
               </div>
               <div class="p-5">
@@ -258,32 +257,27 @@
           <!-- Animation 2 -->
           <div class="home-service-card surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
             <div>
-              <div class="h-44 bg-gradient-to-br from-emerald-950 to-slate-900 p-5 flex flex-col justify-between anim-shimmer">
+              <div class="h-44 bg-gradient-to-br from-slate-900 to-indigo-950 p-5 flex flex-col justify-between anim-shimmer">
                 <div class="flex items-center gap-1.5">
                   <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                   <span class="ml-2 text-[10px] text-slate-400 font-mono">reqemsalaz.site</span>
                 </div>
-                <div class="grid grid-cols-2 gap-2.5 anim-float">
-                  <div class="bg-white/10 border border-white/15 rounded-lg p-2.5 space-y-1.5">
-                    <div class="h-2 w-3/4 bg-emerald-400 rounded anim-line"></div>
-                    <div class="h-1.5 w-full bg-white/30 rounded"></div>
-                    <div class="h-4 w-full bg-emerald-500/40 rounded mt-1"></div>
-                  </div>
-                  <div class="bg-white/10 border border-white/15 rounded-lg p-2.5 space-y-1.5">
-                    <div class="h-2 w-2/3 bg-sky-400 rounded anim-line anim-line-2"></div>
-                    <div class="h-1.5 w-full bg-white/30 rounded"></div>
-                    <div class="h-4 w-full bg-sky-500/40 rounded mt-1"></div>
+                <div class="space-y-2 my-auto">
+                  <div class="h-2.5 w-2/3 rounded bg-white/20 anim-line"></div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="h-10 rounded-lg bg-blue-500/20 border border-blue-400/30 anim-float"></div>
+                    <div class="h-10 rounded-lg bg-emerald-500/20 border border-emerald-400/30 anim-float" style="animation-delay:0.8s"></div>
                   </div>
                 </div>
-                <div class="text-center">
-                  <span data-i18n="card2_wa" class="inline-block px-3 py-1 rounded-full bg-emerald-500 text-white text-[11px] font-semibold anim-pulse shadow-lg shadow-emerald-500/30">WhatsApp Sifariş Düyməsi</span>
+                <div class="text-right">
+                  <span data-i18n="card2_wa" class="inline-block px-3 py-1 rounded-full bg-emerald-500 text-white text-[11px] font-semibold anim-pulse shadow-lg shadow-emerald-500/30">WhatsApp Sifariş</span>
                 </div>
               </div>
               <div class="p-5">
                 <h3 data-i18n="srv2_title" class="font-bold text-lg mb-1.5">1 Səhifəlik Biznes Saytı</h3>
-                <p data-i18n="card2_desc" class="text-sm text-muted text-slate-600 mb-3">Məhsullarınızı göstərən, mobil uyğun və müştərini birbaşa WhatsApp-a yönləndirən saytlar.</p>
+                <p data-i18n="card2_desc" class="text-sm text-muted text-slate-600 mb-3">Məhsullarınızı və xidmətlərinizi tanıdan, telefon və kompüterə tam uyğun sürətli veb səhifə.</p>
               </div>
             </div>
             <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between surface-muted">
@@ -300,23 +294,22 @@
                   <span data-i18n="card3_badge">PEŞƏKAR CV &amp; TƏRCÜMƏ</span>
                   <span class="px-2 py-0.5 rounded bg-amber-500/20 anim-badge">AZ / RU / EN</span>
                 </div>
-                <div class="bg-white/10 border border-white/15 rounded-xl p-3 space-y-2 anim-float">
+                <div class="bg-white/10 rounded-xl p-3 space-y-2 border border-white/10">
                   <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-amber-400/80 anim-pulse"></div>
-                    <div class="h-2.5 w-24 bg-white/70 rounded"></div>
+                    <div class="w-6 h-6 rounded-full bg-amber-400/80 shrink-0"></div>
+                    <div class="h-2.5 w-1/2 rounded bg-white/30"></div>
                   </div>
-                  <div class="h-2 bg-amber-300/80 rounded anim-line"></div>
-                  <div class="h-2 bg-white/40 rounded anim-line anim-line-2"></div>
-                  <div class="h-1.5 bg-amber-200/40 rounded anim-line anim-line-3"></div>
+                  <div class="h-2 rounded bg-white/25 anim-line"></div>
+                  <div class="h-2 rounded bg-amber-300/40 anim-line anim-line-2"></div>
                 </div>
                 <div class="flex justify-between text-[10px] text-amber-200/90 font-mono">
                   <span>Word (.docx) ✓</span>
-                  <span>PDF Hazır ✓</span>
+                  <span>PDF ✓</span>
                 </div>
               </div>
               <div class="p-5">
                 <h3 data-i18n="srv3_title" class="font-bold text-lg mb-1.5">Peşəkar CV və Tərcümə</h3>
-                <p data-i18n="card3_desc" class="text-sm text-muted text-slate-600 mb-3">Azərbaycan, rus və ingilis dillərində səliqəli CV-lər və dəqiq mətn tərcümələri.</p>
+                <p data-i18n="card3_desc" class="text-sm text-muted text-slate-600 mb-3">Azərbaycan, rus və ingilis dillərində səliqəli CV-lər və dəqiq mətn tərcüməsi.</p>
               </div>
             </div>
             <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between surface-muted">
@@ -333,12 +326,18 @@
                   <span data-i18n="card4_badge">TƏQDİMAT &amp; SLAYD</span>
                   <span data-i18n="card4_tag" class="px-2 py-0.5 rounded bg-violet-500/20 anim-badge">PPTX / PDF</span>
                 </div>
-                <div class="bg-white/10 border border-white/15 rounded-xl p-3 space-y-2 anim-float">
-                  <div class="h-2.5 w-2/3 bg-violet-400 rounded anim-line"></div>
-                  <div class="grid grid-cols-3 gap-1.5 pt-1">
-                    <div class="h-9 bg-white/15 rounded border border-white/15 anim-slide-1 p-1 flex items-end"><div class="w-full h-3 bg-violet-400/50 rounded-sm"></div></div>
-                    <div class="h-9 bg-violet-400/25 rounded border border-violet-400/40 anim-slide-2 p-1 flex items-end"><div class="w-full h-5 bg-violet-300/70 rounded-sm"></div></div>
-                    <div class="h-9 bg-white/15 rounded border border-white/15 anim-slide-3 p-1 flex items-end"><div class="w-full h-4 bg-fuchsia-400/60 rounded-sm"></div></div>
+                <div class="grid grid-cols-3 gap-2 items-center my-auto">
+                  <div class="h-12 rounded-lg bg-white/10 border border-white/15 p-1.5 flex flex-col justify-center gap-1 anim-slide-1">
+                    <div class="h-1.5 w-3/4 bg-violet-400/70 rounded"></div>
+                    <div class="h-1.5 w-full bg-white/25 rounded"></div>
+                  </div>
+                  <div class="h-12 rounded-lg bg-white/10 border border-white/15 p-1.5 flex flex-col justify-center gap-1 anim-slide-2">
+                    <div class="h-1.5 w-2/3 bg-sky-400/70 rounded"></div>
+                    <div class="h-1.5 w-5/6 bg-white/25 rounded"></div>
+                  </div>
+                  <div class="h-12 rounded-lg bg-white/10 border border-white/15 p-1.5 flex flex-col justify-center gap-1 anim-slide-3">
+                    <div class="h-1.5 w-3/4 bg-emerald-400/70 rounded"></div>
+                    <div class="h-1.5 w-full bg-white/25 rounded"></div>
                   </div>
                 </div>
                 <div class="flex justify-between text-[10px] text-violet-200/90 font-mono">
@@ -348,7 +347,7 @@
               </div>
               <div class="p-5">
                 <h3 data-i18n="srv4_title" class="font-bold text-lg mb-1.5">Təqdimat (Slayd) Hazırlanması</h3>
-                <p data-i18n="card4_desc" class="text-sm text-muted text-slate-600 mb-3">Biznes plan, şirkət və ya dərs üçün müasir PowerPoint və PDF təqdimatları.</p>
+                <p data-i18n="card4_desc" class="text-sm text-muted text-slate-600 mb-3">Biznes plan, şirkət tanıtımı və dərs üçün müasir PowerPoint və PDF slaydları.</p>
               </div>
             </div>
             <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between surface-muted">
@@ -365,23 +364,23 @@
                   <span data-i18n="card5_badge">QR MENYU &amp; ANKET</span>
                   <span data-i18n="card5_tag" class="px-2 py-0.5 rounded bg-cyan-500/20 anim-badge">Onlayn</span>
                 </div>
-                <div class="flex items-center justify-center gap-3 anim-float">
-                  <div class="relative w-14 h-14 rounded-lg bg-white/95 p-1.5 grid grid-cols-3 gap-0.5 overflow-hidden shadow-lg">
-                    <span class="bg-slate-900 rounded-xs"></span><span class="bg-slate-300"></span><span class="bg-slate-900"></span>
-                    <span class="bg-slate-300"></span><span class="bg-slate-900"></span><span class="bg-slate-300"></span>
-                    <span class="bg-slate-900"></span><span class="bg-slate-300"></span><span class="bg-slate-900"></span>
-                    <div class="absolute left-0 right-0 top-0 h-0.5 bg-cyan-400 shadow-[0_0_8px_#22d3ee] anim-scan-v"></div>
+                <div class="flex items-center justify-center gap-3 my-auto">
+                  <div class="relative w-12 h-12 rounded-lg bg-white/90 p-1.5 grid grid-cols-3 gap-0.5 overflow-hidden shrink-0">
+                    <span class="bg-slate-900 rounded-[1px]"></span><span class="bg-slate-200"></span><span class="bg-slate-900 rounded-[1px]"></span>
+                    <span class="bg-slate-200"></span><span class="bg-slate-900 rounded-[1px]"></span><span class="bg-slate-200"></span>
+                    <span class="bg-slate-900 rounded-[1px]"></span><span class="bg-slate-900 rounded-[1px]"></span><span class="bg-slate-900 rounded-[1px]"></span>
+                    <div class="absolute inset-x-0 top-0 h-0.5 bg-cyan-500 shadow-[0_0_8px_#06b6d4] anim-scan-v"></div>
                   </div>
                   <div class="space-y-1.5 text-[10px] text-cyan-100 font-mono">
-                    <div class="bg-white/10 rounded px-2 py-1 anim-pulse">QR Scan ✓</div>
-                    <div class="bg-cyan-500/25 rounded px-2 py-1">Google Form ✓</div>
+                    <div class="bg-white/10 rounded px-2 py-0.5">Menyu.pdf ↗</div>
+                    <div class="bg-cyan-500/20 rounded px-2 py-0.5 text-cyan-200">Google Form ✓</div>
                   </div>
                 </div>
                 <div class="text-center text-[10px] text-cyan-200 font-mono" data-i18n="card5_f1">Avtomatik cədvələ yazılır</div>
               </div>
               <div class="p-5">
                 <h3 data-i18n="srv5_title" class="font-bold text-lg mb-1.5">QR Menyu və Onlayn Form</h3>
-                <p data-i18n="card5_desc" class="text-sm text-muted text-slate-600 mb-3">Kafe və mağazalar üçün QR menyu, müştəri anketi və avtomatik sifariş formu.</p>
+                <p data-i18n="card5_desc" class="text-sm text-muted text-slate-600 mb-3">Kafe və mağazalar üçün QR kodlu menyular və cavabları cədvələ düşən sifariş formları.</p>
               </div>
             </div>
             <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between surface-muted">
@@ -398,14 +397,14 @@
                   <span data-i18n="card6_badge">WORD / PDF SƏNƏD</span>
                   <span data-i18n="card6_tag" class="px-2 py-0.5 rounded bg-rose-500/20 anim-badge">Sürətli</span>
                 </div>
-                <div class="bg-white/10 border border-white/15 rounded-xl p-3 space-y-2 anim-float">
-                  <div class="h-2 bg-rose-300/85 rounded anim-line"></div>
-                  <div class="h-2 bg-white/50 rounded w-5/6 anim-line anim-line-2"></div>
-                  <div class="h-2 bg-rose-200/40 rounded w-2/3 anim-line anim-line-3"></div>
+                <div class="bg-white/10 rounded-xl p-3 space-y-2 border border-white/10 my-auto">
+                  <div class="h-2 rounded bg-white/30 anim-line"></div>
+                  <div class="h-2 rounded bg-rose-300/40 anim-line anim-line-2"></div>
+                  <div class="h-2 rounded bg-white/20 anim-line anim-line-3"></div>
                 </div>
                 <div class="flex justify-between text-[10px] text-rose-200/90 font-mono">
-                  <span class="anim-pulse">PDF &harr; Word ✓</span>
                   <span data-i18n="card6_f1">Səliqəli Yığım ✓</span>
+                  <span>PDF Merge ✓</span>
                 </div>
               </div>
               <div class="p-5">
@@ -419,11 +418,10 @@
             </div>
           </div>
         </div>
-
       </div>
 
       <!-- Necə İşləyirik? -->
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-6">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
         <div class="surface bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
           <div class="text-center mb-6">
             <h2 data-i18n="how_title" class="text-xl sm:text-2xl font-bold mb-1">Necə İşləyirik?</h2>
@@ -449,8 +447,341 @@
         </div>
       </div>
 
+      <!-- Client Reviews Section (Zero Fake Reviews; Submissions go to Yahoo Mail + Local) -->
+      <div class="surface bg-white border-y border-slate-200 py-14 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+              <h2 data-i18n="rev_title" class="text-2xl font-bold">Müştəri Rəyləri</h2>
+            </div>
+            <button type="button" id="toggleReviewFormBtn" data-i18n="btn_write_rev" class="rounded-xl accent-btn px-4 py-2 text-xs sm:text-sm font-semibold transition">+ Rəy Yaz</button>
+          </div>
+
+          <form id="reviewForm" class="hidden surface-muted bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6 space-y-3">
+            <div>
+              <select id="revStars" class="w-full sm:w-56 rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                <option value="5">★★★★★ (5/5)</option>
+                <option value="4">★★★★☆ (4/5)</option>
+                <option value="3">★★★☆☆ (3/5)</option>
+                <option value="2">★★☆☆☆ (2/5)</option>
+                <option value="1">★☆☆☆☆ (1/5)</option>
+              </select>
+            </div>
+            <textarea id="revText" rows="2" data-i18n-ph="ph_rev" placeholder="Xidmət haqqında fikrinizi yazın..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+            <button type="button" id="submitReviewBtn" data-i18n="btn_send_rev" class="rounded-xl accent-btn px-4 py-2 text-xs font-semibold">Rəyi Göndər</button>
+          </form>
+          <div id="reviewEmailFallback" class="hidden surface-muted bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-6 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-3">
+            <span data-i18n="fallback_rev_msg" class="font-medium">E-poçt proqramı açılmadısa, buradan göndərin:</span>
+            <div class="flex flex-wrap gap-2">
+              <a id="revYahooLink" data-i18n="btn_open_yahoo" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-violet-600 hover:bg-violet-700 text-white px-3 py-1.5 font-semibold">Yahoo Mail ilə aç</a>
+              <button type="button" id="copyEmailRevBtn" data-i18n="btn_copy_email" class="rounded-lg bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 font-semibold">reqemsalazoffical@yahoo.com kopyala</button>
+            </div>
+          </div>
+
+          <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="max-w-3xl mx-auto py-14 px-4 sm:px-6">
+        <h2 data-i18n="faq_title" class="text-2xl font-bold text-center mb-8">Tez-tez Verilən Suallar</h2>
+        <div class="space-y-3">
+          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
+              <span data-i18n="faq2_q">Ödəniş necə edilir?</span>
+              <span class="faq-icon accent-txt font-bold">+</span>
+            </button>
+            <div data-i18n="faq2_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600">Böyük sifarişlərdə işə başlamazdan əvvəl 50% beh, iş təhvil verildikdən sonra qalan 50% bank kartına (card-to-card) ödənilir.</div>
+          </div>
+          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
+              <span data-i18n="faq3_q">Excel cədvəllərini telefonla işlətmək olurmu?</span>
+              <span class="faq-icon accent-txt font-bold">+</span>
+            </button>
+            <div data-i18n="faq3_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600">Bəli, cədvəlləri həm kompüterdə Microsoft Excel ilə, həm də telefonda Google Sheets vasitəsilə rahatlıqla istifadə edə bilərsiniz.</div>
+          </div>
+          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
+              <span data-i18n="faq4_q">Əvvəlki sifarişlərimi harada görə bilərəm?</span>
+              <span class="faq-icon accent-txt font-bold">+</span>
+            </button>
+            <div data-i18n-html="faq4_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600">Yuxarıdakı <strong>Sifarişlərim</strong> bölməsində göndərdiyiniz bütün sifarişlərin tarixçəsini, statusunu və qeydlərini görə bilərsiniz.</div>
+          </div>
+          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
+              <span data-i18n="faq5_q">Sifariş neçə günə hazır olur?</span>
+              <span class="faq-icon accent-txt font-bold">+</span>
+            </button>
+            <div data-i18n="faq5_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600">CV və sənəd işləri 24 saat ərzində, Excel cədvəlləri və QR menyular 1–2 iş gününə, 1 səhifəlik biznes saytları isə 2–3 iş gününə təhvil verilir. Təcili sifarişlər növbəsiz icra olunur.</div>
+          </div>
+          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
+              <span data-i18n="faq6_q">İş təhvil verildikdən sonra düzəliş etmək olurmu?</span>
+              <span class="faq-icon accent-txt font-bold">+</span>
+            </button>
+            <div data-i18n="faq6_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600">Bəli, təhvil verildikdən sonra kiçik mətn, rəng və ya formul düzəlişləri ödənişsiz edilir ki, nəticə tam istədiyiniz kimi olsun.</div>
+          </div>
+          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
+              <span data-i18n="faq7_q">Biznes saytı üçün aylıq ödəniş varmı?</span>
+              <span class="faq-icon accent-txt font-bold">+</span>
+            </button>
+            <div data-i18n="faq7_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600">Xeyr, 1 səhifəlik saytlar pulsuz hostinq üzərində və ya hazır fayl şəklində təhvil verilir — siz yalnız bir dəfə hazırlanma haqqını ödəyirsiniz, aylıq məcburi ödəniş yoxdur.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: XİDMƏTLƏR -->
+    <section id="view-services" class="page-view hidden max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 data-i18n="srv_page_title" class="text-2xl sm:text-3xl font-bold mb-2">Xidmətlər və Qiymətlər</h2>
+          <p data-i18n="srv_page_sub" class="text-muted text-slate-600 text-sm sm:text-base">Axtarış edin və ya kateqoriyaya görə süzün.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="serviceSearch" type="text" data-i18n-ph="ph_search_srv" placeholder="Xidmət axtar..." class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs sm:text-sm" />
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white transition" data-i18n="flt_all">Hamısı</button>
+          <button type="button" data-filter="biznes" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition" data-i18n="flt_biz">Biznes</button>
+          <button type="button" data-filter="ferdi" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition" data-i18n="flt_ind">Fərdi</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <!-- Service 1: Excel / Sheets (Animated) -->
+        <div data-category="biznes" data-title="excel google sheets ucot cedvel satis xerc" class="service-card surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="h-40 bg-gradient-to-br from-blue-950 to-slate-900 p-4 flex flex-col justify-between anim-shimmer">
+              <div class="flex items-center justify-between text-[11px] text-blue-200 font-semibold">
+                <span data-i18n="card1_badge">SATIŞ VƏ XƏRC CƏDVƏLİ</span>
+                <span data-i18n="card1_tag" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 anim-badge">+Avto Cəm</span>
+              </div>
+              <div class="flex items-end gap-2 h-16 px-2">
+                <div class="w-1/4 bg-blue-500/70 rounded-t-md h-8 anim-bar"></div>
+                <div class="w-1/4 bg-emerald-400/80 rounded-t-md h-14 anim-bar anim-bar-2"></div>
+                <div class="w-1/4 bg-sky-400/80 rounded-t-md h-10 anim-bar anim-bar-3"></div>
+                <div class="w-1/4 bg-emerald-500 rounded-t-md h-16 anim-bar anim-bar-4"></div>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[10px] text-slate-300 font-mono">
+                <div data-i18n="card1_inc" class="bg-white/5 rounded px-2 py-1">Gəlir: ₼</div>
+                <div data-i18n="card1_exp" class="bg-white/5 rounded px-2 py-1">Xərc: ₼</div>
+                <div data-i18n="card1_prof" class="bg-emerald-500/20 text-emerald-300 rounded px-2 py-1">Qazanc ✓</div>
+              </div>
+            </div>
+            <div class="p-6 pb-4">
+              <span class="inline-block text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md mb-2.5" data-i18n="flt_biz">Biznes</span>
+              <h3 data-i18n="srv1_title" class="text-lg font-bold mb-2">Excel / Google Sheets Uçotu</h3>
+              <p data-i18n="card1_desc" class="text-sm text-muted text-slate-600 mb-4">Mağaza, anbar, kurs və ya şəxsi bizneslər üçün avtomatik hesablayan cədvəl sistemləri.</p>
+              <ul class="text-sm space-y-1.5">
+                <li data-i18n="srv1_li1">• Gəlir, xərc və xalis qazanc paneli</li>
+                <li data-i18n="srv1_li2">• Səhvsiz formullar və açılan siyahılar</li>
+                <li data-i18n="srv1_li3">• 1–2 iş gününə təhvil</li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="price-tag text-lg font-bold accent-txt" data-azn="15–45 AZN" data-usd="$9–$26" data-eur="€8–€25">15–45 AZN</span>
+            <button type="button" data-service="Excel / Google Sheets Uçot Cədvəli" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
+          </div>
+        </div>
+
+        <!-- Service 2: 1-Page Business Website (Animated) -->
+        <div data-category="biznes" data-title="sayt veb biznes kataloq landing page" class="service-card surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="h-40 bg-gradient-to-br from-slate-900 to-indigo-950 p-4 flex flex-col justify-between anim-shimmer">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="ml-2 text-[10px] text-slate-400 font-mono">reqemsalaz.site</span>
+              </div>
+              <div class="space-y-2 my-auto">
+                <div class="h-2.5 w-2/3 rounded bg-white/20 anim-line"></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="h-9 rounded-lg bg-blue-500/20 border border-blue-400/30 anim-float"></div>
+                  <div class="h-9 rounded-lg bg-emerald-500/20 border border-emerald-400/30 anim-float" style="animation-delay:0.8s"></div>
+                </div>
+              </div>
+              <div class="text-right">
+                <span data-i18n="card2_wa" class="inline-block px-3 py-1 rounded-full bg-emerald-500 text-white text-[11px] font-semibold anim-pulse shadow-lg shadow-emerald-500/30">WhatsApp Sifariş</span>
+              </div>
+            </div>
+            <div class="p-6 pb-4">
+              <span class="inline-block text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md mb-2.5" data-i18n="flt_biz">Biznes</span>
+              <h3 data-i18n="srv2_title" class="text-lg font-bold mb-2">1 Səhifəlik Biznes Saytı</h3>
+              <p data-i18n="srv2_full_desc" class="text-sm text-muted text-slate-600 mb-4">Məhsul kataloqu, xidmət siyahısı və birbaşa WhatsApp sifariş düyməsi olan müasir sayt.</p>
+              <ul class="text-sm space-y-1.5">
+                <li data-i18n="srv2_li1">• Telefon və kompüterə tam uyğun</li>
+                <li data-i18n="srv2_li2">• Məhsul kartları və qiymət siyahısı</li>
+                <li data-i18n="srv2_li3">• 2–3 iş gününə təhvil</li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="price-tag text-lg font-bold accent-txt" data-azn="25–55 AZN" data-usd="$15–$32" data-eur="€14–€30">25–55 AZN</span>
+            <button type="button" data-service="1 Səhifəlik Biznes / Kataloq Saytı" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
+          </div>
+        </div>
+
+        <!-- Service 3: CV & Translation (Animated) -->
+        <div data-category="ferdi" data-title="cv tercume sened word pdf ingilis rus" class="service-card surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="h-40 bg-gradient-to-br from-amber-950 to-slate-900 p-4 flex flex-col justify-between anim-shimmer">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-amber-200">
+                <span data-i18n="card3_badge">PEŞƏKAR CV &amp; TƏRCÜMƏ</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 anim-badge">AZ / RU / EN</span>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3 space-y-2 border border-white/10">
+                <div class="flex items-center gap-2">
+                  <div class="w-6 h-6 rounded-full bg-amber-400/80 shrink-0"></div>
+                  <div class="h-2.5 w-1/2 rounded bg-white/30"></div>
+                </div>
+                <div class="h-2 rounded bg-white/25 anim-line"></div>
+                <div class="h-2 rounded bg-amber-300/40 anim-line anim-line-2"></div>
+              </div>
+              <div class="flex justify-between text-[10px] text-amber-200/90 font-mono">
+                <span>Word (.docx) ✓</span>
+                <span>PDF ✓</span>
+              </div>
+            </div>
+            <div class="p-6 pb-4">
+              <span class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md mb-2.5" data-i18n="flt_ind">Fərdi</span>
+              <h3 data-i18n="srv3_title" class="text-lg font-bold mb-2">Peşəkar CV və Tərcümə</h3>
+              <p data-i18n="srv3_full_desc" class="text-sm text-muted text-slate-600 mb-4">İş müraciətləri üçün peşəkar CV hazırlanması, mətn redaktəsi və dillər arası tərcümə.</p>
+              <ul class="text-sm space-y-1.5">
+                <li data-i18n="srv3_li1">• AZ / RU / EN dillərində</li>
+                <li data-i18n="srv3_li2">• Word (.docx) və PDF formatda</li>
+                <li data-i18n="srv3_li3">• 24 saat ərzində təhvil</li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="price-tag text-lg font-bold accent-txt" data-azn="8–20 AZN" data-usd="$5–$12" data-eur="€4–€11">8–20 AZN</span>
+            <button type="button" data-service="Peşəkar CV / Mətn Tərcüməsi" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
+          </div>
+        </div>
+
+        <!-- Service 4: Presentation / Slides (Animated) -->
+        <div data-category="biznes" data-title="powerpoint pptx pdf teqdimat slayd prezentasiya presentation" class="service-card surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="h-40 bg-gradient-to-br from-violet-950 to-slate-900 p-4 flex flex-col justify-between anim-shimmer">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-violet-200">
+                <span data-i18n="card4_badge">TƏQDİMAT &amp; SLAYD</span>
+                <span data-i18n="card4_tag" class="px-2 py-0.5 rounded bg-violet-500/20 anim-badge">PPTX / PDF</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 items-center my-auto">
+                <div class="h-12 rounded-lg bg-white/10 border border-white/15 p-1.5 flex flex-col justify-center gap-1 anim-slide-1">
+                  <div class="h-1.5 w-3/4 bg-violet-400/70 rounded"></div>
+                  <div class="h-1.5 w-full bg-white/25 rounded"></div>
+                </div>
+                <div class="h-12 rounded-lg bg-white/10 border border-white/15 p-1.5 flex flex-col justify-center gap-1 anim-slide-2">
+                  <div class="h-1.5 w-2/3 bg-sky-400/70 rounded"></div>
+                  <div class="h-1.5 w-5/6 bg-white/25 rounded"></div>
+                </div>
+                <div class="h-12 rounded-lg bg-white/10 border border-white/15 p-1.5 flex flex-col justify-center gap-1 anim-slide-3">
+                  <div class="h-1.5 w-3/4 bg-emerald-400/70 rounded"></div>
+                  <div class="h-1.5 w-full bg-white/25 rounded"></div>
+                </div>
+              </div>
+              <div class="flex justify-between text-[10px] text-violet-200/90 font-mono">
+                <span data-i18n="card4_f1">İnfoqrafika ✓</span>
+                <span data-i18n="card4_f2">Hazır Dizayn ✓</span>
+              </div>
+            </div>
+            <div class="p-6 pb-4">
+              <span class="inline-block text-xs font-semibold uppercase tracking-wider text-violet-700 bg-violet-50 px-2.5 py-1 rounded-md mb-2.5" data-i18n="flt_biz">Biznes</span>
+              <h3 data-i18n="srv4_title" class="text-lg font-bold mb-2">Təqdimat (Slayd) Hazırlanması</h3>
+              <p data-i18n="srv4_full_desc" class="text-sm text-muted text-slate-600 mb-4">Biznes plan, şirkət tanıtımı və dərs üçün infoqrafikalı müasir PowerPoint və PDF slaydları.</p>
+              <ul class="text-sm space-y-1.5">
+                <li data-i18n="srv4_li1">• Müasir korporativ və ya təhsil dizaynı</li>
+                <li data-i18n="srv4_li2">• Qrafiklər, cədvəllər və ikonalar</li>
+                <li data-i18n="srv4_li3">• PowerPoint (.pptx) və PDF formatda</li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="price-tag text-lg font-bold accent-txt" data-azn="15–35 AZN" data-usd="$9–$21" data-eur="€8–€19">15–35 AZN</span>
+            <button type="button" data-service="PowerPoint / PDF Təqdimat" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
+          </div>
+        </div>
+
+        <!-- Service 5: QR Menu & Forms (Animated) -->
+        <div data-category="biznes" data-title="qr menyu menu form anket google forms sifaris" class="service-card surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="h-40 bg-gradient-to-br from-cyan-950 to-slate-900 p-4 flex flex-col justify-between anim-shimmer">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-cyan-200">
+                <span data-i18n="card5_badge">QR MENYU &amp; ANKET</span>
+                <span data-i18n="card5_tag" class="px-2 py-0.5 rounded bg-cyan-500/20 anim-badge">Onlayn</span>
+              </div>
+              <div class="flex items-center justify-center gap-3 my-auto">
+                <div class="relative w-12 h-12 rounded-lg bg-white/90 p-1.5 grid grid-cols-3 gap-0.5 overflow-hidden shrink-0">
+                  <span class="bg-slate-900 rounded-[1px]"></span><span class="bg-slate-200"></span><span class="bg-slate-900 rounded-[1px]"></span>
+                  <span class="bg-slate-200"></span><span class="bg-slate-900 rounded-[1px]"></span><span class="bg-slate-200"></span>
+                  <span class="bg-slate-900 rounded-[1px]"></span><span class="bg-slate-900 rounded-[1px]"></span><span class="bg-slate-900 rounded-[1px]"></span>
+                  <div class="absolute inset-x-0 top-0 h-0.5 bg-cyan-500 shadow-[0_0_8px_#06b6d4] anim-scan-v"></div>
+                </div>
+                <div class="space-y-1 text-[10px] text-cyan-100 font-mono">
+                  <div class="bg-white/10 rounded px-2 py-0.5">Menyu.pdf ↗</div>
+                  <div class="bg-cyan-500/20 rounded px-2 py-0.5 text-cyan-200">Google Form ✓</div>
+                </div>
+              </div>
+              <div class="text-center text-[10px] text-cyan-200 font-mono" data-i18n="card5_f1">Avtomatik cədvələ yazılır</div>
+            </div>
+            <div class="p-6 pb-4">
+              <span class="inline-block text-xs font-semibold uppercase tracking-wider text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-md mb-2.5" data-i18n="flt_biz">Biznes</span>
+              <h3 data-i18n="srv5_title" class="text-lg font-bold mb-2">QR Menyu və Onlayn Form</h3>
+              <p data-i18n="srv5_full_desc" class="text-sm text-muted text-slate-600 mb-4">Restoran, kafe və mağazalar üçün QR kodlu menyu və Google Forms / cədvəl inteqrasiyası.</p>
+              <ul class="text-sm space-y-1.5">
+                <li data-i18n="srv5_li1">• Çap üçün hazır yüksək keyfiyyətli QR kod</li>
+                <li data-i18n="srv5_li2">• Cavablar avtomatik Excel/Sheets-ə düşür</li>
+                <li data-i18n="srv5_li3">• 1–2 iş gününə təhvil</li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="price-tag text-lg font-bold accent-txt" data-azn="12–30 AZN" data-usd="$7–$18" data-eur="€7–€17">12–30 AZN</span>
+            <button type="button" data-service="QR Menyu və Onlayn Sifariş Formu" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
+          </div>
+        </div>
+
+        <!-- Service 6: Word / PDF Document Editing (Animated) -->
+        <div data-category="ferdi" data-title="pdf word sened yigim redakte skan document" class="service-card surface bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="h-40 bg-gradient-to-br from-rose-950 to-slate-900 p-4 flex flex-col justify-between anim-shimmer">
+              <div class="flex items-center justify-between text-[11px] font-semibold text-rose-200">
+                <span data-i18n="card6_badge">WORD / PDF SƏNƏD</span>
+                <span data-i18n="card6_tag" class="px-2 py-0.5 rounded bg-rose-500/20 anim-badge">Sürətli</span>
+              </div>
+              <div class="bg-white/10 rounded-xl p-3 space-y-2 border border-white/10 my-auto">
+                <div class="h-2 rounded bg-white/30 anim-line"></div>
+                <div class="h-2 rounded bg-rose-300/40 anim-line anim-line-2"></div>
+                <div class="h-2 rounded bg-white/20 anim-line anim-line-3"></div>
+              </div>
+              <div class="flex justify-between text-[10px] text-rose-200/90 font-mono">
+                <span data-i18n="card6_f1">Səliqəli Yığım ✓</span>
+                <span>PDF Merge ✓</span>
+              </div>
+            </div>
+            <div class="p-6 pb-4">
+              <span class="inline-block text-xs font-semibold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md mb-2.5" data-i18n="flt_ind">Fərdi</span>
+              <h3 data-i18n="srv6_title" class="text-lg font-bold mb-2">Sənəd Yığımı və PDF Redaktə</h3>
+              <p data-i18n="srv6_full_desc" class="text-sm text-muted text-slate-600 mb-4">Şəkil və skan olunmuş mətnlərin Word-ə köçürülməsi, PDF birləşdirmə və rəsmi sənəd tərtibatı.</p>
+              <ul class="text-sm space-y-1.5">
+                <li data-i18n="srv6_li1">• Səhvsiz yığım və səliqəli cədvəllər</li>
+                <li data-i18n="srv6_li2">• PDF birləşdirmə, bölmə və düzəliş</li>
+                <li data-i18n="srv6_li3">• 24 saat ərzində təhvil</li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-slate-200 flex items-center justify-between">
+            <span class="price-tag text-lg font-bold accent-txt" data-azn="5–15 AZN" data-usd="$3–$9" data-eur="€3–€8">5–15 AZN</span>
+            <button type="button" data-service="Sənəd Yığımı və PDF Redaktə" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Portfolio / İş Nümunələri -->
-      <div class="max-w-6xl mx-auto py-14 px-4 sm:px-6">
+      <div class="pt-14">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <h2 data-i18n="port_title" class="text-2xl sm:text-3xl font-bold mb-2">Hazır İş Nümunələri</h2>
           <p data-i18n="port_sub" class="text-sm text-muted text-slate-600">Müştərilər üçün hazırladığımız real sistem və dizayn nümunələrinə baxın.</p>
@@ -584,208 +915,6 @@
         </div>
       </div>
 
-      <!-- Client Reviews Section (Zero Fake Reviews; Submissions go to Yahoo Mail + Local) -->
-      <div class="surface bg-white border-y border-slate-200 py-14 px-4 sm:px-6">
-        <div class="max-w-5xl mx-auto">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <div>
-              <h2 data-i18n="rev_title" class="text-2xl font-bold">Müştəri Rəyləri</h2>
-            </div>
-            <button type="button" id="toggleReviewFormBtn" data-i18n="btn_write_rev" class="rounded-xl accent-btn px-4 py-2 text-xs sm:text-sm font-semibold transition">+ Rəy Yaz</button>
-          </div>
-
-          <form id="reviewForm" class="hidden surface-muted bg-slate-50 border border-slate-200 rounded-2xl p-5 mb-6 space-y-3">
-            <div>
-              <select id="revStars" class="w-full sm:w-56 rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-                <option value="5">★★★★★ (5/5)</option>
-                <option value="4">★★★★☆ (4/5)</option>
-                <option value="3">★★★☆☆ (3/5)</option>
-                <option value="2">★★☆☆☆ (2/5)</option>
-                <option value="1">★☆☆☆☆ (1/5)</option>
-              </select>
-            </div>
-            <textarea id="revText" rows="2" data-i18n-ph="ph_rev" placeholder="Xidmət haqqında fikrinizi yazın..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
-            <button type="button" id="submitReviewBtn" data-i18n="btn_send_rev" class="rounded-xl accent-btn px-4 py-2 text-xs font-semibold">Rəyi Göndər</button>
-          </form>
-          <div id="reviewEmailFallback" class="hidden surface-muted bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-6 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-3">
-            <span data-i18n="fallback_rev_msg" class="font-medium">E-poçt proqramı açılmadısa, buradan göndərin:</span>
-            <div class="flex flex-wrap gap-2">
-              <a id="revYahooLink" data-i18n="btn_open_yahoo" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-violet-600 hover:bg-violet-700 text-white px-3 py-1.5 font-semibold">Yahoo Mail ilə aç</a>
-              <button type="button" id="copyEmailRevBtn" data-i18n="btn_copy_email" class="rounded-lg bg-slate-800 hover:bg-slate-900 text-white px-3 py-1.5 font-semibold">reqemsalazoffical@yahoo.com kopyala</button>
-            </div>
-          </div>
-
-          <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
-        </div>
-      </div>
-
-      <!-- FAQ Accordion -->
-      <div class="max-w-3xl mx-auto py-14 px-4 sm:px-6">
-        <h2 data-i18n="faq_title" class="text-2xl font-bold text-center mb-8">Tez-tez Verilən Suallar</h2>
-        <div class="space-y-3">
-          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
-              <span data-i18n="faq2_q">Ödəniş necə edilir?</span>
-              <span class="faq-icon accent-txt font-bold">+</span>
-            </button>
-            <div data-i18n="faq2_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600">Böyük sifarişlərdə işə başlamazdan əvvəl 50% beh, iş təhvil verildikdən sonra qalan 50% bank kartına (card-to-card) ödənilir.</div>
-          </div>
-          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
-              <span data-i18n="faq3_q">Excel cədvəllərini telefonla işlətmək olurmu?</span>
-              <span class="faq-icon accent-txt font-bold">+</span>
-            </button>
-            <div data-i18n="faq3_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600">Bəli, cədvəlləri həm kompüterdə Microsoft Excel ilə, həm də telefonda Google Sheets vasitəsilə rahatlıqla istifadə edə bilərsiniz.</div>
-          </div>
-          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
-              <span data-i18n="faq4_q">Əvvəlki sifarişlərimi harada görə bilərəm?</span>
-              <span class="faq-icon accent-txt font-bold">+</span>
-            </button>
-            <div data-i18n-html="faq4_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600">Yuxarıdakı <strong>Sifarişlərim</strong> bölməsində göndərdiyiniz bütün sifarişlərin tarixçəsini, statusunu və qeydlərini görə bilərsiniz.</div>
-          </div>
-          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
-              <span data-i18n="faq5_q">Sifariş neçə günə hazır olur?</span>
-              <span class="faq-icon accent-txt font-bold">+</span>
-            </button>
-            <div data-i18n="faq5_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600">CV və sənəd işləri 24 saat ərzində, Excel cədvəlləri və QR menyular 1–2 iş gününə, 1 səhifəlik biznes saytları isə 2–3 iş gününə təhvil verilir. Təcili sifarişlər növbəsiz icra olunur.</div>
-          </div>
-          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
-              <span data-i18n="faq6_q">İş təhvil verildikdən sonra düzəliş etmək olurmu?</span>
-              <span class="faq-icon accent-txt font-bold">+</span>
-            </button>
-            <div data-i18n="faq6_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600">Bəli, təhvil verildikdən sonra kiçik mətn, rəng və ya formul düzəlişləri ödənişsiz edilir ki, nəticə tam istədiyiniz kimi olsun.</div>
-          </div>
-          <div class="faq-item surface bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full flex items-center justify-between px-5 py-4 text-left font-semibold hover:opacity-80">
-              <span data-i18n="faq7_q">Biznes saytı üçün aylıq ödəniş varmı?</span>
-              <span class="faq-icon accent-txt font-bold">+</span>
-            </button>
-            <div data-i18n="faq7_a" class="faq-body hidden px-5 pb-4 text-sm text-muted text-slate-600">Xeyr, 1 səhifəlik saytlar pulsuz hostinq üzərində və ya hazır fayl şəklində təhvil verilir — siz yalnız bir dəfə hazırlanma haqqını ödəyirsiniz, aylıq məcburi ödəniş yoxdur.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 2: XİDMƏTLƏR -->
-    <section id="view-services" class="page-view hidden max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <h2 data-i18n="srv_page_title" class="text-2xl sm:text-3xl font-bold mb-2">Xidmətlər və Qiymətlər</h2>
-          <p data-i18n="srv_page_sub" class="text-muted text-slate-600 text-sm sm:text-base">Axtarış edin və ya kateqoriyaya görə süzün.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <input id="serviceSearch" type="text" data-i18n-ph="ph_search_srv" placeholder="Xidmət axtar..." class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs sm:text-sm" />
-          <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white transition" data-i18n="flt_all">Hamısı</button>
-          <button type="button" data-filter="biznes" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition" data-i18n="flt_biz">Biznes</button>
-          <button type="button" data-filter="ferdi" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition" data-i18n="flt_ind">Fərdi</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-        <div data-category="biznes" data-title="excel google sheets ucot cedvel satis xerc" class="service-card surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md mb-3" data-i18n="flt_biz">Biznes</span>
-            <h3 data-i18n="srv1_title" class="text-lg font-bold mb-2">Excel / Google Sheets Uçotu</h3>
-            <p data-i18n="card1_desc" class="text-sm text-muted text-slate-600 mb-4">Mağaza, anbar, kurs və ya şəxsi bizneslər üçün avtomatik hesablayan cədvəl sistemləri.</p>
-            <ul class="text-sm space-y-2 mb-6">
-              <li data-i18n="srv1_li1">• Gəlir, xərc və xalis qazanc paneli</li>
-              <li data-i18n="srv1_li2">• Səhvsiz formullar və açılan siyahılar</li>
-              <li data-i18n="srv1_li3">• 1–2 iş gününə təhvil</li>
-            </ul>
-          </div>
-          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
-            <span class="price-tag text-lg font-bold accent-txt" data-azn="15–45 AZN" data-usd="$9–$26" data-eur="€8–€25">15–45 AZN</span>
-            <button type="button" data-service="Excel / Google Sheets Uçot Cədvəli" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
-          </div>
-        </div>
-
-        <div data-category="biznes" data-title="sayt veb biznes kataloq landing page" class="service-card surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md mb-3" data-i18n="flt_biz">Biznes</span>
-            <h3 data-i18n="srv2_title" class="text-lg font-bold mb-2">1 Səhifəlik Biznes Saytı</h3>
-            <p data-i18n="srv2_full_desc" class="text-sm text-muted text-slate-600 mb-4">Məhsul kataloqu, xidmət siyahısı və birbaşa WhatsApp sifariş düyməsi olan müasir sayt.</p>
-            <ul class="text-sm space-y-2 mb-6">
-              <li data-i18n="srv2_li1">• Telefon və kompüterə tam uyğun</li>
-              <li data-i18n="srv2_li2">• Məhsul kartları və qiymət siyahısı</li>
-              <li data-i18n="srv2_li3">• 2–3 iş gününə təhvil</li>
-            </ul>
-          </div>
-          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
-            <span class="price-tag text-lg font-bold accent-txt" data-azn="25–55 AZN" data-usd="$15–$32" data-eur="€14–€30">25–55 AZN</span>
-            <button type="button" data-service="1 Səhifəlik Biznes / Kataloq Saytı" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
-          </div>
-        </div>
-
-        <div data-category="ferdi" data-title="cv tercume sened word pdf ingilis rus" class="service-card surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md mb-3" data-i18n="flt_ind">Fərdi</span>
-            <h3 data-i18n="srv3_title" class="text-lg font-bold mb-2">Peşəkar CV və Tərcümə</h3>
-            <p data-i18n="srv3_full_desc" class="text-sm text-muted text-slate-600 mb-4">İş müraciətləri üçün peşəkar CV hazırlanması, mətn redaktəsi və dillər arası tərcümə.</p>
-            <ul class="text-sm space-y-2 mb-6">
-              <li data-i18n="srv3_li1">• AZ / RU / EN dillərində</li>
-              <li data-i18n="srv3_li2">• Word (.docx) və PDF formatda</li>
-              <li data-i18n="srv3_li3">• 24 saat ərzində təhvil</li>
-            </ul>
-          </div>
-          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
-            <span class="price-tag text-lg font-bold accent-txt" data-azn="8–20 AZN" data-usd="$5–$12" data-eur="€4–€11">8–20 AZN</span>
-            <button type="button" data-service="Peşəkar CV / Mətn Tərcüməsi" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
-          </div>
-        </div>
-        <div data-category="biznes" data-title="powerpoint pptx pdf teqdimat slayd prezentasiya presentation" class="service-card surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-violet-700 bg-violet-50 px-2.5 py-1 rounded-md mb-3" data-i18n="flt_biz">Biznes</span>
-            <h3 data-i18n="srv4_title" class="text-lg font-bold mb-2">Təqdimat (Slayd) Hazırlanması</h3>
-            <p data-i18n="srv4_full_desc" class="text-sm text-muted text-slate-600 mb-4">Biznes plan, şirkət tanıtımı və dərs üçün infoqrafikalı müasir PowerPoint və PDF slaydları.</p>
-            <ul class="text-sm space-y-2 mb-6">
-              <li data-i18n="srv4_li1">• Müasir korporativ və ya təhsil dizaynı</li>
-              <li data-i18n="srv4_li2">• Qrafiklər, cədvəllər və ikonalar</li>
-              <li data-i18n="srv4_li3">• PowerPoint (.pptx) və PDF formatda</li>
-            </ul>
-          </div>
-          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
-            <span class="price-tag text-lg font-bold accent-txt" data-azn="15–35 AZN" data-usd="$9–$21" data-eur="€8–€19">15–35 AZN</span>
-            <button type="button" data-service="PowerPoint / PDF Təqdimat" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
-          </div>
-        </div>
-
-        <div data-category="biznes" data-title="qr menyu menu form anket google forms sifaris" class="service-card surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-md mb-3" data-i18n="flt_biz">Biznes</span>
-            <h3 data-i18n="srv5_title" class="text-lg font-bold mb-2">QR Menyu və Onlayn Form</h3>
-            <p data-i18n="srv5_full_desc" class="text-sm text-muted text-slate-600 mb-4">Restoran, kafe və mağazalar üçün QR kodlu menyu və Google Forms / cədvəl inteqrasiyası.</p>
-            <ul class="text-sm space-y-2 mb-6">
-              <li data-i18n="srv5_li1">• Çap üçün hazır yüksək keyfiyyətli QR kod</li>
-              <li data-i18n="srv5_li2">• Cavablar avtomatik Excel/Sheets-ə düşür</li>
-              <li data-i18n="srv5_li3">• 1–2 iş gününə təhvil</li>
-            </ul>
-          </div>
-          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
-            <span class="price-tag text-lg font-bold accent-txt" data-azn="12–30 AZN" data-usd="$7–$18" data-eur="€7–€17">12–30 AZN</span>
-            <button type="button" data-service="QR Menyu və Onlayn Sifariş Formu" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
-          </div>
-        </div>
-
-        <div data-category="ferdi" data-title="pdf word sened yigim redakte skan document" class="service-card surface bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md mb-3" data-i18n="flt_ind">Fərdi</span>
-            <h3 data-i18n="srv6_title" class="text-lg font-bold mb-2">Sənəd Yığımı və PDF Redaktə</h3>
-            <p data-i18n="srv6_full_desc" class="text-sm text-muted text-slate-600 mb-4">Şəkil və skan olunmuş mətnlərin Word-ə köçürülməsi, PDF birləşdirmə və rəsmi sənəd tərtibatı.</p>
-            <ul class="text-sm space-y-2 mb-6">
-              <li data-i18n="srv6_li1">• Səhvsiz yığım və səliqəli cədvəllər</li>
-              <li data-i18n="srv6_li2">• PDF birləşdirmə, bölmə və düzəliş</li>
-              <li data-i18n="srv6_li3">• 24 saat ərzində təhvil</li>
-            </ul>
-          </div>
-          <div class="pt-4 border-t border-slate-200 flex items-center justify-between">
-            <span class="price-tag text-lg font-bold accent-txt" data-azn="5–15 AZN" data-usd="$3–$9" data-eur="€3–€8">5–15 AZN</span>
-            <button type="button" data-service="Sənəd Yığımı və PDF Redaktə" class="select-service-btn rounded-lg accent-btn text-sm font-semibold px-4 py-2 transition" data-i18n="btn_choose">Seç</button>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- PAGE 3: SİFARİŞ -->
@@ -808,6 +937,11 @@
               <option value="QR Menyu və Onlayn Sifariş Formu" data-i18n="srv5_full_title">QR Menyu və Onlayn Sifariş Formu</option>
               <option value="Sənəd Yığımı və PDF Redaktə" data-i18n="srv6_full_title">Sənəd Yığımı və PDF Redaktə</option>
             </select>
+          </div>
+
+          <div id="guestNameWrap">
+            <label for="guestClientName" data-i18n="lbl_guest_name" class="block text-sm font-medium mb-1">Adınız <span class="text-rose-500">*</span></label>
+            <input id="guestClientName" type="text" data-i18n-ph="ph_guest_name" placeholder="Məsələn: Əli" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1234,6 +1368,7 @@
         toast_ords_cleared: 'Sifariş tarixçəsi təmizləndi.', toast_link_copied: 'Saytın linki kopyalandı!',
         default_client: 'Müştəri', default_details: 'Ətraflı məlumatı yazışmada bölüşəcəyəm.',
         wa_greeting: 'Salam! Mən', wa_srv: 'Xidmət', wa_dur: 'Müddət', wa_note: 'Qeyd',
+        lbl_guest_name: 'Adınız *', ph_guest_name: 'Məsələn: Əli', err_guest_name: 'Zəhmət olmasa adınızı yazın!',
         hero_cta_order: '🚀 İndi Sifariş Ver',
         hero_cta_wa: '💬 WhatsApp-la Yaz',
         trust_1: '⚡ 24–48 saat təhvil',
@@ -1343,6 +1478,7 @@
         toast_ords_cleared: 'История заказов очищена.', toast_link_copied: 'Ссылка на сайт скопирована!',
         default_client: 'Клиент', default_details: 'Подробности расскажу в переписке.',
         wa_greeting: 'Здравствуйте! Меня зовут', wa_srv: 'Услуга', wa_dur: 'Срок', wa_note: 'Примечание',
+        lbl_guest_name: 'Ваше имя *', ph_guest_name: 'Например: Али', err_guest_name: 'Пожалуйста, введите ваше имя!',
         hero_cta_order: '🚀 Заказать сейчас',
         hero_cta_wa: '💬 Написать в WhatsApp',
         trust_1: '⚡ Сдача за 24–48 часов',
@@ -1452,6 +1588,7 @@
         toast_ords_cleared: 'Order history cleared.', toast_link_copied: 'Website link copied!',
         default_client: 'Client', default_details: 'I will share details in the chat.',
         wa_greeting: 'Hello! My name is', wa_srv: 'Service', wa_dur: 'Timeline', wa_note: 'Note',
+        lbl_guest_name: 'Your Name *', ph_guest_name: 'e.g. Ali', err_guest_name: 'Please enter your name!',
         hero_cta_order: '🚀 Order Now',
         hero_cta_wa: '💬 Message on WhatsApp',
         trust_1: '⚡ 24–48h delivery',
@@ -1593,12 +1730,11 @@
     const reviewForm = document.getElementById('reviewForm');
     function renderReviews() {
       if (reviews.length === 0) {
-        reviewsGrid.innerHTML = `
-          <div class="md:col-span-3 surface-muted bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center text-sm text-muted text-slate-600">
-            ${t('empty_rev')}
-          </div>`;
+        reviewsGrid.innerHTML = '';
+        reviewsGrid.classList.add('hidden');
         return;
       }
+      reviewsGrid.classList.remove('hidden');
       const myGuestKey = safeLoad('reqemsal_az_guest_rev_key', '');
       const listToShow = isAdmin ? reviews : reviews.slice(0, 6);
       reviewsGrid.innerHTML = listToShow.map((r) => {
@@ -1867,6 +2003,8 @@
       }
       const vipOrderBanner = document.getElementById('vipOrderBanner');
       if (vipOrderBanner) vipOrderBanner.classList.toggle('hidden', !isVip);
+      const guestNameWrap = document.getElementById('guestNameWrap');
+      if (guestNameWrap) guestNameWrap.classList.toggle('hidden', !!currentUser);
       if (typeof updateVipPricesAndUrgency === 'function') updateVipPricesAndUrgency();
       renderAdminUsers();
       if (typeof renderReviews === 'function' && document.getElementById('reviewsGrid')) renderReviews();
@@ -2425,7 +2563,8 @@
     async function recordOrder() {
       const now = new Date();
       const dateStr = now.toLocaleDateString('az-AZ') + ' ' + now.toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' });
-      const baseName = currentUser ? currentUser.name : t('default_client');
+      const gName = document.getElementById('guestClientName');
+      const baseName = currentUser ? currentUser.name : ((gName && gName.value.trim()) || t('default_client'));
       const finalName = isVip ? `👑 [VIP] ${baseName}` : baseName;
       const phone = (clientPhone ? clientPhone.value : '').trim();
       let newOrder = {
@@ -2499,15 +2638,31 @@
       return false;
     }
 
+    function validateOrderGuestName() {
+      if (currentUser) return true;
+      const gName = document.getElementById('guestClientName');
+      const val = (gName ? gName.value : '').trim();
+      if (val.length < 2) {
+        if (gName) {
+          gName.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+          gName.focus();
+          setTimeout(() => gName.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200'), 2500);
+        }
+        showToast(t('err_guest_name'));
+        return false;
+      }
+      return true;
+    }
+
     sendOrderEmailBtn.addEventListener('click', async (e) => {
       e.preventDefault();
-      if (!requireLoginForOrder()) return;
-      if (!validateOrderPhone() || !validateOrderDetails()) return;
+      if (!validateOrderGuestName() || !validateOrderPhone() || !validateOrderDetails()) return;
       const origText = sendOrderEmailBtn.textContent;
       sendOrderEmailBtn.textContent = t('btn_sending');
       sendOrderEmailBtn.classList.add('opacity-70', 'pointer-events-none');
       await recordOrder();
-      const baseName = currentUser ? currentUser.name : t('default_client');
+      const gName = document.getElementById('guestClientName');
+      const baseName = currentUser ? currentUser.name : ((gName && gName.value.trim()) || t('default_client'));
       const name = isVip ? `👑 [VIP] ${baseName}` : baseName;
       const service = serviceSelect.options[serviceSelect.selectedIndex]?.text || serviceSelect.value;
       const urgency = urgencySelect.options[urgencySelect.selectedIndex]?.text || urgencySelect.value;
@@ -2527,11 +2682,12 @@
       updatePreview();
       showToast(t('toast_email_sent'));
     });
-    waLink.addEventListener('click', (e) => { if (!validateOrderPhone() || !validateOrderDetails()) { e.preventDefault(); return; } recordOrder(); });
+    waLink.addEventListener('click', (e) => { if (!validateOrderGuestName() || !validateOrderPhone() || !validateOrderDetails()) { e.preventDefault(); return; } recordOrder(); });
     document.getElementById('clearOrdersBtn').addEventListener('click', async () => { if (serverOnline && authToken) { try { await apiReq('/api/orders', 'DELETE'); } catch {} } orders = []; safeSave(getOrdersKey(), orders); renderOrders(); showToast(t('toast_ords_cleared')); });
 
     function updatePreview() {
-      const baseName = currentUser ? currentUser.name : t('default_client');
+      const gName = document.getElementById('guestClientName');
+      const baseName = currentUser ? currentUser.name : ((gName && gName.value.trim()) || t('default_client'));
       const name = isVip ? `👑 [VIP] ${baseName}` : baseName;
       const service = serviceSelect.options[serviceSelect.selectedIndex]?.text || serviceSelect.value;
       const urgency = urgencySelect.options[urgencySelect.selectedIndex]?.text || urgencySelect.value;
