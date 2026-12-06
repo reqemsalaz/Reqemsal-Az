@@ -178,7 +178,7 @@
     </div>
   </header>
 
-  <div id="globalToast" class="hidden fixed bottom-5 right-5 z-50 rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-lg">
+  <div id="globalToast" class="hidden fixed bottom-20 right-5 z-50 rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-lg">
     Bildiriş
   </div>
 
@@ -202,32 +202,15 @@
           <h1 data-i18n="hero_h1" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto mb-5">Müasir Biznesiniz üçün Rəqəmsal Sistemlər, Saytlar və Peşəkar Sənədlər</h1>
           <p data-i18n="hero_desc" class="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">Rəqəmsal Az — kiçik və orta sahibkarlar, mağazalar, tədris mərkəzləri və iş axtaranlar üçün vaxtınıza qənaət edən peşəkar onlayn xidmət mərkəzidir. Satış və xərc uçotunuzu avtomatlaşdırır, biznesinizi internetə çıxaran sürətli saytlar qurur və karyeranızı gücləndirən CV və tərcümə işlərini görürük.</p>
 
-          <!-- Rich Info Pillars inside Hero -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto text-left">
-            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm">
-              <div data-i18n="pillar1_title" class="text-emerald-400 font-bold text-sm uppercase tracking-wider mb-1">Dəqiq Uçot</div>
-              <p data-i18n="pillar1_desc" class="text-xs sm:text-sm text-slate-300">Gündəlik gəlir, xərc, anbar qalığı və xalis mənfəəti avtomatik hesablayan Excel / Google Sheets cədvəlləri.</p>
-            </div>
-            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm">
-              <div data-i18n="pillar2_title" class="text-blue-400 font-bold text-sm uppercase tracking-wider mb-1">Sürətli Veb</div>
-              <p data-i18n="pillar2_desc" class="text-xs sm:text-sm text-slate-300">Telefon və kompüterdə qüsursuz açılan, məhsullarınızı tanıdan və WhatsApp-a yönləndirən 1 səhifəlik saytlar.</p>
-            </div>
-            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm">
-              <div data-i18n="pillar3_title" class="text-amber-400 font-bold text-sm uppercase tracking-wider mb-1">Karyera və Mətn</div>
-              <p data-i18n="pillar3_desc" class="text-xs sm:text-sm text-slate-300">İşəgötürənlərin diqqətini çəkən müasir CV-lər, rəsmi məktublar və 3 dildə (AZ/RU/EN) tərcümə xidməti.</p>
-            </div>
-            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm">
-              <div data-i18n="pillar4_title" class="text-violet-400 font-bold text-sm uppercase tracking-wider mb-1">Təqdimat və Slayd</div>
-              <p data-i18n="pillar4_desc" class="text-xs sm:text-sm text-slate-300">Biznes, dərs və layihə müdafiəsi üçün qrafik və infoqrafikalı PowerPoint / PDF təqdimatlar.</p>
-            </div>
-            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm">
-              <div data-i18n="pillar5_title" class="text-cyan-400 font-bold text-sm uppercase tracking-wider mb-1">QR Menyu və Form</div>
-              <p data-i18n="pillar5_desc" class="text-xs sm:text-sm text-slate-300">Kafe, restoran və mağazalar üçün telefonla dərhal açılan QR menyular və onlayn sifariş formları.</p>
-            </div>
-            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm">
-              <div data-i18n="pillar6_title" class="text-rose-400 font-bold text-sm uppercase tracking-wider mb-1">Sənəd və PDF</div>
-              <p data-i18n="pillar6_desc" class="text-xs sm:text-sm text-slate-300">Müqavilə, ərizə və cədvəllərin səliqəli Word/PDF yığımı, birləşdirilməsi və çapa hazırlanması.</p>
-            </div>
+          <!-- Hero CTA & Trust Strip -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8">
+            <button type="button" data-nav="order" class="nav-link w-full sm:w-auto rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold px-7 py-3.5 text-sm sm:text-base shadow-lg shadow-blue-600/30 transition transform hover:-translate-y-0.5" data-i18n="hero_cta_order">🚀 İndi Sifariş Ver</button>
+            <a href="https://wa.me/994555501899?text=Salam!%20R%C9%99q%C9%99msal%20Az%20xidm%C9%99tl%C9%99ri%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-7 py-3.5 text-sm sm:text-base shadow-lg shadow-emerald-600/30 transition transform hover:-translate-y-0.5" data-i18n="hero_cta_wa">💬 WhatsApp-la Yaz</a>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-slate-300 font-medium">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3.5 py-1.5" data-i18n="trust_1">⚡ 24–48 saat təhvil</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3.5 py-1.5" data-i18n="trust_2">💯 100% Onlayn və Rahat</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3.5 py-1.5" data-i18n="trust_3">🛡️ Ödənişsiz Düzəliş Dəstəyi</span>
           </div>
         </div>
       </div>
@@ -437,6 +420,33 @@
           </div>
         </div>
 
+      </div>
+
+      <!-- Necə İşləyirik? -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-6">
+        <div class="surface bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div class="text-center mb-6">
+            <h2 data-i18n="how_title" class="text-xl sm:text-2xl font-bold mb-1">Necə İşləyirik?</h2>
+            <p data-i18n="how_sub" class="text-xs sm:text-sm text-muted text-slate-500">Cəmi 3 sadə addımla hazır nəticə əldə edin</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="surface-muted bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+              <div class="w-8 h-8 rounded-xl bg-blue-600 text-white font-bold text-sm flex items-center justify-center mb-2.5">1</div>
+              <h3 data-i18n="how_s1_t" class="font-bold text-sm mb-1">Xidməti Seçin</h3>
+              <p data-i18n="how_s1_d" class="text-xs text-muted text-slate-600">Sizə lazım olan xidməti seçin və qısa qeydinizi yazın.</p>
+            </div>
+            <div class="surface-muted bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+              <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center mb-2.5">2</div>
+              <h3 data-i18n="how_s2_t" class="font-bold text-sm mb-1">Sürətli Hazırlanma</h3>
+              <p data-i18n="how_s2_d" class="text-xs text-muted text-slate-600">İşiniz 24–48 saat ərzində sıfırdan və səliqəli yığılır.</p>
+            </div>
+            <div class="surface-muted bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+              <div class="w-8 h-8 rounded-xl bg-amber-500 text-white font-bold text-sm flex items-center justify-center mb-2.5">3</div>
+              <h3 data-i18n="how_s3_t" class="font-bold text-sm mb-1">Təhvil və Düzəliş</h3>
+              <p data-i18n="how_s3_d" class="text-xs text-muted text-slate-600">Hazır faylı yoxlayırsınız, istədiyiniz düzəlişlər pulsuz edilir.</p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Portfolio / İş Nümunələri -->
@@ -924,10 +934,6 @@
         <button type="button" id="closeShareBtn" class="text-slate-500 hover:text-slate-900 text-lg font-bold px-2">&times;</button>
       </div>
       <p data-i18n="shr_sub" class="text-xs sm:text-sm text-muted text-slate-600">Saytın mesajını və varsa linkini dostlarına göndər və ya kopyala:</p>
-      <div id="shareHostNotice" class="hidden rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 leading-relaxed">
-        <span data-i18n="shr_host_notice">Sayt hələ lokal fayl / önizləmə rejimində olduğu üçün müvəqqəti ünvan başqalarında açılmır. Saytı pulsuz yayımlayıb (Netlify Drop) real linkini aşağıdakı xanaya yapışdıra və ya link olmadan hazır mesajı göndərə bilərsən:</span>
-        <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer" class="underline font-semibold ml-1">Netlify Drop &rarr;</a>
-      </div>
       <div id="adminShareUrlWrap" class="hidden">
         <label for="shareUrlInput" data-i18n="shr_url_lbl" class="block text-xs font-semibold text-muted text-slate-600 mb-1">Saytın linki (Admin)</label>
         <input id="shareUrlInput" type="url" placeholder="https://reqemsal-az.onrender.com/" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white text-slate-700" />
@@ -1081,6 +1087,13 @@
     <p>WhatsApp: +994 55 550 18 99 &bull; E-poçt: reqemsalazoffical@yahoo.com</p>
   </footer>
 
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/994555501899?text=Salam!%20R%C9%99q%C9%99msal%20Az%20xidm%C9%99tl%C9%99ri%20haqq%C4%B1nda%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 shadow-xl shadow-emerald-600/30 transition transform hover:scale-105 font-bold text-xs sm:text-sm">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" class="w-5 h-5 shrink-0"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.75.72 5.44 2.09 7.8L.4 31.6l8-2.1A15.44 15.44 0 0 0 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.4c-2.42 0-4.8-.65-6.88-1.88l-.49-.29-4.75 1.25 1.27-4.63-.32-.51A12.87 12.87 0 0 1 3.1 16C3.1 8.88 8.88 3.1 16 3.1S28.9 8.88 28.9 16 23.12 28.9 16 28.9zm7.1-9.66c-.39-.2-2.3-1.13-2.66-1.26-.36-.13-.62-.2-.88.2-.26.39-1 1.26-1.22 1.52-.23.26-.45.29-.84.1-.39-.2-1.64-.6-3.13-1.93-1.16-1.03-1.94-2.31-2.17-2.7-.23-.39-.02-.6.17-.79.18-.18.39-.45.59-.68.2-.23.26-.39.39-.65.13-.26.07-.49-.03-.68-.1-.2-.88-2.12-1.2-2.9-.32-.77-.64-.66-.88-.68h-.75c-.26 0-.68.1-1.04.49-.36.39-1.36 1.33-1.36 3.24 0 1.91 1.39 3.76 1.59 4.02.2.26 2.74 4.18 6.64 5.86.93.4 1.65.64 2.21.82.93.3 1.77.26 2.44.16.74-.11 2.3-.94 2.63-1.85.32-.91.32-1.69.23-1.85-.1-.16-.36-.26-.75-.45z"/></svg>
+    <span class="hidden sm:inline">WhatsApp</span>
+  </a>
+
+
   <script>
     const STORAGE_SETTINGS = 'reqemsalaz_settings_v3';
     const STORAGE_ORDERS = 'reqemsalaz_orders_v3';
@@ -1221,6 +1234,19 @@
         toast_ords_cleared: 'Sifariş tarixçəsi təmizləndi.', toast_link_copied: 'Saytın linki kopyalandı!',
         default_client: 'Müştəri', default_details: 'Ətraflı məlumatı yazışmada bölüşəcəyəm.',
         wa_greeting: 'Salam! Mən', wa_srv: 'Xidmət', wa_dur: 'Müddət', wa_note: 'Qeyd',
+        hero_cta_order: '🚀 İndi Sifariş Ver',
+        hero_cta_wa: '💬 WhatsApp-la Yaz',
+        trust_1: '⚡ 24–48 saat təhvil',
+        trust_2: '💯 100% Onlayn və Rahat',
+        trust_3: '🛡️ Ödənişsiz Düzəliş Dəstəyi',
+        how_title: 'Necə İşləyirik?',
+        how_sub: 'Cəmi 3 sadə addımla hazır nəticə əldə edin',
+        how_s1_t: 'Xidməti Seçin',
+        how_s1_d: 'Sizə lazım olan xidməti seçin və qısa qeydinizi yazın.',
+        how_s2_t: 'Sürətli Hazırlanma',
+        how_s2_d: 'İşiniz 24–48 saat ərzində sıfırdan və səliqəli yığılır.',
+        how_s3_t: 'Təhvil və Düzəliş',
+        how_s3_d: 'Hazır faylı yoxlayırsınız, istədiyiniz düzəlişlər pulsuz edilir.',
         vip_order_banner: 'VIP Aktivdir: Bütün xidmətlərə 15% endirim və Təcili (24 saat) icra PULSUZDUR!',
         vip_perk_1: '🏷️ Bütün xidmətlərə avtomatik 15% VIP endirim',
         vip_perk_2: '⚡ Təcili (24 saat) icra — tamamilə PULSUZ',
@@ -1317,6 +1343,19 @@
         toast_ords_cleared: 'История заказов очищена.', toast_link_copied: 'Ссылка на сайт скопирована!',
         default_client: 'Клиент', default_details: 'Подробности расскажу в переписке.',
         wa_greeting: 'Здравствуйте! Меня зовут', wa_srv: 'Услуга', wa_dur: 'Срок', wa_note: 'Примечание',
+        hero_cta_order: '🚀 Заказать сейчас',
+        hero_cta_wa: '💬 Написать в WhatsApp',
+        trust_1: '⚡ Сдача за 24–48 часов',
+        trust_2: '💯 100% Онлайн и удобно',
+        trust_3: '🛡️ Бесплатные правки',
+        how_title: 'Как мы работаем?',
+        how_sub: 'Получите готовый результат всего за 3 простых шага',
+        how_s1_t: 'Выберите услугу',
+        how_s1_d: 'Выберите нужную услугу и напишите короткий комментарий.',
+        how_s2_t: 'Быстрая подготовка',
+        how_s2_d: 'Работа выполняется с нуля за 24–48 часов.',
+        how_s3_t: 'Сдача и правки',
+        how_s3_d: 'Вы проверяете готовый файл, нужные правки вносятся бесплатно.',
         vip_order_banner: 'VIP активен: скидка 15% на все услуги и срочное выполнение (24 ч) БЕСПЛАТНО!',
         vip_perk_1: '🏷️ Автоматическая скидка 15% на все услуги',
         vip_perk_2: '⚡ Срочное выполнение (24 ч) — БЕСПЛАТНО',
@@ -1413,6 +1452,19 @@
         toast_ords_cleared: 'Order history cleared.', toast_link_copied: 'Website link copied!',
         default_client: 'Client', default_details: 'I will share details in the chat.',
         wa_greeting: 'Hello! My name is', wa_srv: 'Service', wa_dur: 'Timeline', wa_note: 'Note',
+        hero_cta_order: '🚀 Order Now',
+        hero_cta_wa: '💬 Message on WhatsApp',
+        trust_1: '⚡ 24–48h delivery',
+        trust_2: '💯 100% Online & Easy',
+        trust_3: '🛡️ Free Revision Support',
+        how_title: 'How It Works',
+        how_sub: 'Get your finished result in 3 simple steps',
+        how_s1_t: 'Choose a Service',
+        how_s1_d: 'Select the service you need and leave a short note.',
+        how_s2_t: 'Fast Preparation',
+        how_s2_d: 'Your work is built cleanly from scratch within 24–48 hours.',
+        how_s3_t: 'Delivery & Revisions',
+        how_s3_d: 'Review your finished file with free revisions included.',
         vip_order_banner: 'VIP Active: 15% off all services and Express (24h) delivery is FREE!',
         vip_perk_1: '🏷️ Automatic 15% VIP discount on all services',
         vip_perk_2: '⚡ Express (24h) delivery — completely FREE',
@@ -2502,7 +2554,6 @@
     const STORAGE_SHARE_URL = 'reqemsal_az_custom_url';
     const shareModal = document.getElementById('shareModal');
     const shareUrlInput = document.getElementById('shareUrlInput');
-    const shareHostNotice = document.getElementById('shareHostNotice');
     const shareWaLink = document.getElementById('shareWaLink');
     const nativeShareBtn = document.getElementById('nativeShareBtn');
 
@@ -2533,7 +2584,6 @@
     function syncShareLinks() {
       const pageUrl = (shareUrlInput ? shareUrlInput.value.trim() : '') || getDefaultPublicUrl();
       const msg = buildShareMessage(pageUrl);
-      if (shareHostNotice) shareHostNotice.classList.toggle('hidden', isPublicWebUrl(pageUrl));
       if (shareWaLink) shareWaLink.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
       return { pageUrl, shareText: msg };
     }
